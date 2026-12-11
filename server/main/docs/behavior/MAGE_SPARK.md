@@ -1,0 +1,7 @@
+# Mage Spark
+
+Mage class1 skill23 uses Lightning resistance and a targeted cast. Rank adds directly to configured mana cost. Damage requires a loaded Lightning4 skill: absent Lightning returns zero damage while still spending mana and emitting the skill result. With Lightning present, its damage hook supplies the first component and Spark draws a second rank/Intelligence-dependent range. Elemental passive12 affects both components. [Original instructions and byte hashes](../reverse/MAGE_SPARK_PREREQUISITES.md).
+
+The loaded rank2 ordinary-monster and missing-Lightning cases passed bounded Original/Debug/Release comparisons; raw and normalized observations and exact image hashes are [here](../reverse/mage-spark-runtime/README.md). Random damage and related Rage are normalized only after validating each observed value. Player targets, learning and removal, passive12 distributions, wider ranks, real client and SQL remain open.
+
+A separate two-player normal-entry fixture now matches Original/Debug/Release with and without Lightning4: PK admission, rank2 MP14 debit, two matching client results, zero-damage behavior without Lightning and both exact retirement saves. For Lightning present, target resistance27 reduces the raw 141–194 power to 102–141 damage; each actual outcome and save are checked before normalization. [Evidence](../reverse/mage-spark-player-runtime/README.md). Broader target states, resist buffs, lethal and real-client paths remain open.

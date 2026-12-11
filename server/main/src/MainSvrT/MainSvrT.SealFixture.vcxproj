@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Deliberately separate from the canonical solution and its build outputs. -->
+  <Import Project="MainSvrT.vcxproj" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\bin\SealFixture\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\obj\SealFixture\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>MainSvrT.SealFixture</TargetName>
+    <TargetPath>$(OutDir)$(TargetName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>MAINSVRT_SEAL_EVENT_FIXTURE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

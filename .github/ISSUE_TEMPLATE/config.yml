@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/mhmddegy/KalOnline-Rebuilt/security/advisories/new
+    about: Please report crashes, auth bypasses, or SQL injection vulnerabilities privately.

@@ -1,0 +1,7 @@
+# Carried-only General inventory
+
+The matching original selects the General constructor solely by item class at `0x425D7F–0x425DAD`. Its loaded initializer at `0x426810` retains saved IID, index, Info, quantity, prefix identity, and version independently of the configured action. The inventory writer at `0x426750` emits the common client row, whose format has no version field. These load and writer owners are already verified against the matching PE. [Inventory row evidence](CHARACTER_INVENTORY.md)
+
+The rebuild can retain a persisted General row with an unsupported active specialty. Its definition is a separate carried-only kind. The client sees the same common inventory row and its saved quantity. Its definition does not enter ordinary General creation or merchant routes. The runtime item stays out of transfers, generic consumption, recipes, and inventory mutation until a supported specialty establishes its own behavior. These restrictions describe the rebuild boundary and carry no matching-original parity claim.
+
+The focused test retains the exact carried bytes and verifies refusal by stack creation, factory generation, trade, merges, storage withdrawal, attachment claims, and consumption encoders. The configured HP/MP potion remains active with its recovered cooldown and effect notice. Debug and Release native tests and selected-character scripted entry pass; broader Original runtime and SQL acceptance remain open.

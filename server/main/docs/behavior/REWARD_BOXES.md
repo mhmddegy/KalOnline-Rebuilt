@@ -1,0 +1,13 @@
+# Reward boxes76/77
+
+Both routes have normal entered-client implementations, typed protocol helpers and an independently recovered25-band reward table. Debug/Release builds pass0 warnings/errors and42 native groups. Six matching-Original profiles pass: four positive draws and two capacity controls. Rebuilt comparisons and actual SQL remain separate acceptance gates. [Primary](../reverse/reward-box-prerequisites/CONTRACT.md), [source/build](../reverse/reward-box-enforced-options-source-verification.json), [Original](../reverse/reward-box-original-runtime.json).
+
+Selector2 arms bit0x200 for76 or0x400 for77 in the existing shared transientState field. Other selectors require that bit and clear it before any capacity/source test. Selector0 chooses663/689; every other non-arm selector chooses664/690. The first matching owned source in signed-IID order needs signed quantity>=1; its invalidation flag is not a lookup filter. Missing sources are quiet and lose the latch.
+
+Used inventory slots>=60 sends private67/40 then67/17, before consumption or RNG. The original subtracts its Quest-family exemption census; that family is not currently admitted by the DTO, so the supported-family implementation passes exemption0. It counts retained invalidated map entries. Ordinary reason2 insertion already bypasses capacity through the existing fishTrap reason constant.
+
+An admitted open makes one shared raw DWORD draw:1..100000 for76 or1..1000 for77. The complete table and literal factory operands are retained in the primary package. Consume one source with reason9, then attempt the selected factory up to five times only for null results, without another draw. Attempt insertion once with reason2; failures do not refund the source or reroll. Unsupported factory families remain explicit rather than being substituted.
+
+The source notice precedes reward7 or reward quantity9; source Data3/8 precedes reward Data6/8. Family constructors own plurality, prefix and row layout. Fresh Money projects Version0 and does not receive generated-category/mentor credit. Partial reason9 source quantity writes are audit-silent; full deletion still audits on success. No immediate full-player save or additional success notice is added; ordinary retirement and selection reload own persistence and Auth effects.
+
+Original fixture rewards are observed natural draws. A rebuilt comparison needs the same index/quantity/family before claiming byte equality; other legal draws remain separately classified. Raw RNG stream identity, unsupported classes/Quest producers, overflow, allocation/insertion/queue failure and broader concurrent ownership remain open. The isolated profiles do not establish full game-data or whole-server parity.

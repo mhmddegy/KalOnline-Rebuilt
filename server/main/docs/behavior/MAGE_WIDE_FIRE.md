@@ -1,0 +1,7 @@
+# Mage Wide Fire
+
+Class1 skill25 uses the selected actor as the center of a clipped radius-two tile square. The server collects player and monster residents in reverse tile/placement order, applies its target policy and damage per eligible actor, spends configured MP plus six per rank once, and broadcasts individual area-damage messages followed by the cast result. Skill preparation uses the normal actor-action route.
+
+For the loaded rank1 level9 fixture, Original, Debug and Release match the one-monster and two-monster cases: magic100, Intelligence60 and neutral targets produce damage151 each; two distinct target tiles are hit in reverse scan order, Rage is updated for each, MP goes from213 to175 once, and normal save/retirement completes. A separate two-player PK-enabled case matches damage110, both client views, mana, target result and retirement. IDs are bound per image. Full traces and image identities are in [runtime evidence](../reverse/mage-wide-fire-runtime/README.md).
+
+Both Win32 builds and full-configuration native suites passed. These bounded tests do not verify mixed monster/player casts, three or more targets, tile boundaries, retaliation/control interactions, pacing/RNG variants, nonneutral monsters, other ranks, lethal player outcomes, every PK/war policy, allocation failures, SQL or actual-client gameplay. Wide Ice24 is a distinct self-centered skill and remains open.

@@ -1,0 +1,7 @@
+# Mage Wide Ice
+
+Class1 skill24 consumes a one-byte cast request and centers its attack on the caster. It collects eligible players and monsters from the clipped radius-two tile square in reverse tile/placement order, applies ice damage to each eligible target, spends configured MP plus six per rank once, then broadcasts a self-targeted cast result. With passive13, successful target hits can attach the existing ice slow.
+
+For a loaded rank1 level9 mage with Intelligence60 and magic100, Original, Debug and Release match a two-monster scenario: each neutral target loses128 HP, in reverse tile order; Rage12 then24, MP213 to164, self result and full retirement follow. A separate PK-enabled player-target case matches 93 damage, both client views, mana, self result, PK clear and retirement. A separate one-monster passive13 semantic test validates every cast and each actual random outcome; Original attached on attempt2, Debug and Release on attempt1, and all showed -20 movement, matching state and natural expiry. Natural rolls were not compared byte-for-byte. See [runtime evidence](../reverse/mage-wide-ice-runtime/README.md).
+
+Both Win32 builds and full-configuration native suites passed. Mixed monster/player casts, slow refresh and player slow, other ranks, boundaries, nonneutral damage, lethal player and broader PK/war policy, timing, allocation failures, SQL and actual-client behavior remain open.

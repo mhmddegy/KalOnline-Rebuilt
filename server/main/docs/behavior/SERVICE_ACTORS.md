@@ -1,0 +1,27 @@
+# Static service actors
+
+The confirmed Main PE registers `npc` and `gennpc` in the object class table at `0x4AE441–0x4AE4B3`. Both can appear in `Config\InitNPC.txt`. The definition reads `kind` and `move` at `0x447D50` and registers by kind at `0x447DD0`. A generated record reads `index` at `0x4480B9` and `kind` at `0x4480D7`. The generation key controls startup order. The kind selects the definition at `0x448946`. The record also supplies a surface, pixel coordinates, and country mask. The country mask defaults to zero and admits an actor when it includes the configured country.
+
+`CNPC::Start` walks the generated records in index order at `0x448F10`. The kind-3 case constructs the static actor at `0x448A96`, copies its position, and inserts its runtime ID into the live registry at `0x4493E7`. The original ID comes from the shared `CBase` counter at `0x402137`. The live registry lookup at `0x449034` selects by runtime ID before calling the actor's reply predicate.
+
+The static actor's predicate at `0x448D90` uses the entered player's server-side pixel coordinates. The range helper at `0x448870` returns `max(abs(dx), abs(dy))`. The test at `0x448DAF` accepts 64 pixels on either axis, including a diagonal of `(64, 64)`. The predicate takes X and Y only. Ordinary surface IDs use the same cell registry. [Surface lookup](WORLD_TILE_ATTRIBUTES.md)
+
+Deposit and withdrawal enter at decoded client opcodes 49 and 50. They require entered state, a positive item count, and a nearby active actor. The `db` header uses a four-byte actor ID and unsigned count byte. The capacity branches run before reading item records. A storage count above 100 sends client opcode 67 with code 39 at `0x45ED0C`. An effective inventory count above 60 sends opcode 67 with code 40 at `0x45EF26`. The original inventory count subtracts quest items at `0x456738`. The current supported General inventory contains no tracked quest-item class.
+
+Static equality against the active IDB covers `0x447D50–0x447E29`, `0x448070–0x448529`, `0x448930–0x448C5B`, `0x448F10–0x448F7C`, `0x449010–0x449092`, `0x448870–0x4488C0`, `0x448D90–0x448DBC`, and the entered dispatch and capacity branches through `0x45F032`. Authorized generated fixtures cover activation order, country selection, eligible and ineligible actor IDs, the inclusive range, and exact capacity replies.
+
+The rebuilt startup parser publishes static kind-3 actors with move zero alongside the validated map and item registries. It uses rebuild-local sequential IDs in active generation-key order and reserves those IDs before assigning entered-player IDs. Exact original global ID values, other actor kinds, and movement remain open. The registry is immutable during player sessions.
+
+Both Win32 component suites and the rebuilt sibling matrix passed generated actor startup, signed generation-key order, country filtering, and the `(64, 64)` and 65-pixel boundaries. The clients received both exact capacity frames before any item data was read. Pre-entry, unknown, distant, empty-count, and truncated requests stayed quiet through the next check. Whole deposits and withdrawals use these checks. Matching-original runtime comparison remains open. [Storage transfers](STORAGE_TRANSFERS.md)
+
+## Actor announcements
+
+`CNPC::SendCreate` writes opcode 52 at `0x44920B`. The complete frame is 32 bytes. Its `dwbdddwdd` payload carries the four-byte runtime ID, two-byte generation index, one-byte shape, four-byte X, Y, and Z coordinates, two-byte direction, four-byte state, and a final four-byte zero. The generation index is serialized as its low word, including for a negative generated key. Storage requests use the announced runtime ID.
+
+The generated record stores shape at `0x4480F5` and Z at `0x4481BA`. If `dir` appears, the parser subtracts the placement's X and Y values at that point from the two supplied target coordinates at `0x4481DE` and `0x4481FD`. Unspecified direction starts with deltas `(-1, -1)`. `CChar::SetDirection` normalizes a dominant absolute component above 127 with signed division. The masks at `0x40B221` and `0x40B229` pack X into the high byte and Y into the low byte, producing `0xFFFF` for the unmodified default. A zero vector leaves the constructor's direction of 1 from `0x40AB91`.
+
+The entry sight scan at `0x493390` visits a rectangle extending 25 tiles on each axis from the entered player's tile. `0x492440` clips the bounds to `[0, 16384)`, with the upper bounds exclusive. The scan visits ascending Y and then ascending X. Within a tile, `0x4908E0` follows the head-first resident list. `0x496520` prepends newly registered residents, so residents on the same tile appear in reverse registration order. Missing cells contribute no frames. Ordinary map IDs 0–31 share the surface cell registry. [World-entry sequence](WORLD_ENTRY.md)
+
+Both Win32 component suites and all four rebuilt sibling pairings passed the discovery fixture on generated cells. It verifies map aliasing, exact shape, Z, signed generation index and direction bytes, and the tile 25/26 boundary. It repeats the scene on same-connection restart and uses the received runtime ID for capacity probes and whole withdrawal. An actor within sight can still be beyond the 64-pixel service range.
+
+The serializer, sight scan, tile traversal, and direction code match the confirmed Main PE at `0x4491B0–0x44921E`, `0x493390–0x493435`, `0x4908E0–0x490984`, `0x492440–0x492508`, and `0x40B180–0x40B23F`. Matching-original runtime comparison for the scene remains pending.

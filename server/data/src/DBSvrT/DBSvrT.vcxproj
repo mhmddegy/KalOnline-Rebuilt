@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6FD97A29-4B69-4C78-A375-5D8F047DEBC7}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>DBSvrT</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(ProjectDir)..\..\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>DBSvrT</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(ProjectDir)..\..\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>DBSvrT</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;advapi32.lib;dbghelp.lib;kernel32.lib;user32.lib;gdi32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;advapi32.lib;dbghelp.lib;kernel32.lib;user32.lib;gdi32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\dbsvrt\app\Application.h" />
+    <ClInclude Include="..\..\include\dbsvrt\compat\Types.h" />
+    <ClInclude Include="..\..\include\dbsvrt\compat\Des.h" />
+    <ClInclude Include="..\..\include\dbsvrt\config\Config.h" />
+    <ClInclude Include="..\..\include\dbsvrt\config\DBConfig.h" />
+    <ClInclude Include="..\..\include\dbsvrt\database\Database.h" />
+    <ClInclude Include="..\..\include\dbsvrt\gui\GuiApp.h" />
+    <ClInclude Include="..\..\include\dbsvrt\gui\Resource.h" />
+    <ClInclude Include="..\..\include\dbsvrt\gui\ScreenBuffer.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\DBServer.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\DBSocket.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\IOBuffer.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\IOObject.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\IOServer.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\IOSocket.h" />
+    <ClInclude Include="..\..\include\dbsvrt\net\SyncPacket.h" />
+    <ClInclude Include="..\..\include\dbsvrt\protocol\Opcodes.h" />
+    <ClInclude Include="..\..\include\dbsvrt\protocol\D2SOpcodes.h" />
+    <ClInclude Include="..\..\include\dbsvrt\protocol\StorageStacks.h" />
+    <ClInclude Include="..\..\include\dbsvrt\protocol\Packet.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\BuffService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\FriendService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\GuildService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\ItemService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\MailAttachmentService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\MailSendService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\PlayerService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\QuestService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\services\SkillService.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\CrashDump.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\DbLoginDialog.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\IOException.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\Locks.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\Logger.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\Registry.h" />
+    <ClInclude Include="..\..\include\dbsvrt\system\Timer.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="app\Application.cpp" />
+    <ClCompile Include="compat\Des.cpp" />
+    <ClCompile Include="config\Config.cpp" />
+    <ClCompile Include="config\DBConfig.cpp" />
+    <ClCompile Include="database\Database.cpp" />
+    <ClCompile Include="gui\GuiApp.cpp" />
+    <ClCompile Include="gui\ScreenBuffer.cpp" />
+    <ClCompile Include="net\DBServer.cpp" />
+    <ClCompile Include="net\DBSocket.cpp" />
+    <ClCompile Include="net\IOBuffer.cpp" />
+    <ClCompile Include="net\IOObject.cpp" />
+    <ClCompile Include="net\IOServer.cpp" />
+    <ClCompile Include="net\IOSocket.cpp" />
+    <ClCompile Include="net\SyncPacket.cpp" />
+    <ClCompile Include="protocol\Packet.cpp" />
+    <ClCompile Include="protocol\StorageStacks.cpp" />
+    <ClCompile Include="services\BuffService.cpp" />
+    <ClCompile Include="services\FriendService.cpp" />
+    <ClCompile Include="services\GuildService.cpp" />
+    <ClCompile Include="services\ItemService.cpp" />
+    <ClCompile Include="services\MailAttachmentService.cpp" />
+    <ClCompile Include="services\MailSendService.cpp" />
+    <ClCompile Include="services\PlayerService.cpp" />
+    <ClCompile Include="services\QuestService.cpp" />
+    <ClCompile Include="services\SkillService.cpp" />
+    <ClCompile Include="system\CrashDump.cpp" />
+    <ClCompile Include="system\DbLoginDialog.cpp" />
+    <ClCompile Include="system\IOException.cpp" />
+    <ClCompile Include="system\Logger.cpp" />
+    <ClCompile Include="system\Registry.cpp" />
+    <ClCompile Include="system\Timer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="DBSvrT.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\dbsvrt.ico" />
+    <Image Include="res\dbsvrt-small.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

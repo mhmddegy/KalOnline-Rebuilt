@@ -1,0 +1,23 @@
+; MainSvrT configuration example (copy to MainConfig.txt next to MainSvrT.exe).
+Title = "MainSvrT"
+ServerId = 1
+Port = 30001
+MaxUser = 1000
+NumberOfThreads = 4
+AgeLimit = 18
+Map = ".\Map"
+DBServer = "127.0.0.1"
+DBPort = 40001
+AuthServer = "127.0.0.1"
+AuthPort = 50001
+ODBC = "KAL"
+ItemVer = 1
+Country = 2
+Language = "LanguageM_e.txt"
+MailLimitLv = 0
+Seed = 0
+Event = ''
+System = ''
+MailServer = ''
+MailFrom = ''
+MailTo = ''

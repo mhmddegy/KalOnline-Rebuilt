@@ -1,0 +1,2 @@
+# Preserve the original bytes of legacy source and resource files (CP949/EUC-KR).
+* -text

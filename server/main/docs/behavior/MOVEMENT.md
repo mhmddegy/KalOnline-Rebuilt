@@ -1,0 +1,15 @@
+# Ordinary surface movement
+
+Client opcodes 20 and 21 reach the entered-player movement path at `0x4530F4` and `0x453180`. Both read `bbb` and sign-extend X, Y and Z deltas. Opcode 21 marks an endpoint. `CPlayer::CanMove` at `0x46CD70` corrects certain incapacitated states, rejects active portals, and clears the temporary entry protection without a separate state packet at `0x46CDF9` before ordinary map validation.
+
+`CSMap::MovePlayer` resolves old and destination cells at `0x4914C3` and `0x4914DB`. If either is unavailable it returns quietly. When both exist, an ordinary horizontal delta greater than 64 pixels on either axis invokes the log at `0x491534` and sends opcode 33 at `0x491578` with `ddddw` fields runtime ID, current X, Y, Z, and packed direction. The ordinary path has no separate Z limit beyond its signed-byte input.
+
+The accepted move unlinks the player at `0x491714`, updates coordinates and direction at `0x491742–0x491767`, and prepends the resident to the destination tile at `0x4917A0`, including a move within the same tile. `CChar::SetDirection` masks each low byte at `0x40B221` and `0x40B229`. Within ordinary bounds it puts X in the high byte and Y in the low byte. Zero horizontal movement preserves the previous direction.
+
+The sight traversal uses the shared surface and compares the old and new tile rectangles. A player common to both gets opcode 34 or 35 with `dbbb` at `0x491835`. The moving client does not receive that delta packet. Players on a newly visible tile exchange opcode 50. Players on a tile that left sight exchange opcode 55. A static actor entering sight sends opcode 52, and one leaving sight sends opcode 57 at `0x449199`. The committed profile coordinates feed the existing property save.
+
+The confirmed Main PE matches the IDB in request handling at `0x4530F4–0x45320B`, jump slots `0x456570–0x456577`, movement gating `0x46CD70–0x46CE15`, surface movement `0x491460–0x492439`, direction `0x40B110–0x40B23F`, player removal `0x451350–0x451382`, static removal `0x449180–0x4491A6`, and cell callbacks `0x490780–0x4908D4`. The ordinary contract covers the registered non-portal surface path. Other movement states, portals, dash, and skill effects remain open.
+
+Both Win32 loopback suites verified signed movement and endpoint bytes to common neighbors, no self echo, reciprocal player creation and removal at the sight boundary, and static actor creation and removal. They also checked the authoritative correction with the retained direction, one exact correction log, silence for an unavailable destination, and the final save bytes. The rebuilt path uses the existing tile index for both old and new sight and updates the loaded properties only after relocation succeeds. It rejects an incomplete three-byte delta. Diagonal ordering and matching-original runtime comparison remain open.
+
+In each rebuilt sibling pairing, the entered fixture sent a same-tile move before logout. The DB readback and SQL audit matched `(97, 129, 6)` for the moved character and `(96, 128, 0)` for the earlier restart. The runner restored the moved row and compared the entire disposable catalog.

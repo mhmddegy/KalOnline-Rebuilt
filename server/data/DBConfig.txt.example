@@ -1,0 +1,15 @@
+; DBSvrT configuration example (copy to DBConfig.txt next to DBSvrT.exe).
+Title = "Database Server"
+ODBC = "KAL"
+Port = 40001
+NumberOfThreads = 4
+SqlTick = 5000
+Country = 2
+Event = ''
+System = ''
+SubNet = (("127.0.0.1" "255.255.255.255"))
+StartCoordinates.X = 0
+StartCoordinates.Y = 0
+MailServer = ''
+MailFrom = ''
+MailTo = ''

@@ -1,0 +1,12 @@
+ps_1_1
+
+def		c0, 0.25, 0.25, 0.25, 0
+
+tex		t0 
+tex		t1 
+tex		t2 
+tex		t3
+mul		r0, t0, c0 
+mad		r0, t1, c0, r0 
+mad		r0, t2, c0, r0 
+mad		r0, t3, c0, r0 

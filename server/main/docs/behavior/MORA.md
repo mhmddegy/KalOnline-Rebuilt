@@ -1,0 +1,13 @@
+# Mora event
+
+Normal client72 query/play is implemented by the Mora model, directional codecs and ClientMora adapter. Both canonical Win32 builds pass with zero warnings/errors and43 guarded native groups each. Six matching-Original control profiles pass separately. [Primary](../reverse/mora-prerequisites/CONTRACT.md), [source verification](../reverse/mora-source-verification.json), [Original controls](../reverse/mora-original-runtime.json).
+
+`Event 2` enables mask4. Query3 requires signed level>=5 and replies14/5 eligible,14/6 cooldown or14/8 below level. Play4 has no level or preceding-query requirement. Eligibility uses unsigned raw uptime subtraction against3600000 milliseconds; an absent type0 event is prepended already eligible. This list is separate from BuffRemain state markers.
+
+An eligible play takes one shared full DWORD RNG draw modulo3, including invalid hands. Ties reply streak0 while retaining stored state. Invalid hands retain streak and eligibility. Wins increment the live highWORD; five wins award5000 Money and274. A loss after1/2/3/4 wins awards200/500/1000/2000, with273 at4. Finished state and a separately sampled completion tick are committed before rewards. Money reason24 precedes item reason2, with one factory attempt per reward and no retry or refund. The private14 response follows rewards.
+
+Load prepends every event row, preserving unknown types and duplicates in reversed wire order, resetting volatile streak but copying raw ticks unchanged. Retirement emits full player Data2, then nonempty event Data37, then buff persistence. No immediate or hourly event save is added. Event timestamps are never rebased or converted to wall time.
+
+Native acceptance covers all hand/draw combinations, unsigned tick boundaries, WORD streak wrap, reward and failure order, event duplicate/load/save order and literal packet bytes. Original controls cover query, invalid play, low-level distinctions, cooldown, disabled state and loaded duplicates. They do not establish natural Original payouts or actual SQL acceptance. Matching F5 Data37 has an independent queue and a SQL-count/loop-limit alias; its correction and durable Main roundtrip remain separate work. Malformed, allocation, oversized scratch and concurrent lifetime differences remain explicit.
+
+Twelve rebuilt control processes pass on source40b4ab1. Ten Original contract comparisons match after only independently validated uptime-tick parameters are normalized. Query-invalid/Release and lowlevel/Release have different legal natural draw bytes; these remain semantic controls rather than byte matches. [Bounded process proof](../reverse/mora-runtime-integration.json).

@@ -1,0 +1,5 @@
+# Mage Healing Party Instance
+
+Mage skill58 heals eligible nearby party members, or the caster when solo. The matching original uses the same paced `550 + floor(8 × caster level / 11) + random(0..100)` nominal value as Party Plus, then treats that value as a percentage of each recipient's maximum HP. This unusually large percentage is supported by both original instructions and the recorded original runtime. The caster pays configured MP plus `40 × rank`; each recipient's visible effect uses S2C10 form11.
+
+Original, Debug and Release match the recorded rank-1 two-member case with the supplied MP400 setting: the caster pays440, the injured target reaches full HP, and the effect amount is checked against the original percentage formula before random normalization. [Evidence](../reverse/MAGE_PARTY_PLUS_PREREQUISITES.md), [traces](../../tests/parity/traces/mage-party-instance/README.md). Different target maxima, solo, early cooldown pacing, higher ranks, SQL and real-client play remain open.

@@ -1,0 +1,5 @@
+# Mage Strengthen attributes
+
+Mage skills49–52 apply targeted Strength, Health, Dexterity and Intelligence buffs to a live player on the same map. The respective rank-based bonuses are `6r+2`, `8r+3`, `8r+3` and `6r+2`, each for 1200 seconds. MP costs are configured MP plus `32r`, `27r`, `26r` and `36r`. The recipient sees its extended state and attribute-derived property update; the caster pays MP and both visible players receive the support result. A duplicate of the same effect retains the existing buff but still costs MP and reports success.
+
+Original, Debug and Release match the recorded rank-1 self-cast cases for all four skills, including duplicate, insufficient MP and retirement. A separate Strength case compares a two-client targeted cast and both retirements. [Static and runtime evidence](../reverse/MAGE_STRENGTHEN_PREREQUISITES.md); [traces](../../tests/parity/traces/mage-strengthen/README.md). Other target skills, natural expiry, death/removal, actual SQL and real-client play remain open.

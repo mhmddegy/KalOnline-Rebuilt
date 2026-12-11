@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{C0BF4873-01EE-425D-B86B-E72F23E01444}</ProjectGuid><Keyword>Win32Proj</Keyword><RootNamespace>AuthSvrTConfigTests</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><ConfigurationType>Application</ConfigurationType><UseDebugLibraries>true</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><ConfigurationType>Application</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" /></ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" /></ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><OutDir>$(ProjectDir)..\..\bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)..\..\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir><TargetName>AuthSvrT.ConfigTests</TargetName></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><OutDir>$(ProjectDir)..\..\bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)..\..\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir><TargetName>AuthSvrT.ConfigTests</TargetName></PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>Disabled</Optimization><PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(ProjectDir)..\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><LanguageStandard>stdcpp14</LanguageStandard></ClCompile><Link><SubSystem>Console</SubSystem><GenerateDebugInformation>true</GenerateDebugInformation></Link></ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>MaxSpeed</Optimization><PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(ProjectDir)..\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><LanguageStandard>stdcpp14</LanguageStandard></ClCompile><Link><SubSystem>Console</SubSystem><GenerateDebugInformation>true</GenerateDebugInformation></Link></ItemDefinitionGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\compat\Des.h" /><ClInclude Include="..\..\include\authsvrt\config\Config.h" /><ClInclude Include="..\..\include\authsvrt\database\SqlCatalog.h" /><ClInclude Include="..\..\include\authsvrt\system\RWLock.h" /></ItemGroup>
+  <ItemGroup><ClCompile Include="ConfigTests.cpp" /><ClCompile Include="..\..\src\AuthSvrT\compat\Des.cpp" /><ClCompile Include="..\..\src\AuthSvrT\config\Config.cpp" /><ClCompile Include="..\..\src\AuthSvrT\database\SqlCatalog.cpp" /><ClCompile Include="..\..\src\AuthSvrT\system\RWLock.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\auth\PasswordCodec.h" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\auth\Login.h" /></ItemGroup>
+  <ItemGroup><ClCompile Include="..\..\src\AuthSvrT\auth\PasswordCodec.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\net\IOObject.h" /><ClCompile Include="..\..\src\AuthSvrT\net\IOObject.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\net\PeerConnector.h" /><ClCompile Include="..\..\src\AuthSvrT\net\PeerConnector.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\net\PacketJobPool.h" /><ClInclude Include="..\..\include\authsvrt\net\PeerPacketJob.h" /><ClInclude Include="..\..\include\authsvrt\net\IOBuffer.h" /><ClCompile Include="..\..\src\AuthSvrT\net\IOBuffer.cpp" /><ClInclude Include="..\..\include\authsvrt\system\SpinLock.h" /><ClCompile Include="..\..\src\AuthSvrT\system\SpinLock.cpp" /></ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><LinkIncremental>false</LinkIncremental></PropertyGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\net\IOSocket.h" /><ClCompile Include="..\..\src\AuthSvrT\net\IOSocket.cpp" /></ItemGroup>
+  <ItemDefinitionGroup><ClCompile><PreprocessorDefinitions>AUTHSVRT_ODBC_FIXTURE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>$(ProjectDir)..\..\src\AuthSvrT\res\AuthSvrT-original.res;ws2_32.lib;iphlpapi.lib;odbc32.lib;ole32.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies></Link></ItemDefinitionGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\net\IOServer.h" /><ClCompile Include="..\..\src\AuthSvrT\net\IOServer.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\auth\Server.h" /><ClCompile Include="..\..\src\AuthSvrT\auth\Server.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\protocol\ReceiveFraming.h" /><ClCompile Include="..\..\src\AuthSvrT\protocol\ReceiveFraming.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\auth\ProtocolSocket.h" /><ClCompile Include="..\..\src\AuthSvrT\auth\ProtocolSocket.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\protocol\PacketCodec.h" /><ClCompile Include="..\..\src\AuthSvrT\protocol\PacketCodec.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\protocol\CommandRequest.h" /><ClCompile Include="..\..\src\AuthSvrT\protocol\CommandRequest.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\config\AuthConfig.h" /><ClCompile Include="..\..\src\AuthSvrT\config\AuthConfig.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\database\Database.h" /><ClCompile Include="..\..\src\AuthSvrT\database\Database.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\gui\GuiApp.h" /><ClCompile Include="..\..\src\AuthSvrT\gui\GuiApp.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\gui\ScreenBuffer.h" /><ClCompile Include="..\..\src\AuthSvrT\gui\ScreenBuffer.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\database\DatabaseLogs.h" /><ClCompile Include="..\..\src\AuthSvrT\database\DatabaseLogs.cpp" /></ItemGroup>
+  <ItemGroup><ClCompile Include="..\..\src\AuthSvrT\auth\Login.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\protocol\NetmarblePacket.h" /><ClCompile Include="..\..\src\AuthSvrT\protocol\NetmarblePacket.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\netmarble\NMSocket.h" /><ClCompile Include="..\..\src\AuthSvrT\netmarble\NMSocket.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\protocol\BillingPacket.h" /><ClCompile Include="..\..\src\AuthSvrT\protocol\BillingPacket.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\billing\BillingSocket.h" /><ClCompile Include="..\..\src\AuthSvrT\billing\BillingSocket.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\system\Log.h" /><ClCompile Include="..\..\src\AuthSvrT\system\Log.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\system\IOException.h" /><ClCompile Include="..\..\src\AuthSvrT\system\IOException.cpp" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+  <ItemGroup><ClCompile Include="..\..\src\AuthSvrT\system\ExceptionMail.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="..\..\include\authsvrt\billing\BillingLogin.h" /><ClCompile Include="..\..\src\AuthSvrT\billing\BillingLogin.cpp" /></ItemGroup>
+</Project>

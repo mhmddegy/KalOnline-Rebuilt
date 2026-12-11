@@ -1,0 +1,15 @@
+#pragma once
+
+#include <functional>
+#include <unordered_map>
+#include <utility>
+
+namespace std {
+    template <class Key, class Value, class Hasher = std::hash<Key>, class KeyEqual = std::equal_to<Key>, class Allocator = std::allocator<std::pair<const Key, Value> > >
+    using hash_map = std::unordered_map<Key, Value, Hasher, KeyEqual, Allocator>;
+}
+
+namespace stdext {
+    template <class Key, class Value, class Hasher = std::hash<Key>, class KeyEqual = std::equal_to<Key>, class Allocator = std::allocator<std::pair<const Key, Value> > >
+    using hash_map = std::unordered_map<Key, Value, Hasher, KeyEqual, Allocator>;
+}

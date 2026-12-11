@@ -1,0 +1,5 @@
+# Mage Purge
+
+Mage skill54 targets a live player on the same map and removes represented group4 debuffs in newest-first attachment order, including their retained refresh history. The current rebuild handles Ice slow, stun, freeze and poison, applying each effect's removal callback and broadcasting the resulting magic state. It pays the configured MP and sends a support result; other group4 effect types remain unresolved.
+
+The matching Original, Debug and Release agree in a two-player poison cleanse: a real poison is removed, both viewers see the state clear and cast result, the caster pays the supplied MP74, no poison tick follows, reagent persistence matches, and both actors retire normally. [Original evidence](../reverse/MAGE_PURGE_PREREQUISITES.md), [traces](../../tests/parity/traces/mage-purge/README.md). Slow, stun, freeze and mixed-effect removal are statically recovered and covered by order-unit checks but have not yet been compared against the original at runtime. Other target rules, SQL and actual-client play remain open.

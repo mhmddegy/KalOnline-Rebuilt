@@ -1,0 +1,21 @@
+# Account storage on character load
+
+DataSvrT's character-load reply places a separate storage collection immediately after the inventory collection. The Clean Repack Data code at `0x4132AD` queries up to 72 inventory rows by character PID and requires `Info & 0x10 = 0`. At `0x4135DD` it queries up to 100 storage rows by account UID and requires `Info & 0x10 != 0`. Each section starts with its own byte count and uses the same 26-byte item row layout. [Persisted item fields](CHARACTER_INVENTORY.md#persisted-row)
+
+Main reads the storage count at `0x4578B6`. Under the item lock, it copies each full row and advances by 26 bytes at `0x45792A`. The pair helper at `0x472830` gets the key from row offset 2 and copies the complete raw record. The separate tree at player offset `0x468` retains the first row for an IID and compares keys as signed integers at `0x418703`. This path has no item-definition lookup. The initial client inventory serializer at `0x457F60` walks the character inventory tree at offset `0x42C`.
+
+The confirmed Main PE and active IDB match at `0x4578B0–0x457943`, `0x472830–0x47285F`, `0x470890–0x470A38`, and `0x4186F0–0x41870B`. The raw copy uses six dwords and one word at `0x47283F–0x472853`. Duplicate insertion returns the existing iterator and a false result at `0x470A1C–0x470A2B`.
+
+Acceptance uses synthetic rows with distinct extension bytes and a disposable catalog. Storage preserves complete rows and the first duplicate in signed IID order. A truncated collection rejects the profile without publishing partial data. The fixture checks that DataSvrT selects the active account's storage, excludes the other account and mismatched PID and flag rows, and leaves the initial client inventory bytes and all stored SQL rows unchanged.
+
+Both Win32 component harnesses verified complete row retention, signed order, first duplicate retention, zero-count clearing, and failure before a partial read. The scripted client retried selection after a truncated row and then activated with a populated storage section. In the live fixtures, successful character load and restart preserved the exact initial inventory frame. The client list recovered the single expected 26-byte row from DataSvrT. The complete catalog comparison covered every item row. [Whole withdrawal from the client](STORAGE_TRANSFERS.md#whole-withdrawal-from-the-client)
+
+## Client list request
+
+Decoded client opcode 52 reaches jump slot 41 at `0x4565F0` after the subtraction at `0x452EEE`. The case at `0x453F1E` requires `(playerFlags & 9) == 8` and calls `CPlayer::StorageInfo` at `0x453F3A`. The dispatcher reads no request fields. The active session selects the storage owner.
+
+`CPlayer::StorageInfo` writes client opcode 88 at `0x45EBAC`, walks the cached tree in signed IID order, and copies each raw 26-byte row at `0x45EC37–0x45EC39`. It writes the one-byte count at offset 3 and the length `4 + 26 * count` at `0x45EC75`. It sends the frame even for an empty account, which has decoded bytes `04 00 58 00`. The list uses the loaded snapshot and sends no database request. The relevant dispatch, jump slot, and handler bytes match the confirmed Main PE at `0x452EEE–0x452F10`, `0x4565F0–0x4565F3`, `0x453F1E–0x453F43`, and `0x45EB90–0x45EC9E`.
+
+Both Win32 component suites verified the exact empty and signed-order multirow frames. The scripted client checked silence before entry. After entry and again after restart, both the scripted client and the live sibling fixture requested the list with and without body bytes. Each response held the same exact owned row. The full `Item` catalog remained unchanged. The batch-storage Original/rebuild controls now verify exact raw storage lists, temporary versus normal-reload metadata and supported class transfers. The complete connected Money-version group remains pending its evidenced Data compatibility correction. [Current scope](BATCH_STORAGE.md).
+
+The original deposit and withdrawal requests are separate entered-client cases at `0x453F44` and `0x453FA7`. They read a service identifier and item count before entering `PutInStorage` or `PutOutStorage`. These paths require a nearby service and use additional capacity, item type, and quantity checks. The read-only list depends only on the loaded account snapshot. [Whole-item transfer persistence](STORAGE_TRANSFERS.md)

@@ -1,0 +1,47 @@
+# Thunder against ordinary monsters
+
+The Clean Repack Main PE has SHA-256 `D7CDC970F301EA7E23F8C52697DCF881A40C08B270FCAFA2DBE2B89314316DF4`. The 37 captured ranges agree byte-for-byte with the active IDB. [Raw comparison](../reverse/thunder-execution-evidence.json)
+
+## Ownership and configuration
+
+The class-zero factory constructs the Thunder prototype through `0x4AEA3C → 0x48DDD0`. The constructor assigns vtable `0x4BC690` at `0x48DDE2`. The factory saves the pointer at `0x4AEA59`, sets key 3 at `0x4AEA5C` and inserts it at `0x4AEA70`. The class builds a separate learned instance from a copy of its prototype at `0x47F760`. During DB load the later record overwrites the learned slot at `0x47F72E`. Base construction clears the pacing deadline at `0x480DE9`. A subsequent rank upgrade changes the existing instance, preserving that clock.
+
+`CInitSkill::Set` at `0x47EEF0` reads the `mp` field into config offset `0x44`. The token table sets `delay` to decimal 60 at `0x4AD84D–0x4AD874`. That case writes its first value into offset `0x4C` at `0x47EFB2`. At `0x47EFCB–0x47EFD1` it adds the second value to the first and writes their sum into offset `0x50`. The third value is kept separately. Registration copies the MP value, first delay and summed delay into prototype offsets `0x24`, `0x28` and `0x2C` at `0x47F339`, `0x47F351` and `0x47F35D`. The Thunder hooks return base MP plus rank at `0x48DF00` and effective weapon attack speed plus summed delay at `0x481F10`. The built-in prototype defaults these config fields to zero. Level, specialty and prerequisite checks apply to progression.
+
+## Request and clocks
+
+Entered client opcode 16 at `0x453353` reads `bbd {skillIndex,targetKind,targetRuntimeId}`. The entered state is `(clientState & 9) == 8`. After the index read it clears active entry protection and writes the current player attack clock at `0x453385–0x4533B5`. It calls `0x47FBB0`, which resolves the learned slot. Ordinary Thunder resolves a monster for kind 1 and a player for kind 0. Supported use here targets ordinary or inactive monsters.
+
+The eligibility function at `0x480E80` requires normal living actors, the same map, general state `0x200` clear on the player, equipped slot 0, sufficient MP, and a successful attack-eligibility call. The equipped-bit getter at `0x427BE0` tests `player[141] & (1 << slot)`. Weapon installation at `0x427B22` sets slot 0. Player vtable slot `+0xB0` resolves to `0x46AE50`. The neutral monster route at `0x46AEAB–0x46AEE5` permits a true monster outside terrain mask `0x100000`. This route has no attacker-distance test. The general and magic state exclusions and the guild-war branch have additional scope beyond the neutral fixture.
+
+The learned skill can broadcast actor action zero if a target is absent or fails eligibility. `0x4817BB` and `0x481931` require a nonzero first delay field. An unlearned slot never invokes this hook. Failed eligibility does not reset the skill deadline or debit MP.
+
+For each accepted attempt, `0x480F20` saves the previous per-skill deadline, writes DWORD `now + fullInterval`, and uses unsigned `now >= previousDeadline` to select the full interval. An early repeat uses DWORD `now + fullInterval - previousDeadline` instead. The separate player attack clock at `0x481813–0x481822` uses a fresh sample plus attack speed alone. The player then faces the target. Ordinary and inactive monsters have a zero-return block slot `+0x94`.
+
+## Damage and effects
+
+`0x482000` rolls the player's physical attack before the hit roll. Vtable hook `0x48DDF0` adds `8 * rank`; hook `0x48DE10` adds `rank / 2` to the hit difference. The common hit rate at `0x43DA00` applies the signed level revision, target dodge and clamped table. A fixed attack range consumes no random draw at `0x406E10`. A miss invokes target defense. For ordinary monsters `0x43AEB0` can acquire an unselected target without recording damage.
+
+A hit calls the secondary attack getter `0x46C9F0`. The neutral sword profile has the accumulator at `player+0x254` equal to zero, which returns zero before any secondary random draw. At `0x482088–0x4820A1` the primary value multiplies the effective interval by the adjusted physical roll using the low DWORD and divides unsigned by full interval. The monster damage virtual at `0x4820B0` enters ordinary `0x43ABB0` or inactive `0x441030`. The physical default uses signed level adjustment, melee defense and absorption at `0x43AD50`. Positive post-defense damage reaches the fatal roll at `0x43EAC0`; neutral Thunder has zero fatal chance and still consumes the draw. The resulting loss clamps to remaining HP. A positive loss updates direction, ordinary recovery, Rage if applicable, and contribution ownership through the same monster damage callbacks. Ordinary defeat runs kill, experience and death before returning to the skill. [Normal attack](MONSTER_COMBAT.md) · [Experience](MONSTER_EXPERIENCE.md) · [Recovery](MONSTER_RECOVERY.md)
+
+At `0x4818DB`, the skill subtracts MP via `0x481040` even after a miss. Current MP is owner-only S2C69 `bw {8,currentMp}`, written at `0x45911B`. This follows any death or experience notice from the damage call. The S2C63 result then uses `bddbbwwb {index,attackerId,targetId,1,rank,primaryLoss,secondaryLoss,flags}` at `0x481924`, with the scene centered on the attacker. Flag bits are accepted damage, fatal and block. This result has 19 total bytes. It sends zero loss and flags for a neutral miss. Retirement saves the current MP with the regular DB2 character row.
+
+## Acceptance and open scope
+
+Use generated class-zero learned rows and a fixed 121 physical roll against a level-one ordinary monster. Rank one adds 8 before scaling. With attack speed 1,000 and `(delay 100 300 0)`, a full hit deals 129 and a repeat 700 ms later deals 64 before defense. Test owner-only MP, shared result, missing/retired target action zero when configured, insufficient MP, and kill/experience/death before the MP and result frames. The later learned row must determine the rank. An absent definition record uses prototype defaults.
+
+## Matching-original runtime
+
+The fingerprinted original passed the learned attack, insufficient MP and early-repeat cases on authored terrain. With MP 157, base cost 10 and zero delays, it sent the owner MP update for cost 11 before the first S2C63 for 129 damage. A later full cast killed the 133 HP target with applied loss 4. The wire sent private kill 64 and ordinary death 61 before the lethal MP update and skill result. Two paid casts left MP 135 in the full DB2 logout save. The ordinary unlearned, absent and retired requests sent no result or debit. The low-MP case preserved the available MP, including the ordinary passive increment.
+
+The nonzero-delay run used base MP 44 and delays 100/300/0. The owner started at 324 MP and received 279, 234 and 189 after its three accepted casts. The original observed damage was 129, 64 and 77 in the first retained run. The timed middle result of 64 fell within the expected 63–68 range for the measured 692–742 ms dispatch interval. Missing and retired target requests emitted S2C61 with the caster ID and action zero before the exit-permission fence. The final DB2 carried MP 189. The scripted database peer received no immediate write during these experience-free casts. [Archived reference contracts](../../tests/parity/traces/README.md#thunder)
+
+The original and both standalone Win32 configurations passed all three cases. Every normalized capture matched its archived original byte for byte. In the fresh paced comparison, each build's early successful hit dealt 66 HP within its independently measured 63–67 damage bounds. The Release run had one accepted ordinary miss, which sent a zero-loss S2C63, spent 45 MP and reduced the final DB2 MP from 189 to 144. All remaining DB2 bytes matched the corresponding fixture expectations. The player was the only client in these process comparisons.
+
+## Native and sibling verification
+
+Both standard Win32 solution builds generated EXE, PDB and MAP and passed all twelve native scripted groups. The Thunder case uses later duplicate rank one, a fixed attack121 and `(mp 36) (delay 100 300 0)`. Exact injected ticks produce losses 129, 64 and 77 against HP270, spending 37 MP per cast and awarding 15 experience. It verifies owner-only MP, shared results, configured abort for missing and retired targets, independent learned/weapon/funds gates and exact property saves. Pre-entry requests stay quiet. KO state is checked in the implementation; its separate learned-and-armed runtime fixture remains open.
+
+The real sibling run in `mainsvrt-data-session-f6a2d8ce85e84fb5a08af29776a23512` passed both Main harness configurations against rebuilt Release AuthSvrT game-listener and DataSvrT peers. A dedicated owned player loaded skill3/rank1 and its equipped sword, completed the three casts with entry Z0 and received a same-PID load after logout. Disposable SQL verified one full property update carrying HP149, MP46, EXP15 and position `(1032,1024,0)`, preserved the skill and sword, and left another owner's player, rank and item unchanged. The harness restored its owned rows before the catalog comparison. The same run also passed stat/Vitality and generic skill progression, manual equipment, ordinary promotion and saved-position travel.
+
+Player targets, guild-war eligibility, general skill preparation and other skill classes, fatal and secondary weapon modifiers, and nonneutral combat states remain separate work.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <EngineSourceDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))</EngineSourceDirectory>
+    <EngineBuildRoot Condition="'$(EngineBuildRoot)' == ''">$(EngineSourceDirectory)..\..\build\engine</EngineBuildRoot>
+    <EngineBuildDirectory>$([MSBuild]::NormalizeDirectory('$(EngineSourceDirectory)', '$(EngineBuildRoot)'))</EngineBuildDirectory>
+    <OutDir>$(EngineBuildDirectory)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(EngineBuildDirectory)obj\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <Target Name="ValidateEngineBuildDirectory" BeforeTargets="PrepareForBuild">
+    <Error
+      Condition="$([System.String]::Copy('$(EngineBuildDirectory)').ToUpperInvariant().StartsWith($([System.String]::Copy('$(EngineSourceDirectory)').ToUpperInvariant())))"
+      Text="EngineBuildRoot must be outside the source checkout." />
+  </Target>
+</Project>

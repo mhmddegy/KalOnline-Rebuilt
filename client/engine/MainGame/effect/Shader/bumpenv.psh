@@ -1,0 +1,27 @@
+ps_2_0
+
+dcl		t0					// bump map texture coordinates
+dcl		t1					// background texture coordinates (clip coordinates)
+dcl		t2					// diffuse color
+dcl_2d	s0					// bump map
+dcl_2d	s1					// background texture
+
+def		c1, 2.0, 2.0, 0.0, 0.0
+def		c2, -1.0, -1.0, 0.0, 0.0
+def		c3, 0.5, -0.5, 0.0, 0.0
+def		c4, 0.5, 0.5, 0.0, 0.0
+
+texld	r0, t0, s0			// bump map
+mov		r1, c2
+mad		r0, r0, c1, r1		// normalize to -1.0 ~ 1.0
+mul		r0, r0, t2			// scale by diffuse color
+
+rcp		r1.x, t1.w
+mul		r1, t1, r1.xxxx		// perspective division
+mul		r1, r1, c3
+add		r1, r1, c4
+
+add		r0, r1, r0			// perturb texture coordinates
+texld	r0, r0, s1
+
+mov		oC0, r0

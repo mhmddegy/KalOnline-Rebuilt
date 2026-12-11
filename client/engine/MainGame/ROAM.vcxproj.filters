@@ -1,0 +1,1124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Game_Object">
+      <UniqueIdentifier>{be2a9f3e-a6ad-4cd3-8ca7-e0cf9a979f1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="D3D Framework">
+      <UniqueIdentifier>{e813a0bd-1848-43be-b00c-32659e85b68b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems">
+      <UniqueIdentifier>{107a9361-af44-4289-aeec-f82c90f6ae09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\shader files">
+      <UniqueIdentifier>{1d5702b2-5291-4f2c-961c-b6228bdde8b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Particle">
+      <UniqueIdentifier>{2d8d0e93-9dc3-471b-8257-27b28dca6118}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Explosion">
+      <UniqueIdentifier>{41a56f9b-244c-4e78-bdb0-4217844bcb6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Polyline">
+      <UniqueIdentifier>{a38f3970-6e5c-42b5-a66e-73eade8bf892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Donut">
+      <UniqueIdentifier>{d411715c-fccf-46c3-944c-6cc03500eaee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Sprite">
+      <UniqueIdentifier>{72681546-1611-443d-bcad-bed4acbc5ead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect_Systems\Fx">
+      <UniqueIdentifier>{7bcbd9d7-6d47-41d2-a581-8c28564e1eea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resource">
+      <UniqueIdentifier>{2922075e-7c94-45fc-bab4-e1f123facb01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resource\Config">
+      <UniqueIdentifier>{ae73286e-ef11-4b28-8401-ecdd23694911}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resource\cursor">
+      <UniqueIdentifier>{1e778e1d-15c6-4e9c-bb10-ed049b304441}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Jpg_Lib">
+      <UniqueIdentifier>{e5f39901-3a5a-496a-801d-ff1b936baa49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game_Systems">
+      <UniqueIdentifier>{4bbea5ab-412c-4dd3-af5e-83f7eb002afe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game_Systems\develop_diob">
+      <UniqueIdentifier>{89dd9873-fe2e-45ac-8a62-ba0a101010c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game_Systems\Contents_Hypertext">
+      <UniqueIdentifier>{25195fe3-893a-4e5a-b0a7-1211a05ad962}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utility">
+      <UniqueIdentifier>{e41a3f83-6988-4800-8d85-ad9afdda12fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{7470e867-bd99-4b0d-b7a2-c2325241bdf9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\interfaces03">
+      <UniqueIdentifier>{9f6aa43c-263c-4926-8b42-f988c9202a42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tools">
+      <UniqueIdentifier>{41e5277c-f776-4e78-9454-921340634d6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{3855af26-ca2d-4923-a3cc-89a8d0174466}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model">
+      <UniqueIdentifier>{390ff22f-e3cd-4c33-8bda-a3ddbf19a048}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Map">
+      <UniqueIdentifier>{abbdf87f-4939-4ca0-841a-8486cd2f63ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Defines">
+      <UniqueIdentifier>{4fe0161b-1569-4ece-b36b-3545266d598b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Security">
+      <UniqueIdentifier>{9350c114-0b38-49d2-8dc2-03db51bb157d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Contents">
+      <UniqueIdentifier>{6b27e19b-a38c-495d-b71e-370bf3e02247}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameState">
+      <UniqueIdentifier>{59563598-a4c9-4d29-b74e-8342de4df2c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameState\Header Files">
+      <UniqueIdentifier>{cd6ed73f-b796-439e-ae9c-b86f2e750a6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameState\Source Files">
+      <UniqueIdentifier>{a5eb273a-792f-4a1a-8092-044754c9b887}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameState\Inline Files">
+      <UniqueIdentifier>{c471e42a-fe9d-4351-bd70-b14827a9258e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GroupSystem">
+      <UniqueIdentifier>{aca71938-2189-4f3e-9259-8e92d2faf004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GroupSystem\Header Files">
+      <UniqueIdentifier>{f30d4096-ea54-4043-894f-8d26947ff289}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GroupSystem\Source Files">
+      <UniqueIdentifier>{5c5c9bf9-00d6-4e1e-aaea-31be6b2017ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GroupSystem\Inline Files">
+      <UniqueIdentifier>{e400b447-036d-4eba-8c40-552cf3a4b870}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network">
+      <UniqueIdentifier>{73cb3613-0689-4547-9c75-52249db69022}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network\SocketMsg">
+      <UniqueIdentifier>{d9a3cb45-b010-4067-8432-51cdb752cf8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network\SocketMsg\Packets">
+      <UniqueIdentifier>{df5cc87a-f4f4-41dd-9125-14f7ec8a05c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network\SocketMsg\Contents_Packets">
+      <UniqueIdentifier>{fb39959f-ad1c-47fa-bd59-2df5b117935a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem">
+      <UniqueIdentifier>{ead95508-a110-4e6f-8c1c-d3a0ef66a1f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\Common">
+      <UniqueIdentifier>{176d9b1c-96b6-42e0-b1f7-723efa50c1b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\Common\Header Files">
+      <UniqueIdentifier>{261eff0d-f14d-4647-abf0-8f4571f98f4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\Common\Inline Files">
+      <UniqueIdentifier>{22b49836-3c20-46c2-ac66-e01613201d64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\Common\Source Files">
+      <UniqueIdentifier>{3ed936a3-8cfc-4488-ac38-255df825cc76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem">
+      <UniqueIdentifier>{3b0812c5-9aa4-44a0-82f8-3f2f66749413}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Header Files">
+      <UniqueIdentifier>{42418ee0-4b5f-4ec5-8110-aa20905a8bfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Header Files\action">
+      <UniqueIdentifier>{b6702a0a-ade4-455d-9096-fc9b3d2ea0a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Header Files\condition">
+      <UniqueIdentifier>{64b14d6b-5472-40fa-bbea-a7213bd7cb08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Header Files\event">
+      <UniqueIdentifier>{893db04f-9ee2-40a5-b361-9485cd8a0009}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Header Files\system">
+      <UniqueIdentifier>{1f4bc40c-2f7a-4462-bb5b-3dff19c0ad78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Inline Files">
+      <UniqueIdentifier>{8bf6cf7b-17f6-4626-8382-7f8679d8f019}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Inline Files\action">
+      <UniqueIdentifier>{7333cac6-34a5-46f7-91f2-7f4016b26250}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Inline Files\condition">
+      <UniqueIdentifier>{b2daa73b-a560-4aa9-83eb-4d83afcc8438}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Inline Files\event">
+      <UniqueIdentifier>{8863c178-e657-49b9-9af3-2be11d1d51d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Inline Files\system">
+      <UniqueIdentifier>{4d5fc593-0a03-4572-83b3-dd5ac1f7df70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Source Files">
+      <UniqueIdentifier>{859f6fdb-64ad-4eeb-aa2d-203f2e9b3d29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Source Files\action">
+      <UniqueIdentifier>{b7e45a3a-bd12-417f-977f-f69155a45ed1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Source Files\condition">
+      <UniqueIdentifier>{1d2fec54-431d-4caa-a59f-7bbd1e9e28af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Source Files\event">
+      <UniqueIdentifier>{c84377a4-683b-41dd-8a02-e6aff2d931da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\TriggerSystem\Source Files\system">
+      <UniqueIdentifier>{9776d07b-66b4-4958-8eff-3d3eb6d08146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem">
+      <UniqueIdentifier>{7551e002-45f3-480b-90e1-b4dda8788ad0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Header Files">
+      <UniqueIdentifier>{92dea1b8-454f-4a71-833c-c1bba43ea960}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Header Files\system">
+      <UniqueIdentifier>{f4622e9e-eef6-4cf7-bec8-5cc92fc146ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Header Files\sequence">
+      <UniqueIdentifier>{07ed6481-0585-40d2-9d40-9b8a4c3015dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Inline Files">
+      <UniqueIdentifier>{4be77b74-311c-454d-9070-331f1be53aa3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Inline Files\system">
+      <UniqueIdentifier>{aee78810-e008-4d7c-b73a-84c0e193039c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Inline Files\sequence">
+      <UniqueIdentifier>{742d2318-7b9d-46f1-bf0f-2aec8a832aa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Source Files">
+      <UniqueIdentifier>{6947356a-9e40-4ffc-87fa-644772c7a29b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Source Files\system">
+      <UniqueIdentifier>{c4f59648-0285-4ca7-b995-bc6bfb1d5661}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriggerSystem\SequenceSystem\Source Files\sequence">
+      <UniqueIdentifier>{a7b6be1c-d53d-40cf-a82a-d8c345d06e0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IndiSystem">
+      <UniqueIdentifier>{948036e7-c7af-4023-bc2b-0533f514ec5f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GameData\GameCharacter.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameEffect.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="gamedata\GameEffectBoneModel.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameEnv.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameItem.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameMonster.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="gamedata\GameNpc.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameObject.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameSkill.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\GameUser.cpp">
+      <Filter>Game_Object</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\d3dapp.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\d3denumeration.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\d3dfont.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\d3dsettings.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\d3dutil.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\dsutil.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DFramework\dxutil.cpp">
+      <Filter>D3D Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Projectile\Effect_Projectile.cpp">
+      <Filter>Effect_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Shader.cpp">
+      <Filter>Effect_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Particle\Effect_Particle.cpp">
+      <Filter>Effect_Systems\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Particle\shader_ParticleSystem.cpp">
+      <Filter>Effect_Systems\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Explosion\Effect_Explosion.cpp">
+      <Filter>Effect_Systems\Explosion</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Explosion\Shader_Explosion.cpp">
+      <Filter>Effect_Systems\Explosion</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Polyline\Effect_Polyline.cpp">
+      <Filter>Effect_Systems\Polyline</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Donut\Effect_Donut.cpp">
+      <Filter>Effect_Systems\Donut</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Sprite\Effect_Sprite.cpp">
+      <Filter>Effect_Systems\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect\Effect_Fx\Effect_Fx.cpp">
+      <Filter>Effect_Systems\Fx</Filter>
+    </ClCompile>
+    <ClCompile Include="Event.cpp">
+      <Filter>Game_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="KGameSys.cpp">
+      <Filter>Game_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="KGameSys_cpp\KGameSys_DV.cpp">
+      <Filter>Game_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="KGameSysEX.cpp">
+      <Filter>Game_Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="getdxver.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="IOException.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Lisp.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="misc.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="SharedMemoryLib.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Utility.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="CControlEx.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Control.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="HyperElement.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="HyperView.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KControl.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KInterface00.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KInterface01.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KInterface02.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KInterface03.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectEditor.cpp">
+      <Filter>Tools</Filter>
+    </ClCompile>
+    <ClCompile Include="HyperViewer.cpp">
+      <Filter>Tools</Filter>
+    </ClCompile>
+    <ClCompile Include="MapEditor.cpp">
+      <Filter>Tools</Filter>
+    </ClCompile>
+    <ClCompile Include="LEngine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="SunLight.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XEngine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XFile.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XFont.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XMacro.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XModel.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XObjectDB.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XParser.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XScript.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XSound.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="XSystem.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="MMap.cpp">
+      <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="Region.cpp">
+      <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="roam.cpp">
+      <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="security\CFileIO.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="security\MD5Checksum.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="GameState\CFSM.cpp">
+      <Filter>GameState\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameState\CGameState.cpp">
+      <Filter>GameState\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameState\CGameStateFSM.cpp">
+      <Filter>GameState\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupSystem\CGroup.cpp">
+      <Filter>GroupSystem\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupSystem\CGroupMgr.cpp">
+      <Filter>GroupSystem\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupSystem\CParty.cpp">
+      <Filter>GroupSystem\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupSystem\CRaider.cpp">
+      <Filter>GroupSystem\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupSystem\CTeam.cpp">
+      <Filter>GroupSystem\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="KSocket.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="SocketClient.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="WinSock.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="network\CSocketMsg.cpp">
+      <Filter>Network\SocketMsg</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_CREATENPC.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_CREATEPLAYER.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_MESSAGE.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_MESSAGEEX.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_MESSAGEV.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="network\Packets\S2C_MESSAGEVEX.cpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\Common\CKalScript.cpp">
+      <Filter>TriggerSystem\Common\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\Common\CRtti.cpp">
+      <Filter>TriggerSystem\Common\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\randomc\mersenne.cpp">
+      <Filter>TriggerSystem\Common\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CTextAction.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\action</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CCondition.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\condition</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\condition</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\condition</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\event\CEvent.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\event</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\event\CTimerEvent.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\event</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\CTrigger.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\system</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\TriggerSystem\CTriggerMgr.cpp">
+      <Filter>TriggerSystem\TriggerSystem\Source Files\system</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\SequenceSystem\CSequenceMgr.cpp">
+      <Filter>TriggerSystem\SequenceSystem\Source Files\system</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.cpp">
+      <Filter>TriggerSystem\SequenceSystem\Source Files\sequence</Filter>
+    </ClCompile>
+    <ClCompile Include="TriggerSystem\SequenceSystem\Sequence\CSequence.cpp">
+      <Filter>TriggerSystem\SequenceSystem\Source Files\sequence</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GameData\GameCharacter.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameEffect.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="gamedata\GameEffectBoneModel.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameEnv.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameItem.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameMonster.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="gamedata\GameNpc.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameObject.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameSkill.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameUser.h">
+      <Filter>Game_Object</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3dapp.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3denumeration.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3dfont.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3dres.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3dsettings.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\d3dutil.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\dsutil.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DFramework\dxutil.h">
+      <Filter>D3D Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Projectile\Effect_Projectile.h">
+      <Filter>Effect_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Shader.h">
+      <Filter>Effect_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Particle\Effect_Particle.h">
+      <Filter>Effect_Systems\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Particle\Effect_Particle_System.h">
+      <Filter>Effect_Systems\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Particle\shader_ParticleSystem.h">
+      <Filter>Effect_Systems\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Explosion\Constants.h">
+      <Filter>Effect_Systems\Explosion</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Explosion\Effect_Explosion.h">
+      <Filter>Effect_Systems\Explosion</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Explosion\Shader_Explosion.h">
+      <Filter>Effect_Systems\Explosion</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Polyline\Effect_Polyline.h">
+      <Filter>Effect_Systems\Polyline</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Donut\Effect_Donut.h">
+      <Filter>Effect_Systems\Donut</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Sprite\Effect_Sprite.h">
+      <Filter>Effect_Systems\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\Effect_Fx\Effect_Fx.h">
+      <Filter>Effect_Systems\Fx</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>resource</Filter>
+    </ClInclude>
+    <ClInclude Include="ijl.h">
+      <Filter>Jpg_Lib</Filter>
+    </ClInclude>
+    <ClInclude Include="Event.h">
+      <Filter>Game_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys.h">
+      <Filter>Game_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\KGameSys_DV.h">
+      <Filter>Game_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSysEX.h">
+      <Filter>Game_Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\KGameSys_cpp_End.h">
+      <Filter>Game_Systems\develop_diob</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\AgreeUser.h">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\AgreeUser.hpp">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Hell.h">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Hell.hpp">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Raiders.h">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Raiders.hpp">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\ReturnUser.h">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\ReturnUser.hpp">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Summon.h">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\Contents\Summon.hpp">
+      <Filter>Game_Systems\Contents_Hypertext</Filter>
+    </ClInclude>
+    <ClInclude Include="IOException.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Link.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Lisp.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="misc.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="SharedMemoryLib.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Utility.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="CControlEx.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Control.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="HyperElement.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="HyperView.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="HyperViewer.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KControl.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface00.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface01.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface02.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface03.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface03_cpp\KInterface03_cpp_S3.h">
+      <Filter>UI\interfaces03</Filter>
+    </ClInclude>
+    <ClInclude Include="KInterface03_cpp\KInterface03_cpp_S31.h">
+      <Filter>UI\interfaces03</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectEditor.h">
+      <Filter>Tools</Filter>
+    </ClInclude>
+    <ClInclude Include="MapEditor.h">
+      <Filter>Tools</Filter>
+    </ClInclude>
+    <ClInclude Include="KGameSys_cpp\KGameSys_cpp_S34.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="LEngine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="SunLight.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XEngine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XFile.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XFont.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XMacro.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XModel.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XObjectDB.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XParser.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XScript.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XSound.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="XSystem.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelHeader.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="MapHeader.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="MMap.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Region.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="roam.h">
+      <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="security\CFileIO.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="security\MD5Checksum.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="security\MD5ChecksumDefines.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState\CFSM.h">
+      <Filter>GameState\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState\CGameState.h">
+      <Filter>GameState\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState\CGameStateFSM.h">
+      <Filter>GameState\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState\CState.h">
+      <Filter>GameState\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState\TSingleton.h">
+      <Filter>GameState\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\CGroup.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\CGroupMgr.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\CParty.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\CRaider.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\CTeam.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupSystem\IElement.h">
+      <Filter>GroupSystem\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="KSocket.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="SocketClient.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="WinSock.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="network\CSocketMsg.h">
+      <Filter>Network\SocketMsg</Filter>
+    </ClInclude>
+    <ClInclude Include="network\CSocketMsgs.h">
+      <Filter>Network\SocketMsg</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_CREATENPC.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_CREATEPLAYER.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_MESSAGE.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_MESSAGEEX.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_MESSAGEV.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_MESSAGEVEX.h">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_SERVER_MOVE_REGIST.hpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_SUMMON.hpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="network\Packets\S2C_WHANIN_USER_MOVE.hpp">
+      <Filter>Network\SocketMsg\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\Common\CKalScript.h">
+      <Filter>TriggerSystem\Common\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\Common\CRtti.h">
+      <Filter>TriggerSystem\Common\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\randomc\randomc.h">
+      <Filter>TriggerSystem\Common\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CTextAction.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\action</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CCondition.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\condition</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\condition</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\condition</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\event\CEvent.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\event</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\event\CTimerEvent.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\event</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\CTrigger.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\system</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\TriggerSystem\CTriggerMgr.h">
+      <Filter>TriggerSystem\TriggerSystem\Header Files\system</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\SequenceSystem\CSequenceMgr.h">
+      <Filter>TriggerSystem\SequenceSystem\Header Files\system</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.h">
+      <Filter>TriggerSystem\SequenceSystem\Header Files\sequence</Filter>
+    </ClInclude>
+    <ClInclude Include="TriggerSystem\SequenceSystem\Sequence\CSequence.h">
+      <Filter>TriggerSystem\SequenceSystem\Header Files\sequence</Filter>
+    </ClInclude>
+    <ClInclude Include="dds.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="stdafx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Effect\Shader\blur.psh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\blur.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\bumpenv.psh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\bumpenv.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="effect\shader\BumpWaves.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\Effect_Explosion.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\Effect_Explosion_0.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\Effect_Explosion_1.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\Effect_Particle_System.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\Effect_SoftParticle_System.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\heatHazeMask.psh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\heatHazeMask.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="effect\shader\MotionBlur.fx">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\rigidmesh.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\ShadowMap.fx">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\skinmesh.psh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\skinmesh.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="effect\shader\Trace.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Effect\Shader\uvwaves.vsh">
+      <Filter>Effect_Systems\shader files</Filter>
+    </None>
+    <None Include="Res\cursor0.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor1.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor2.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor3.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor4.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor5.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor6.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="Res\cursor8.cur">
+      <Filter>resource\cursor</Filter>
+    </None>
+    <None Include="GameState\CFSM.inl">
+      <Filter>GameState\Inline Files</Filter>
+    </None>
+    <None Include="GameState\CGameStateFSM.inl">
+      <Filter>GameState\Inline Files</Filter>
+    </None>
+    <None Include="GameState\CState.inl">
+      <Filter>GameState\Inline Files</Filter>
+    </None>
+    <None Include="GroupSystem\CGroup.inl">
+      <Filter>GroupSystem\Inline Files</Filter>
+    </None>
+    <None Include="GroupSystem\CGroupMgr.inl">
+      <Filter>GroupSystem\Inline Files</Filter>
+    </None>
+    <None Include="GroupSystem\CParty.inl">
+      <Filter>GroupSystem\Inline Files</Filter>
+    </None>
+    <None Include="GroupSystem\CRaider.inl">
+      <Filter>GroupSystem\Inline Files</Filter>
+    </None>
+    <None Include="GroupSystem\CTeam.inl">
+      <Filter>GroupSystem\Inline Files</Filter>
+    </None>
+    <None Include="TriggerSystem\Common\CKalScript.inl">
+      <Filter>TriggerSystem\Common\Inline Files</Filter>
+    </None>
+    <None Include="TriggerSystem\Common\CRtti.inl">
+      <Filter>TriggerSystem\Common\Inline Files</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\action\CTextAction.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\action</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\condition\CCondition.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\condition</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\condition</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\condition</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\event\CEvent.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\event</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\event\CTimerEvent.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\event</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\CTrigger.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\system</Filter>
+    </None>
+    <None Include="TriggerSystem\TriggerSystem\CTriggerMgr.inl">
+      <Filter>TriggerSystem\TriggerSystem\Inline Files\system</Filter>
+    </None>
+    <None Include="TriggerSystem\SequenceSystem\CSequenceMgr.inl">
+      <Filter>TriggerSystem\SequenceSystem\Inline Files\system</Filter>
+    </None>
+    <None Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.inl">
+      <Filter>TriggerSystem\SequenceSystem\Inline Files\sequence</Filter>
+    </None>
+    <None Include="TriggerSystem\SequenceSystem\Sequence\CSequence.inl">
+      <Filter>TriggerSystem\SequenceSystem\Inline Files\sequence</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="winmain.rc">
+      <Filter>resource</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="ijl15l.lib">
+      <Filter>Jpg_Lib</Filter>
+    </Library>
+  </ItemGroup>
+</Project>

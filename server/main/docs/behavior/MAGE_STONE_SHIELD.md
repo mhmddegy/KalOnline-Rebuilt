@@ -1,0 +1,5 @@
+# Mage Stone Shield
+
+Mage skills 17–21 cast Stone Shield on the caster. On a valid cast, the configured `value1` adds absorption and `value2` adds both defense channels for 900 seconds, and magic state bit4 becomes visible. The cast pays the configured MP and broadcasts a self-target skill result. If any type-1 Stone Shield is already active, another valid cast leaves the existing values and deadline in place but still pays and reports success. The shield is removed through the shared group-two effect cleanup and natural expiry paths.
+
+Original, Debug and Release match the recorded level-9 entered fixture for skill17's first cast, skill18 as a higher-template duplicate, further paid repeats, insufficient-MP abort and retirement. [Evidence and exact scope](../reverse/MAGE_STONE_SHIELD_PREREQUISITES.md); [traces](../../tests/parity/traces/mage-stone-shield/README.md). Damage reduction in combat, skills19–21 runtime, expiry, death and removal, SQL and actual client play remain unverified.

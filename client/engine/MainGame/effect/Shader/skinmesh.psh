@@ -1,0 +1,5 @@
+ps_2_0
+dcl t0.x
+mov r0,t0.x
+mov oC0,r0
+

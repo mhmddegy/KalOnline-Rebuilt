@@ -1,0 +1,30 @@
+#pragma once
+
+#include <ostream>
+#include <sstream>
+#include <string>
+
+namespace std {
+    class strstream {
+    public:
+        template <class T>
+        strstream& operator<<(const T& value) {
+            m_stream << value;
+            return *this;
+        }
+
+        strstream& operator<<(std::ostream& (__cdecl *manip)(std::ostream&)) {
+            manip(m_stream);
+            return *this;
+        }
+
+        const char* str() const {
+            m_cache = m_stream.str();
+            return m_cache.c_str();
+        }
+
+    private:
+        std::ostringstream m_stream;
+        mutable std::string m_cache;
+    };
+}

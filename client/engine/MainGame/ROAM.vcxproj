@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{DD38BDAE-08BC-4D9F-A6EE-D96186548449}</ProjectGuid>
+    <RootNamespace>ROAM</RootNamespace>
+    <SccProjectName />
+    <SccAuxPath />
+    <SccLocalPath />
+    <SccProvider />
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseOfAtl>false</UseOfAtl>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <Import Project="EngineBuild.props" />
+  <PropertyGroup>
+    <TargetName>engine</TargetName>
+    <TargetName Condition="'$(Configuration)' == 'Debug'">engined</TargetName>
+    <EngineFeatureDefinitions>KAL_CONFIG_DECODE_NUMBER=47;MAP_START=20;MAP_END=50</EngineFeatureDefinitions>
+  </PropertyGroup>
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkIncremental>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      
+      <AdditionalOptions>/Zc:forScope- %(AdditionalOptions)</AdditionalOptions><Optimization>Disabled</Optimization>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <AdditionalIncludeDirectories>.;..\dependency\DX90SDK\INCLUDE;..\dependency\HShieldVista32\Include;_tool\KAL_IDE_Win32_renewal\include;..\dependency\boost_1_34_1;triggersystem\randomc;triggersystem\Common;triggersystem\TriggerSystem;triggersystem\SequenceSystem;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;DEBUG;_DEBUG;_VISTA32;$(EngineFeatureDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>dbghelp.lib;ws2_32.lib;imm32.lib;msimg32.lib;dsound.lib;dinput8.lib;dxerr9.lib;d3dx9d.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comctl32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;Version.lib;hshield.lib;zlibstatic_d.lib;HsCryptLib.lib;xwin32.lib;odbc32.lib;odbccp32.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(TargetPath)</OutputFile>
+      <AdditionalLibraryDirectories>..\dependency\DX90SDK\LIB;..\dependency\HShieldVista32\LIB;zlib;_tool\xwin32_lib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>ChinaD.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)engined.pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <StackReserveSize>2097152</StackReserveSize>
+    </Link>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>.;..\dependency\DX90SDK\INCLUDE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      
+      <AdditionalOptions>/Zc:forScope- %(AdditionalOptions)</AdditionalOptions><Optimization>Disabled</Optimization>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <AdditionalIncludeDirectories>.;..\dependency\DX90SDK\INCLUDE;..\dependency\HShieldVista32\Include;..\dependency\boost_1_34_1;triggersystem\randomc;triggersystem\Common;triggersystem\TriggerSystem;triggersystem\SequenceSystem;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_SOCKET_TEST;_SOCKET_RELEASE;_VISTA32;DEF_ITEMMIXING_CHANGECODE_2006_SEA_04_13;$(EngineFeatureDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>dbghelp.lib;ws2_32.lib;imm32.lib;msimg32.lib;dsound.lib;dinput8.lib;dxerr9.lib;d3dx9.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comctl32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;Version.lib;odbc32.lib;odbccp32.lib;hshield.lib;zlibstatic.lib;HsCryptLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(TargetPath)</OutputFile>
+      <AdditionalLibraryDirectories>..\dependency\DX90SDK\LIB;..\dependency\HShieldVista32\Lib;zlib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>China.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)engine.pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)engine.map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <StackReserveSize>2097152</StackReserveSize>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>.;..\dependency\DX90SDK\INCLUDE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="GameData\GameCharacter.cpp" />
+    <ClCompile Include="GameData\GameEffect.cpp" />
+    <ClCompile Include="gamedata\GameEffectBoneModel.cpp" />
+    <ClCompile Include="GameData\GameEnv.cpp" />
+    <ClCompile Include="GameData\GameItem.cpp" />
+    <ClCompile Include="GameData\GameMonster.cpp" />
+    <ClCompile Include="gamedata\GameNpc.cpp" />
+    <ClCompile Include="GameData\GameObject.cpp" />
+    <ClCompile Include="GameData\GameSkill.cpp" />
+    <ClCompile Include="GameData\GameUser.cpp" />
+    <ClCompile Include="D3DFramework\d3dapp.cpp" />
+    <ClCompile Include="D3DFramework\d3denumeration.cpp" />
+    <ClCompile Include="D3DFramework\d3dfont.cpp" />
+    <ClCompile Include="D3DFramework\d3dsettings.cpp" />
+    <ClCompile Include="D3DFramework\d3dutil.cpp" />
+    <ClCompile Include="D3DFramework\dsutil.cpp" />
+    <ClCompile Include="D3DFramework\dxutil.cpp" />
+    <ClCompile Include="Effect\Effect_Projectile\Effect_Projectile.cpp" />
+    <ClCompile Include="Effect\Shader.cpp" />
+    <ClCompile Include="Effect\Effect_Particle\Effect_Particle.cpp" />
+    <ClCompile Include="Effect\Effect_Particle\shader_ParticleSystem.cpp" />
+    <ClCompile Include="Effect\Effect_Explosion\Effect_Explosion.cpp" />
+    <ClCompile Include="Effect\Effect_Explosion\Shader_Explosion.cpp" />
+    <ClCompile Include="Effect\Effect_Polyline\Effect_Polyline.cpp" />
+    <ClCompile Include="Effect\Effect_Donut\Effect_Donut.cpp" />
+    <ClCompile Include="Effect\Effect_Sprite\Effect_Sprite.cpp" />
+    <ClCompile Include="Effect\Effect_Fx\Effect_Fx.cpp" />
+    <ClCompile Include="Event.cpp" />
+    <ClCompile Include="KGameSys.cpp" />
+    <ClCompile Include="KGameSys_cpp\KGameSys_DV.cpp" />
+    <ClCompile Include="KGameSysEX.cpp" />
+    <ClCompile Include="getdxver.cpp" />
+    <ClCompile Include="IOException.cpp" />
+    <ClCompile Include="Lisp.cpp" />
+    <ClCompile Include="misc.cpp" />
+    <ClCompile Include="SharedMemoryLib.cpp" />
+    <ClCompile Include="Utility.cpp" />
+    <ClCompile Include="CControlEx.cpp" />
+    <ClCompile Include="Control.cpp" />
+    <ClCompile Include="Editor.cpp" />
+    <ClCompile Include="HyperElement.cpp" />
+    <ClCompile Include="HyperView.cpp" />
+    <ClCompile Include="KControl.cpp" />
+    <ClCompile Include="KInterface00.cpp" />
+    <ClCompile Include="KInterface01.cpp" />
+    <ClCompile Include="KInterface02.cpp" />
+    <ClCompile Include="KInterface03.cpp" />
+    <ClCompile Include="EffectEditor.cpp" />
+    <ClCompile Include="HyperViewer.cpp" />
+    <ClCompile Include="MapEditor.cpp" />
+    <ClCompile Include="LEngine.cpp" />
+    <ClCompile Include="SunLight.cpp" />
+    <ClCompile Include="XEngine.cpp" />
+    <ClCompile Include="XFile.cpp" />
+    <ClCompile Include="XFont.cpp" />
+    <ClCompile Include="XMacro.cpp" />
+    <ClCompile Include="XModel.cpp" />
+    <ClCompile Include="XObjectDB.cpp" />
+    <ClCompile Include="XParser.cpp" />
+    <ClCompile Include="XScript.cpp" />
+    <ClCompile Include="XSound.cpp" />
+    <ClCompile Include="XSystem.cpp" />
+    <ClCompile Include="Model.cpp" />
+    <ClCompile Include="MMap.cpp" />
+    <ClCompile Include="Region.cpp" />
+    <ClCompile Include="roam.cpp" />
+    <ClCompile Include="security\CFileIO.cpp" />
+    <ClCompile Include="security\MD5Checksum.cpp" />
+    <ClCompile Include="GameState\CFSM.cpp" />
+    <ClCompile Include="GameState\CGameState.cpp" />
+    <ClCompile Include="GameState\CGameStateFSM.cpp" />
+    <ClCompile Include="GroupSystem\CGroup.cpp" />
+    <ClCompile Include="GroupSystem\CGroupMgr.cpp" />
+    <ClCompile Include="GroupSystem\CParty.cpp" />
+    <ClCompile Include="GroupSystem\CRaider.cpp" />
+    <ClCompile Include="GroupSystem\CTeam.cpp" />
+    <ClCompile Include="KSocket.cpp" />
+    <ClCompile Include="SocketClient.cpp" />
+    <ClCompile Include="WinSock.cpp" />
+    <ClCompile Include="network\CSocketMsg.cpp" />
+    <ClCompile Include="network\Packets\S2C_CREATENPC.cpp" />
+    <ClCompile Include="network\Packets\S2C_CREATEPLAYER.cpp" />
+    <ClCompile Include="network\Packets\S2C_MESSAGE.cpp" />
+    <ClCompile Include="network\Packets\S2C_MESSAGEEX.cpp" />
+    <ClCompile Include="network\Packets\S2C_MESSAGEV.cpp" />
+    <ClCompile Include="network\Packets\S2C_MESSAGEVEX.cpp" />
+    <ClCompile Include="TriggerSystem\Common\CKalScript.cpp" />
+    <ClCompile Include="TriggerSystem\Common\CRtti.cpp" />
+    <ClCompile Include="TriggerSystem\randomc\mersenne.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\action\CTextAction.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CCondition.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\event\CEvent.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\event\CTimerEvent.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\CTrigger.cpp" />
+    <ClCompile Include="TriggerSystem\TriggerSystem\CTriggerMgr.cpp" />
+    <ClCompile Include="TriggerSystem\SequenceSystem\CSequenceMgr.cpp" />
+    <ClCompile Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.cpp" />
+    <ClCompile Include="TriggerSystem\SequenceSystem\Sequence\CSequence.cpp" />
+    <ClCompile Include="main.cpp">
+      <AdditionalIncludeDirectories Condition="'$(EngineConfigMd5)' != ''">$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(EngineConfigMd5)' != ''">ENGINE_USE_EXTERNAL_CONFIG_MD5;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GameData\GameCharacter.h" />
+    <ClInclude Include="GameData\GameEffect.h" />
+    <ClInclude Include="gamedata\GameEffectBoneModel.h" />
+    <ClInclude Include="GameData\GameEnv.h" />
+    <ClInclude Include="GameData\GameItem.h" />
+    <ClInclude Include="GameData\GameMonster.h" />
+    <ClInclude Include="gamedata\GameNpc.h" />
+    <ClInclude Include="GameData\GameObject.h" />
+    <ClInclude Include="GameData\GameSkill.h" />
+    <ClInclude Include="GameData\GameUser.h" />
+    <ClInclude Include="D3DFramework\d3dapp.h" />
+    <ClInclude Include="D3DFramework\d3denumeration.h" />
+    <ClInclude Include="D3DFramework\d3dfont.h" />
+    <ClInclude Include="D3DFramework\d3dres.h" />
+    <ClInclude Include="D3DFramework\d3dsettings.h" />
+    <ClInclude Include="D3DFramework\d3dutil.h" />
+    <ClInclude Include="D3DFramework\dsutil.h" />
+    <ClInclude Include="D3DFramework\dxutil.h" />
+    <ClInclude Include="Effect\Effect_Projectile\Effect_Projectile.h" />
+    <ClInclude Include="Effect\Shader.h" />
+    <ClInclude Include="Effect\Effect_Particle\Effect_Particle.h" />
+    <ClInclude Include="Effect\Effect_Particle\Effect_Particle_System.h" />
+    <ClInclude Include="Effect\Effect_Particle\shader_ParticleSystem.h" />
+    <ClInclude Include="Effect\Effect_Explosion\Constants.h" />
+    <ClInclude Include="Effect\Effect_Explosion\Effect_Explosion.h" />
+    <ClInclude Include="Effect\Effect_Explosion\Shader_Explosion.h" />
+    <ClInclude Include="Effect\Effect_Polyline\Effect_Polyline.h" />
+    <ClInclude Include="Effect\Effect_Donut\Effect_Donut.h" />
+    <ClInclude Include="Effect\Effect_Sprite\Effect_Sprite.h" />
+    <ClInclude Include="Effect\Effect_Fx\Effect_Fx.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="ijl.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="KGameSys.h" />
+    <ClInclude Include="KGameSys_cpp\KGameSys_DV.h" />
+    <ClInclude Include="KGameSysEX.h" />
+    <ClInclude Include="KGameSys_cpp\KGameSys_cpp_End.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\AgreeUser.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\AgreeUser.hpp" />
+    <ClInclude Include="KGameSys_cpp\Contents\Hell.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\Hell.hpp" />
+    <ClInclude Include="KGameSys_cpp\Contents\Raiders.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\Raiders.hpp" />
+    <ClInclude Include="KGameSys_cpp\Contents\ReturnUser.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\ReturnUser.hpp" />
+    <ClInclude Include="KGameSys_cpp\Contents\Summon.h" />
+    <ClInclude Include="KGameSys_cpp\Contents\Summon.hpp" />
+    <ClInclude Include="IOException.h" />
+    <ClInclude Include="Link.h" />
+    <ClInclude Include="Lisp.h" />
+    <ClInclude Include="misc.h" />
+    <ClInclude Include="SharedMemoryLib.h" />
+    <ClInclude Include="Utility.h" />
+    <ClInclude Include="CControlEx.h" />
+    <ClInclude Include="Control.h" />
+    <ClInclude Include="Editor.h" />
+    <ClInclude Include="HyperElement.h" />
+    <ClInclude Include="HyperView.h" />
+    <ClInclude Include="HyperViewer.h" />
+    <ClInclude Include="KControl.h" />
+    <ClInclude Include="KInterface00.h" />
+    <ClInclude Include="KInterface01.h" />
+    <ClInclude Include="KInterface02.h" />
+    <ClInclude Include="KInterface03.h" />
+    <ClInclude Include="KInterface03_cpp\KInterface03_cpp_S3.h" />
+    <ClInclude Include="KInterface03_cpp\KInterface03_cpp_S31.h" />
+    <ClInclude Include="EffectEditor.h" />
+    <ClInclude Include="MapEditor.h" />
+    <ClInclude Include="KGameSys_cpp\KGameSys_cpp_S34.h" />
+    <ClInclude Include="LEngine.h" />
+    <ClInclude Include="SunLight.h" />
+    <ClInclude Include="XEngine.h" />
+    <ClInclude Include="XFile.h" />
+    <ClInclude Include="XFont.h" />
+    <ClInclude Include="XMacro.h" />
+    <ClInclude Include="XModel.h" />
+    <ClInclude Include="XObjectDB.h" />
+    <ClInclude Include="XParser.h" />
+    <ClInclude Include="XScript.h" />
+    <ClInclude Include="XSound.h" />
+    <ClInclude Include="XSystem.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="ModelHeader.h" />
+    <ClInclude Include="MapHeader.h" />
+    <ClInclude Include="MMap.h" />
+    <ClInclude Include="Region.h" />
+    <ClInclude Include="roam.h" />
+    <ClInclude Include="security\CFileIO.h" />
+    <ClInclude Include="security\MD5Checksum.h" />
+    <ClInclude Include="security\MD5ChecksumDefines.h" />
+    <ClInclude Include="GameState\CFSM.h" />
+    <ClInclude Include="GameState\CGameState.h" />
+    <ClInclude Include="GameState\CGameStateFSM.h" />
+    <ClInclude Include="GameState\CState.h" />
+    <ClInclude Include="GameState\TSingleton.h" />
+    <ClInclude Include="GroupSystem\CGroup.h" />
+    <ClInclude Include="GroupSystem\CGroupMgr.h" />
+    <ClInclude Include="GroupSystem\CParty.h" />
+    <ClInclude Include="GroupSystem\CRaider.h" />
+    <ClInclude Include="GroupSystem\CTeam.h" />
+    <ClInclude Include="GroupSystem\IElement.h" />
+    <ClInclude Include="KSocket.h" />
+    <ClInclude Include="SocketClient.h" />
+    <ClInclude Include="WinSock.h" />
+    <ClInclude Include="network\CSocketMsg.h" />
+    <ClInclude Include="network\CSocketMsgs.h" />
+    <ClInclude Include="network\Packets\S2C_CREATENPC.h" />
+    <ClInclude Include="network\Packets\S2C_CREATEPLAYER.h" />
+    <ClInclude Include="network\Packets\S2C_MESSAGE.h" />
+    <ClInclude Include="network\Packets\S2C_MESSAGEEX.h" />
+    <ClInclude Include="network\Packets\S2C_MESSAGEV.h" />
+    <ClInclude Include="network\Packets\S2C_MESSAGEVEX.h" />
+    <ClInclude Include="network\Packets\S2C_SERVER_MOVE_REGIST.hpp" />
+    <ClInclude Include="network\Packets\S2C_SUMMON.hpp" />
+    <ClInclude Include="network\Packets\S2C_WHANIN_USER_MOVE.hpp" />
+    <ClInclude Include="TriggerSystem\Common\CKalScript.h" />
+    <ClInclude Include="TriggerSystem\Common\CRtti.h" />
+    <ClInclude Include="TriggerSystem\randomc\randomc.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\action\CTextAction.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CCondition.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\event\CEvent.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\event\CTimerEvent.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\CTrigger.h" />
+    <ClInclude Include="TriggerSystem\TriggerSystem\CTriggerMgr.h" />
+    <ClInclude Include="TriggerSystem\SequenceSystem\CSequenceMgr.h" />
+    <ClInclude Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.h" />
+    <ClInclude Include="TriggerSystem\SequenceSystem\Sequence\CSequence.h" />
+    <ClInclude Include="dds.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="stdafx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Effect\Shader\blur.psh" />
+    <None Include="Effect\Shader\blur.vsh" />
+    <None Include="Effect\Shader\bumpenv.psh" />
+    <None Include="Effect\Shader\bumpenv.vsh" />
+    <None Include="effect\shader\BumpWaves.vsh" />
+    <None Include="Effect\Shader\Effect_Explosion.vsh" />
+    <None Include="Effect\Shader\Effect_Explosion_0.vsh" />
+    <None Include="Effect\Shader\Effect_Explosion_1.vsh" />
+    <None Include="Effect\Shader\Effect_Particle_System.vsh" />
+    <None Include="Effect\Shader\Effect_SoftParticle_System.vsh" />
+    <None Include="Effect\Shader\heatHazeMask.psh" />
+    <None Include="Effect\Shader\heatHazeMask.vsh" />
+    <None Include="effect\shader\MotionBlur.fx" />
+    <None Include="Effect\Shader\rigidmesh.vsh" />
+    <None Include="Effect\Shader\ShadowMap.fx" />
+    <None Include="Effect\Shader\skinmesh.psh" />
+    <None Include="Effect\Shader\skinmesh.vsh" />
+    <None Include="effect\shader\Trace.vsh" />
+    <None Include="Effect\Shader\uvwaves.vsh" />
+    <None Include="Res\cursor0.cur" />
+    <None Include="Res\cursor1.cur" />
+    <None Include="Res\cursor2.cur" />
+    <None Include="Res\cursor3.cur" />
+    <None Include="Res\cursor4.cur" />
+    <None Include="Res\cursor5.cur" />
+    <None Include="Res\cursor6.cur" />
+    <None Include="Res\cursor8.cur" />
+    <None Include="GameState\CFSM.inl" />
+    <None Include="GameState\CGameStateFSM.inl" />
+    <None Include="GameState\CState.inl" />
+    <None Include="GroupSystem\CGroup.inl" />
+    <None Include="GroupSystem\CGroupMgr.inl" />
+    <None Include="GroupSystem\CParty.inl" />
+    <None Include="GroupSystem\CRaider.inl" />
+    <None Include="GroupSystem\CTeam.inl" />
+    <None Include="TriggerSystem\Common\CKalScript.inl" />
+    <None Include="TriggerSystem\Common\CRtti.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CCreateObjectAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CDeleteObjectAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CMoveObjectAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CPropertyObjectAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CSkillObjectAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\action\CTextAction.inl" />
+    <None Include="TriggerSystem\TriggerSystem\condition\CCondition.inl" />
+    <None Include="TriggerSystem\TriggerSystem\condition\CSequenceEndCondition.inl" />
+    <None Include="TriggerSystem\TriggerSystem\condition\CSvrCondition.inl" />
+    <None Include="TriggerSystem\TriggerSystem\event\CEvent.inl" />
+    <None Include="TriggerSystem\TriggerSystem\event\CTimerEvent.inl" />
+    <None Include="TriggerSystem\TriggerSystem\CTrigger.inl" />
+    <None Include="TriggerSystem\TriggerSystem\CTriggerMgr.inl" />
+    <None Include="TriggerSystem\SequenceSystem\CSequenceMgr.inl" />
+    <None Include="TriggerSystem\SequenceSystem\Sequence\CKalEventSequence.inl" />
+    <None Include="TriggerSystem\SequenceSystem\Sequence\CSequence.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="winmain.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="ijl15l.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="China\China.vcxproj">
+      <Project>{4b994e72-bb75-43f3-9469-8fb5a34fff87}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="unzip\Unzip.vcxproj">
+      <Project>{fdc2766d-23cc-497a-8405-f5ee5f0251fb}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="WriteEngineConfigDigest" BeforeTargets="ClCompile" Condition="'$(EngineConfigMd5)' != ''">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(EngineConfigMd5)', '^[0-9a-fA-F]{32}$'))"
+      Text="EngineConfigMd5 must be the 32-digit MD5 of the external configuration package." />
+    <WriteLinesToFile File="$(IntDir)EngineConfigDigest.h"
+      Lines="#define CONFIG_PK_MD5 &quot;$([System.String]::Copy('$(EngineConfigMd5)').ToLowerInvariant())&quot;"
+      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
+
+
+

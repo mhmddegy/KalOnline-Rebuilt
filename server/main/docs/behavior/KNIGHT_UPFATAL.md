@@ -1,0 +1,5 @@
+# Knight and Archer Up Fatal
+
+Class0 and class2 index12 share the original passive prototype. A learned rank contributes its full rank to fatal power and `min(rank,10)` to fatal probability. Learning uses the configured level, specialty and prerequisite gates; upgrades use the original three level bands and configured rank cap. The active internal31 channels feed the existing ordinary and skill combat calculations.
+
+A level11 knight learning rank1, upgrading to rank2, repeating learn and failing the level12 rank3 gate matches the matching Original, Debug and Release in the [bounded process trace](../reverse/knight-upfatal-runtime/README.md). It covers the skill-point notice, client rank update, Data9/10 write and logout. Boundary gates and fatal damage consumption are covered by rebuilt native tests. Higher ranks, class2 runtime, natural fatal rolls and real SQL/cold reload remain unverified against the original. [Static instructions and image identity](../reverse/KNIGHT_UPFATAL_PREREQUISITES.md).

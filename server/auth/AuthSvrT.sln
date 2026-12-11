@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.3.11520.95 d18.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AuthSvrT", "src\AuthSvrT\AuthSvrT.vcxproj", "{981545D5-717C-4648-B733-A68B1218A53F}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AuthSvrT.ConfigTests", "tests\unit\AuthSvrT.ConfigTests.vcxproj", "{C0BF4873-01EE-425D-B86B-E72F23E01444}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{981545D5-717C-4648-B733-A68B1218A53F}.Debug|Win32.ActiveCfg = Debug|Win32
+		{981545D5-717C-4648-B733-A68B1218A53F}.Debug|Win32.Build.0 = Debug|Win32
+		{981545D5-717C-4648-B733-A68B1218A53F}.Release|Win32.ActiveCfg = Release|Win32
+		{981545D5-717C-4648-B733-A68B1218A53F}.Release|Win32.Build.0 = Release|Win32
+		{C0BF4873-01EE-425D-B86B-E72F23E01444}.Debug|Win32.ActiveCfg = Debug|Win32
+		{C0BF4873-01EE-425D-B86B-E72F23E01444}.Debug|Win32.Build.0 = Debug|Win32
+		{C0BF4873-01EE-425D-B86B-E72F23E01444}.Release|Win32.ActiveCfg = Release|Win32
+		{C0BF4873-01EE-425D-B86B-E72F23E01444}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

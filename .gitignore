@@ -1,0 +1,62 @@
+# Build outputs & intermediates
+bin/
+obj/
+build/
+**/bin/
+**/obj/
+
+# Visual Studio & IDE caches
+.vs/
+*.user
+*.suo
+*.ipch
+*.VC.db
+*.VC.opendb
+*.tlog
+*.lastbuildstate
+*.idb
+*.pdb
+*.ilk
+*.map
+*.iobj
+*.ipdb
+*.aps
+*.pch
+*.sbr
+*.bsc
+*.ncb
+*.opt
+
+# Executables, runtime DLLs, archives & dumps
+*.exe
+*.dll
+*.rar
+*.zip
+*.7z
+*.dmp
+*.log
+
+# Reverse-engineering databases & proprietary game data/backups
+*.i64
+*.idb
+*.mdf
+*.ldf
+*.bak
+*.pk
+
+# Local runtime configs (keep *.example tracked)
+AuthConfig.txt
+DBConfig.txt
+MainConfig.txt
+setting.ini
+system.ini
+
+# OS & Python caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Explicitly retain compiled AuthSvrT resource object and required Engine compile-time static libs
+!server/auth/src/AuthSvrT/res/*.res
+!client/engine/**/*.lib

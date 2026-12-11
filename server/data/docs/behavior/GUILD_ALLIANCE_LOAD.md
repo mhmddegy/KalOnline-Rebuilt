@@ -1,0 +1,9 @@
+# Data1 guild alliance trailer
+
+When a character load requests a nonzero guild ID matching the character's saved guild, Data1 appends the guild snapshot. After its member list, the alliance trailer is one zero byte if the requested detail flag is zero or the guild's alliance ID is zero. With detail requested and a nonzero alliance ID, it starts with a detail byte of one and a separate count byte. If no `GuildAlliance` row exists, the trailer stops at `01 00`.
+
+For an existing alliance row, the trailer carries its date followed by nonzero guild slots in stored order, stopping at the first zero slot. Each slot contributes its GID and two NUL-terminated strings: guild name and founder name. A slot with no matching lookup row still contributes its GID and two empty strings, and it counts as an entry. The fixture demonstrates this with GID9999. The rebuilt `AppendGuildInfo` now follows these shapes. Matching-original instructions and Main's use of the trailer are documented in [Main's alliance contract](../../../MainSvrT/docs/behavior/GUILD_ALLIANCE_CHAT.md).
+
+The original F5 executable and the rebuilt Debug and Release executables each passed four complete Data1 response checks against individually created disposable SQL catalogs: detail disabled, populated alliance, zero alliance ID and missing alliance row. The populated case verifies the first GID, slot ordering, missing lookup and zero terminator. Baseline comparisons found no changes to the fixture's Player, Skill, Guild, GuildAlliance, GuildMember or Item rows. [Inputs and receipts](../reverse/guild-alliance-trailer-sql/README.md)
+
+The original SQL failure paths, concurrent updates, richer guild/member rows, all eight populated slots, Main/Auth/Data end-to-end interoperability and broader alliance lifecycle are not covered by this direct Data fixture.

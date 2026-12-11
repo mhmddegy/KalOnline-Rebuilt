@@ -1,0 +1,34 @@
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ROAM", "ROAM.vcxproj", "{DD38BDAE-08BC-4D9F-A6EE-D96186548449}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "China", "China\China.vcxproj", "{4B994E72-BB75-43F3-9469-8FB5A34FFF87}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Unzip", "unzip\Unzip.vcxproj", "{FDC2766D-23CC-497A-8405-F5EE5F0251FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DD38BDAE-08BC-4D9F-A6EE-D96186548449}.Debug|Win32.ActiveCfg = Debug|Win32
+		{DD38BDAE-08BC-4D9F-A6EE-D96186548449}.Debug|Win32.Build.0 = Debug|Win32
+		{DD38BDAE-08BC-4D9F-A6EE-D96186548449}.Release|Win32.ActiveCfg = Release|Win32
+		{DD38BDAE-08BC-4D9F-A6EE-D96186548449}.Release|Win32.Build.0 = Release|Win32
+		{4B994E72-BB75-43F3-9469-8FB5A34FFF87}.Debug|Win32.ActiveCfg = Debug|Win32
+		{4B994E72-BB75-43F3-9469-8FB5A34FFF87}.Debug|Win32.Build.0 = Debug|Win32
+		{4B994E72-BB75-43F3-9469-8FB5A34FFF87}.Release|Win32.ActiveCfg = Release|Win32
+		{4B994E72-BB75-43F3-9469-8FB5A34FFF87}.Release|Win32.Build.0 = Release|Win32
+		{FDC2766D-23CC-497A-8405-F5EE5F0251FB}.Debug|Win32.ActiveCfg = Debug|Win32
+		{FDC2766D-23CC-497A-8405-F5EE5F0251FB}.Debug|Win32.Build.0 = Debug|Win32
+		{FDC2766D-23CC-497A-8405-F5EE5F0251FB}.Release|Win32.ActiveCfg = Release|Win32
+		{FDC2766D-23CC-497A-8405-F5EE5F0251FB}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(DPCodeReviewSolutionGUID) = preSolution
+		DPCodeReviewSolutionGUID = {00000000-0000-0000-0000-000000000000}
+	EndGlobalSection
+EndGlobal

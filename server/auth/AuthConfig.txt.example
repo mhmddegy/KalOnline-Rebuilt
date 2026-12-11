@@ -1,0 +1,24 @@
+; AuthSvrT configuration keys recovered from CAuthConfig::Open at 0x401000.
+NumberOfThreads = 2
+ODBC = KAL
+MailServer = ''
+MailFrom = ''
+MailTo = ''
+Port = 50001
+CmdPort = 50002
+; Uncomment and use the MainSvrT Country value when using the packed repack.
+; Country = 2
+Title = AUTHSVR
+Event = ''
+System = ''
+SubNet = ()
+CmdSubNet = ()
+NMAuthSvr = ''
+NMAuthPort = 0
+NMGameCode = 0
+NMServerCode = 0
+BillingServer = ''
+BillingPort = 0
+BillingCCode = inix
+BillingGameNo = 1
+Key = 0

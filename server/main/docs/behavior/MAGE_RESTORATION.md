@@ -1,0 +1,5 @@
+# Mage Restoration
+
+Mage skill35 heals a selected registered player on the same map, subject to the caster and recipient admission checks. It pays the configured MP cost plus twice the skill rank, and sends a support result to visible players. The original's calculated heal is capped at 1600 before its cooldown-proportional scaling; its uncapped amount uses effective Wisdom, skill rank and an inclusive random 0–100 roll. The ordinary player HP cap applies afterward.
+
+The matching Original, Debug and Release agree in the recorded rank-1 two-player scenario: HP100 becomes the recipient maximum of 271, the caster pays 41 MP, both viewers see the result and both retire normally. [Static evidence](../reverse/MAGE_RESTORATION_PREREQUISITES.md) and [traces](../../tests/parity/traces/mage-restoration/README.md). The runtime HP cap masks the randomized amount, so uncapped healing and pace scaling remain independently unit-tested but not original-runtime matched. Other ranks, admission boundaries, SQL and live-client behavior remain open.

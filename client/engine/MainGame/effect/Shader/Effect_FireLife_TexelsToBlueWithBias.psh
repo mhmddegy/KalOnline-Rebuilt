@@ -1,0 +1,16 @@
+// Declare pixel shader version
+ps.1.1
+
+//  Multiplicative factor to isolate blue
+//   RGBA
+def  c0, 0.0, 0.0, 1.0, 0.0
+
+// Additive factor to bias the green-blue slightly
+def  c1, 0.0, 0.0234, 0.0234, 0.0
+
+
+// get color from tex0
+tex t0
+
+mad r0, t0, c0, c1		// select blue only & add bias
+

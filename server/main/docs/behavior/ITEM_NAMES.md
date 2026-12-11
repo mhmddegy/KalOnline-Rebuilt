@@ -1,0 +1,13 @@
+# Referenced item names
+
+Matching Clean Repack MainServer - 3.exe SHA-256 D7CDC970F301EA7E23F8C52697DCF881A40C08B270FCAFA2DBE2B89314316DF4 is the runtime authority. Static recovery preceded implementation: [manifest](../reverse/item-name-prerequisites/MANIFEST.json), setter 0x41D6D0, signed language lookup 0x432EF0, error routing 0x4328C0/0x432530, parent load/open 0x44C5A0/0x44C300.
+
+Each encountered name property resolves its signed integer ID in the language map. A missing key emits `Can't find words in LanguageMap. (index:%d)` and supplies an empty string. The setter rejects strlen zero or greater than30 with `CInitItem::Set() Invalid Name. (Name:%s)`. These are byte lengths; zero and negative IDs are valid when mapped. A later valid property does not rescue an earlier invalid name. Long unreferenced language entries are allowed.
+
+A failed item property emits the parent Load and Open(Load()) diagnostics in that order and stops startup before castle/ready processing. The window stays alive and the established Auth/Data connections remain open until ordinary shutdown. Diagnostics route to the screen and buffered error file. The process comparisons author the ordinary Flush Log command32780 before inspecting the file, then close through the existing normal wrapper. They do not establish flush timing under forced termination.
+
+The rebuilt loader applies this gate through normal startup. Native fixtures supply their authored names1..17; the separate authorized monster-only fixture stages an empty disposable InitItem rather than depending on unrelated synthetic name IDs in the external language file. No reference files are edited.
+
+[Process proof](../reverse/item-name-runtime.json) covers nine profiles across Original/Debug/Release: lengths1/30/31, missing ID, empty-map fallback, mapped0/-1, unreferenced long text and first-invalid duplicate name. [Native proof](../reverse/item-name-native-verification.json) covers thirteen loader cases, including direct stored empty text, trailing properties and30/32-byte multibyte strings, alongside focused native regression suites. Native-only cases are not labeled Original comparisons.
+
+The first rebuilt invalid31 comparison exposed a missing parent Load diagnostic. That rejected trace and its input images remain separate; the corrected matrix uses newly fingerprinted builds. Missing-name-property behavior and Original partial-registry rollback remain unverified. The reconstruction publishes pending definitions only after successful loading; the native rollback assertion proves rebuilt behavior only. Whole-server parity is still open.

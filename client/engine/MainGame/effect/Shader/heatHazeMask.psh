@@ -1,0 +1,38 @@
+ps_2_0
+
+dcl		t0					// heathaze alpha mask texture coordinates
+dcl		t1					// bump map texture coordinates
+dcl		t2					// bump map texture coordinates 2
+dcl		t3					// background texture coordinates (clip coordinates)
+dcl		v0					// diffuse color
+dcl_2d	s0					// bump map
+dcl_2d	s1					// background texture
+dcl_2d	s2					// heathaze alpha mask texture
+
+def		c1, 2.0, 2.0, 0.0, 0.0
+def		c2, -1.0, -1.0, 0.0, 0.0
+def		c3, 0.5, -0.5, 0.0, 0.0
+def		c4, 0.5, 0.5, 0.0, 0.0
+def		c5, 0.01, 0.01, 0.01, 0.0
+
+texld	r2, t0, s2			// alpha texture
+sub		r3, r2, c5
+texkill	r3					// kill the pixel by alpha mask 
+
+texld	r0, t1, s0			// bump map
+texld	r1, t2, s0
+mul		r0, r0, r1
+mov		r1, c2
+mad		r0, r0, c1, r1		// normalize to -1.0 ~ 1.0
+mul		r0, r0, v0			// scale by diffuse color
+mul		r0, r0, r2			// mask
+
+rcp		r1.x, t3.w
+mul		r1, t3, r1.xxxx		// perspective division
+mul		r1, r1, c3
+add		r1, r1, c4
+
+add		r0, r1, r0			// perturb texture coordinates
+texld	r0, r0, s1
+
+mov		oC0, r0

@@ -1,0 +1,67 @@
+#include "resource.h"
+#include <windows.h>
+#pragma code_page(65001)
+
+LANGUAGE LANG_KOREAN, SUBLANG_KOREAN
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE "DBSvr"
+    IDC_DBSVRT "DBSVR"
+END
+
+IDI_DBSVRT ICON "res\\dbsvrt.ico"
+IDI_SMALL ICON "res\\dbsvrt-small.ico"
+
+IDC_DBSVRT MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&ShutDown", IDM_STOP_SERVER
+        MENUITEM "E&xit", IDC_EXIT
+    END
+    MENUITEM "&Log", IDM_LOG_VIEW
+    MENUITEM "&Status", IDM_SHOW_STATUS
+    POPUP "&Debug"
+    BEGIN
+        MENUITEM "E&xception", IDM_EXCEPTION_TEST
+        MENUITEM "&Stack Dump", IDM_STACK_DUMP
+        MENUITEM "Log &Flush", IDM_FLUSH_LOG
+        MENUITEM "&Add Thread", IDM_ADD_IO_THREAD
+        MENUITEM "&Toggle Assert", IDM_TOGGLE_ASSERT
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About...", IDC_ABOUT
+    END
+END
+
+IDC_DBSVRT ACCELERATORS
+BEGIN
+    "?", IDC_ABOUT, ASCII, ALT
+    "/", IDC_ABOUT, ASCII, ALT
+END
+
+IDD_ABOUTBOX DIALOG 22, 17, 230, 75
+STYLE 0x00C800C0
+CAPTION "정보"
+FONT 9, "System"
+BEGIN
+    ICON IDI_DBSVRT, IDCANCEL, 14, 9, 16, 16
+    CONTROL "DBSvr 버전 1.0", -1, "Static", 0x50020080, 49, 10, 119, 8
+    CONTROL "Copyright (C) 2003", -1, "Static", 0x50020000, 49, 20, 119, 8
+    CONTROL "확인", IDOK, "Button", 0x50030001, 195, 6, 30, 11
+END
+
+IDD_DBLOGIN DIALOGEX 0, 0, 139, 63
+STYLE 0x80C800C0
+CAPTION "DB Login"
+FONT 9, "Microsoft Sans Serif", 400, 0, 0
+BEGIN
+    CONTROL "", IDC_LOGIN_USER, "Edit", 0x50810080, 54, 7, 78, 14
+    CONTROL "", IDC_LOGIN_PASSWORD, "Edit", 0x508100A0, 54, 24, 78, 14
+    CONTROL "OK", IDOK, "Button", 0x50010001, 23, 43, 45, 14
+    CONTROL "Cancel", IDCANCEL, "Button", 0x50010000, 71, 43, 45, 14
+    CONTROL "ID :", -1, "Static", 0x50021202, 7, 7, 42, 14
+    CONTROL "Password :", -1, "Static", 0x50021202, 7, 24, 42, 14
+END

@@ -1,0 +1,19 @@
+# Cooking and cancellation
+
+Primary [matching-D7 recovery](../reverse/cooking-prerequisites/CONTRACT.md) establishes request73, cancellation69 and the shared recovery owner. [Two Original profiles](../reverse/cooking-original-runtime.json) exercise mode0 single-column and mode1 zero-fee success with natural first debits after10484/10390ms. Source/build/rebuilt verification is tracked separately; these Original observations do not establish rebuilt parity.
+
+Request mode0 reads seven WORD quantities; mode1 reads three and clears the remaining four DWORD counters. Requests overwrite counters before the cooking-busy check. A busy request reports68/51 with the requested mode while preserving the active mode/deadline; its new counters affect eventual completion. Funding selects the first signed-IID-ordered sufficient signed-quantity stack for each ingredient, never aggregates stacks, and requires the wallet even for a zero fee.
+
+Mode0 consumes239 for columns0..2,240 for3..4 and241 for5..6. The fee is10*(q0+q1+q2)+100*q3+200*q4+1000*(q5+q6); outputs266..272 have quantities5*q0,2*q1,q2,q3,q4,q5,q6. Mode1 consumes443:4*(q0+q2),444:q0+q2,445:q0+q2 and446:q1; fee500*(q1+q2), outputs446:q0 and447:q1+q2. Full template indices come from instructions; narrowed stale factory prototypes are not authoritative.
+
+Start stores mode+1, sets the existing shared activity deadline to now+10000, broadcasts General64 and sends67/49. Recovery visits FishTrap first, cooking second and paired PvP afterward. Cooking compares unsigned ticks, decrements stored mode and revalidates all funding before the first debit. Reason16 consumption preserves family-specific quiet/quantity/erase behavior; a positive wallet receives a real client9/Data8 zero delta when the fee is zero. Generated outputs use reason2 and its existing capacity exemption, version-1/prefix0. Failed output insertion does not roll back earlier debits.
+
+Cancellation69 unconditionally clears General96 (FishTrap32 plus cooking64), broadcasts46 and retains counters/mode/deadline. Movement does not cancel cooking. KO does not suppress its recovery visit. Character retirement prevents later completion; it does not invent a refund.
+
+The neutral native implementation is split into Cooking world planning, directional protocol encoding and ClientCooking orchestration. The central opcode is named requestCooking to coexist with the message-local cooking namespace. Both project and filter entries are updated together.
+
+Cancellation past the natural deadline, repeated inactive cancellation, busy mode1/empty-counter overwrite of an active mode0 job and empty initial refusal now have six rebuilt comparisons against three retained Original observations. [Control proof](../reverse/cooking-controls-runtime.json) preserves the exact distinction: two Original collectors passed; cancellation's gameplay helper passed completely, but its collector failed afterward on a contract filename and was validated offline without replay. Canonical fixtures have separate input-equivalence checks.
+
+Actual Auth/Data SQL acceptance now passes all eight cooking pairings (two recipes across Main/peer configurations) on the canonical skill-containing composition. [Combined20-pairing proof](../reverse/cooking-stat-sql-runtime-integration.json) records complete17-field mutations, ordered nine-field audits, natural delay, exact zero-fee wallet UPDATE, unchanged29-field saves, real reload and foreign/global preservation. Earlier four exploratory probes retain their separate frozen source images and startup failure.
+
+Remaining acceptance includes natural shared-timer interference, broader recipes, full-stack deletion and failures. Short malformed frames, the invalid-mode close/fallthrough tail, fatal currency-ingredient aliasing and stale worn-gear appearance after full deletion have no complete Original/rebuild parity claim. There is no added RNG or speculative timer adjustment.

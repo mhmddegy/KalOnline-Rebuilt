@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files"><UniqueIdentifier>{6BF7349B-B43F-468E-B15C-D9A4B38F7837}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\app"><UniqueIdentifier>{B188D006-4F9A-45AD-9DE5-1F8D246AE2DF}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\config"><UniqueIdentifier>{D2E43298-98E3-49A3-BC6B-B79C1B9B5463}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\gui"><UniqueIdentifier>{8BE5573C-0F86-414A-AAA8-72F6761FE21C}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\net"><UniqueIdentifier>{4269E07B-4160-45C4-8FC9-2A56FC13D5D0}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\peers"><UniqueIdentifier>{E147BF37-A983-4F8F-BDF5-D468ED556AB3}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\protocol"><UniqueIdentifier>{DADAAA28-0FCF-4686-932A-E2CEEB6AEC07}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\system"><UniqueIdentifier>{74D9E17F-1F7C-4CCD-ADBE-ACCD0AC1E55E}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files\world"><UniqueIdentifier>{E6AEE198-A42A-4B8F-BA2B-2302D2D58ECF}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{A419893C-D664-4459-9DA3-C744A802FFCA}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\config"><UniqueIdentifier>{4B1D972B-DABE-48B8-9E99-2DCFB6197F37}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\gui"><UniqueIdentifier>{1E2D8AC2-A414-4206-9A9F-610A63532F20}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\net"><UniqueIdentifier>{C39741D6-7E28-47B5-94B6-AC6D745C82DB}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\peers"><UniqueIdentifier>{40B37D47-8D18-4C98-B26A-060D48175F36}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\protocol"><UniqueIdentifier>{B3228EA0-CE89-4EB3-A873-89710D8F5A5B}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\system"><UniqueIdentifier>{22EC25F9-9BE3-4F6B-9C1E-BC6F2CAA7ACA}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files\world"><UniqueIdentifier>{166AE528-E90D-4C55-8A55-F3C02D68662E}</UniqueIdentifier></Filter>
+    <Filter Include="Resource Files"><UniqueIdentifier>{61D4D71F-0874-4D53-A9E6-ECF28C101670}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerRename.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\PlayerRenamePackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientPlayerRename.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="peers\DatabasePlayerRename.cpp"><Filter>Source Files\peers</Filter></ClCompile>
+    <ClCompile Include="world\ItemTargetOperation.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ItemProtection.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ItemCharming.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\OrnamentEquipment.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ItemPrefixChange.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemTargetOperationPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemProtectionPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemCharmingPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemPrefixChangePackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientItemTargetOperation.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="app\WinMain.cpp"><Filter>Source Files\app</Filter></ClCompile>
+    <ClCompile Include="config\Config.cpp"><Filter>Source Files\config</Filter></ClCompile>
+    <ClCompile Include="config\MainConfig.cpp"><Filter>Source Files\config</Filter></ClCompile>
+    <ClCompile Include="config\ObjectConfig.cpp"><Filter>Source Files\config</Filter></ClCompile>
+    <ClCompile Include="config\ItemGroupConfig.cpp"><Filter>Source Files\config</Filter></ClCompile>
+    <ClCompile Include="config\QuestConfig.cpp"><Filter>Source Files\config</Filter></ClCompile>
+    <ClCompile Include="gui\StatusScreen.cpp"><Filter>Source Files\gui</Filter></ClCompile>
+    <ClCompile Include="net\ClientBroadcast.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientBulletin.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientChat.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientActions.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCombat.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientPlayerCombat.cpp"><Filter>Source Files\net</Filter></ClCompile>
+  <ClCompile Include="net\ClientStateMarkers.cpp"><Filter>Source Files\net</Filter></ClCompile>
+  <ClCompile Include="net\ClientPlayerDeath.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCombatRole.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCurrency.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientExperience.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientPartyExperience.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientArmor.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientOrnament.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientPartyLoot.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientEquipment.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCocoonForm.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCharacterExit.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientCharacterLoad.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientFriends.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientGroundItems.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientHandshake.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientItemUse.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientItemDrop.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMerchant.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientInventoryMutations.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientQuest.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientGeneralState.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientNpcInteraction.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMentoring.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientAuthReward.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientKeepalive.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientListener.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMailbox.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMailboxClaim.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMailboxProceeds.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMailboxSend.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMovement.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterAi.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterAi3.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterAi4.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterMovement.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterRoaming.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterRecovery.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsters.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientParty.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientRecovery.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\PlayerPropertySave.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientRevival.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientRosterMutations.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientSavedDestinations.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientShortcuts.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientSkillCombat.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientArcherPoison.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientShieldSmash.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMageSkillCombat.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMageHealing.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMageStoneShield.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMageStrengthen.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMageAuraDefense.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMagePurge.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientSkills.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientStatistics.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientArcherPassive.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientStorage.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientSession.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientWorldScene.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\CompletionPort.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\CompletionTimer.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\StartupPeer.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\WaitLoop.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="peers\AuthPeer.cpp"><Filter>Source Files\peers</Filter></ClCompile>
+    <ClCompile Include="peers\DatabasePeer.cpp"><Filter>Source Files\peers</Filter></ClCompile>
+    <ClCompile Include="peers\DatabaseQuest.cpp"><Filter>Source Files\peers</Filter></ClCompile>
+    <ClCompile Include="protocol\Bulletin.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ChatPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ClientActionPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ArmorItem.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterInventory.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CocoonTransformPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\GroundItemPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemDrop.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\PartyLootPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\NpcInteraction.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MentoringPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\AuthRewardPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ActiveSkillPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MonsterAi4Packets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterBuffs.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterNames.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterPersistence.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\RevivalPointPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterPropertyPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterRoster.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CharacterSkills.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\CombatPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\Friends.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\Mailbox.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MailboxProceeds.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MailboxSend.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MovementPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MonsterScenePackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\PartyPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\PlayerScenePackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\QuestFlags.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\QuestInteraction.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\SavedDestinations.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\Shortcuts.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\ServiceActorPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\StorageTransfers.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\StorageItems.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\WorldEntry.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="system\Log.cpp"><Filter>Source Files\system</Filter></ClCompile>
+    <ClCompile Include="system\ServerRandom.cpp"><Filter>Source Files\system</Filter></ClCompile>
+    <ClCompile Include="system\StackDump.cpp"><Filter>Source Files\system</Filter></ClCompile>
+    <ClCompile Include="world\CharacterProfile.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\CocoonForm.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PlayerRegistry.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MonsterGenerator.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MonsterMovement.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\NormalAttack.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MonsterAi4.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MonsterAi3.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PlayerCombat.cpp"><Filter>Source Files\world</Filter></ClCompile>
+  <ClCompile Include="world\PlayerDeath.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PhysicalSkill.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MageFire.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\MageHealing.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ItemExchange.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ItemGroups.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\CharacterExperience.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PartyExperience.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PlayerBlocking.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\PartyLoot.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\KnightPhysicalPassive.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ServiceActors.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\ArcherPhysicalPassive.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\SkillDefinitions.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\WorldMaps.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\WorldPopulation.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="net\ClientPrivateShop.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="protocol\PrivateShop.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientResting.cpp"><Filter>Source Files\net</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerRename.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerRename.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemTargetOperation.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemProtection.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemPrefixChangeRules.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemCharming.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemPrefixChange.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemTargetOperation.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemProtection.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemCharming.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemPrefixChange.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\config\Config.h"><Filter>Header Files\config</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\config\MainConfig.h"><Filter>Header Files\config</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\config\ObjectConfig.h"><Filter>Header Files\config</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\gui\StatusScreen.h"><Filter>Header Files\gui</Filter></ClInclude>
+    <ClInclude Include="gui\OperatorDialogsResource.h"><Filter>Header Files\gui</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientHandshake.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientVersion.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientClock.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientListener.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="net\ClientConnection.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="net\ClientSubstitution.inc"><Filter>Source Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\CompletionPort.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\CompletionTimer.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\StartupPeer.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\WaitLoop.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\peers\AuthPeer.h"><Filter>Header Files\peers</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\peers\ClientSessionMessages.h"><Filter>Header Files\peers</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\peers\DatabasePeer.h"><Filter>Header Files\peers</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Bulletin.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ChatPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ClientActionPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ArmorItem.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterInventory.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CocoonTransformPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ActiveSkillPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MonsterAi4Packets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterBuffs.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\GroundItemPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemDrop.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PartyLoot.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\NpcInteraction.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MentoringPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\AuthRewardPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterNames.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterPersistence.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterPropertyPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CombatPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterRoster.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterSkills.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ClientMessages.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\LittleEndian.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PacketOpcodes.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerScenePackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\QuestFlags.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\QuestInteraction.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SavedDestinations.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Shortcuts.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ServiceActorPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\StorageTransfers.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Mailbox.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MailboxProceeds.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MailboxSend.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MovementPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MonsterScenePackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PartyPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Friends.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\WorldEntry.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\system\Log.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\system\ServerRandom.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterGeneralState.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\system\StackDump.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterProfile.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\CocoonForm.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerRegistry.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerSaveCounter.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\net\PlayerPropertySave.h"><Filter>Header Files\net</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ArmorEquipment.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\OrnamentEquipment.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemDefinitions.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\Monster.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterAi4.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterAi3.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterDefinitions.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\GroundItem.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemGroups.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterGenerator.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterMovement.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\NormalAttack.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PhysicalSkill.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MageFire.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\MageHealing.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemExchange.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterExperience.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PartyExperience.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerBlocking.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PartyLoot.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\KnightPhysicalPassive.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerCombat.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ArcherPhysicalPassive.h"><Filter>Header Files\world</Filter></ClInclude>
+  <ClInclude Include="..\..\include\mainsvrt\world\PlayerDeath.h"><Filter>Header Files\world</Filter></ClInclude>
+  <ClInclude Include="..\..\include\mainsvrt\world\RevivalPoints.h"><Filter>Header Files\world</Filter></ClInclude>
+  <ClInclude Include="..\..\include\mainsvrt\protocol\RevivalPointPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ServiceActors.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\SkillDefinitions.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterPoints.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\QuestDefinitions.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\WorldMaps.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\WorldPopulation.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PrivateShop.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PrivateShop.h"><Filter>Header Files\world</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="gui\OperatorDialogs.rc"><Filter>Resource Files</Filter></ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="system\Calendar.cpp"><Filter>Source Files\system</Filter></ClCompile>
+    <ClCompile Include="system\PopulationCensus.cpp"><Filter>Source Files\system</Filter></ClCompile>
+    <ClCompile Include="protocol\PopulationStatistics.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientCalendar.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\system\Calendar.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\system\PopulationCensus.h"><Filter>Header Files\system</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PopulationStatistics.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientTrade.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="protocol\PlayerTrade.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerTrade.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerTrade.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientItemDestruction.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemDestruction.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClCompile Include="world\ItemDestructionRules.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemDestruction.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemDestruction.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientMagePlayerCombat.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClCompile Include="world\MagePlayerCombat.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\MagePlayerCombat.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerModifiers.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\PlayerModifierPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemModifiers.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerModifiers.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerModifierPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\ItemDefinitions.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="net\ClientItemModifiers.cpp"><Filter>Source Files\net</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\GuildRegistry.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\GuildPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientGuild.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientGuildCreation.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientGuildInvitation.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\GuildRegistry.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\GuildPackets.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\GeneratedItems.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\GeneratedItems.h"><Filter>Header Files\world</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PairedPvp.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\PairedPvpPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientPairedPvp.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\PairedPvp.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PairedPvp.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\Cooking.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\CookingPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientCooking.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\Cooking.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Cooking.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\StatRespec.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\StatRespecPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientStatRespec.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="world\OwnedItemConsumption.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="net\ClientOwnedItemConsumption.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\StatRespec.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\StatRespec.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\OwnedItemConsumption.h"><Filter>Header Files\world</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\SealEvent.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\SealBossAi.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\SkillReset.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\SkillResetCatalog.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\SkillResetPassive.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\SkillResetPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientSkillReset.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\SealEvent.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\SealBossAi.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\SkillReset.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SkillReset.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\SpecialtyChange.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClCompile Include="protocol\SpecialtyChangePackets.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClCompile Include="net\ClientSpecialtyChange.cpp"><Filter>Implementation</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\SpecialtyChange.h"><Filter>Implementation</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SpecialtyChange.h"><Filter>Implementation</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\ItemEnforceMix.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\ItemEnforceMixPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="peers\DatabaseItemEnforceMix.cpp"><Filter>Source Files\peers</Filter></ClCompile>
+    <ClCompile Include="net\ClientItemEnforceMix.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemEnforceMixRules.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemEnforceMix.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemEnforceMix.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\RewardBoxes.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\RewardBoxPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientRewardBoxes.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\RewardBoxes.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\RewardBoxes.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\EnforcedWeaponOptions.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\EnforcedWeaponOptions.h"><Filter>Header Files\world</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerEvents.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="world\Mora.cpp"><Filter>Source Files\world</Filter></ClCompile>
+    <ClCompile Include="protocol\PlayerEventPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="protocol\MoraPackets.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClCompile Include="net\ClientMora.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientEventExchange.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerEvents.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\Mora.h"><Filter>Header Files\world</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerEvents.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Mora.h"><Filter>Header Files\protocol</Filter></ClInclude>
+  </ItemGroup>
+</Project>

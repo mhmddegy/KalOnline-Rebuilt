@@ -1,0 +1,300 @@
+#pragma once
+
+#include <cstdint>
+
+namespace mainsvrt {
+namespace protocol {
+
+namespace client_to_main {
+constexpr std::uint8_t processEvent = 68;
+constexpr std::uint8_t requestGuildRename = 95;
+constexpr std::uint8_t requestPlayerRename = 96;
+constexpr std::uint8_t requestNpcAction = 97;
+constexpr std::uint8_t restoreCharacter = 0;
+constexpr std::uint8_t login = 2;
+constexpr std::uint8_t createCharacter = 4;
+constexpr std::uint8_t keepalive = 5;
+constexpr std::uint8_t deleteCharacter = 7;
+constexpr std::uint8_t connect = 8;
+constexpr std::uint8_t version = 9;
+constexpr std::uint8_t selectCharacter = 10;
+constexpr std::uint8_t enterWorld = 11;
+constexpr std::uint8_t attack = 15;
+constexpr std::uint8_t useSkill = 16;
+constexpr std::uint8_t chat = 17;
+constexpr std::uint8_t acknowledgeTravel = 18;
+constexpr std::uint8_t restartCharacter = 19;
+constexpr std::uint8_t move = 20;
+constexpr std::uint8_t finishMove = 21;
+constexpr std::uint8_t interactNpc = 22;
+constexpr std::uint8_t npcTaxQuote = 23;
+constexpr std::uint8_t buyNpcItems = 24;
+constexpr std::uint8_t sellNpcItems = 25;
+constexpr std::uint8_t dropItem = 26;
+constexpr std::uint8_t gameExit = 27;
+constexpr std::uint8_t stageTradeItems = 28;
+constexpr std::uint8_t announceActorAction = 29;
+constexpr std::uint8_t allocatePropertyPoint = 30;
+constexpr std::uint8_t setResting = 31;
+constexpr std::uint8_t pickupItem = 32;
+constexpr std::uint8_t useItem = 33;
+constexpr std::uint8_t requestTrade = 34;
+constexpr std::uint8_t answerTrade = 35;
+constexpr std::uint8_t cancelTrade = 36;
+constexpr std::uint8_t revive = 37;
+constexpr std::uint8_t selectRevivalPoint = 56;
+constexpr std::uint8_t learnSkill = 41;
+constexpr std::uint8_t upgradeSkill = 42;
+constexpr std::uint8_t prepareSkill = 43;
+constexpr std::uint8_t inviteParty = 44;
+constexpr std::uint8_t answerParty = 45;
+constexpr std::uint8_t guild = 46;
+constexpr std::uint8_t leaveParty = 47;
+constexpr std::uint8_t removePartyMember = 48;
+constexpr std::uint8_t depositStorageItem = 49;
+constexpr std::uint8_t withdrawStorageItem = 50;
+constexpr std::uint8_t quest = 51;
+constexpr std::uint8_t storageInfo = 52;
+constexpr std::uint8_t applyItemToItem = 57;
+constexpr std::uint8_t editPrivateShop = 58;
+constexpr std::uint8_t changeSpecialty = 59;
+constexpr std::uint8_t resetSkills = 60;
+constexpr std::uint8_t removeSkill = 75;
+constexpr std::uint8_t smallRewardBox = 76;
+constexpr std::uint8_t largeRewardBox = 77;
+constexpr std::uint8_t relayClaimedAction = 61;
+constexpr std::uint8_t confirmTrade = 62;
+constexpr std::uint8_t destroyItem = 63;
+constexpr std::uint8_t openPrivateShop = 67;
+constexpr std::uint8_t queryPrivateShop = 70;
+constexpr std::uint8_t buyPrivateShopItems = 71;
+constexpr std::uint8_t friends = 64;
+constexpr std::uint8_t putOnItem = 65;
+constexpr std::uint8_t putOffItem = 66;
+constexpr std::uint8_t cancelCooking = 69; //Clears both FishTrap32 and cooking64.
+constexpr std::uint8_t playMora = 72;
+constexpr std::uint8_t requestCooking = 73;
+constexpr std::uint8_t respondLinkedRevival = 74;
+constexpr std::uint8_t statRespec = 78;
+constexpr std::uint8_t bulletin = 79;
+constexpr std::uint8_t requestPairedPvp = 80;
+constexpr std::uint8_t answerPairedPvp = 81;
+constexpr std::uint8_t setCocoonTransformation = 82;
+constexpr std::uint8_t buyPaidDeathBuff = 83;
+constexpr std::uint8_t useCocoonSkill = 84;
+constexpr std::uint8_t mentoring = 85;
+constexpr std::uint8_t setPlayerStateFlag = 88;
+constexpr std::uint8_t equipmentOperation = 91;
+constexpr std::uint8_t shortcut = 89;
+constexpr std::uint8_t editSavedDestination = 90;
+constexpr std::uint8_t mailbox = 92;
+constexpr std::uint8_t requestItemEnforceMix = 98;
+}
+
+namespace main_to_client {
+constexpr std::uint8_t siegeNpc = 0;
+constexpr std::uint8_t pairedPvpRequest = 96;
+constexpr std::uint8_t guild = 94;
+constexpr std::uint8_t guildInteraction = 95;
+constexpr std::uint8_t mentoring = 100;
+constexpr std::uint8_t claimedAction = 24;
+constexpr std::uint8_t questStateControl = 95;
+constexpr std::uint8_t playerCombatControl = 95;
+constexpr std::uint8_t inventory = 4;
+constexpr std::uint8_t itemPutOn = 5;
+constexpr std::uint8_t itemPutOff = 6;
+constexpr std::uint8_t itemInserted = 7;
+constexpr std::uint8_t itemRemoved = 8;
+constexpr std::uint8_t itemQuantity = 9;
+constexpr std::uint8_t skillEffect = 10;
+constexpr std::uint8_t skillResetNotice = 11;
+constexpr std::uint8_t bulletin = 12;
+constexpr std::uint8_t privateShopSnapshot = 13;
+constexpr std::uint8_t eventResponse = 14;
+constexpr std::uint8_t notice = 15;
+constexpr std::uint8_t skills = 16;
+constexpr std::uint8_t characterList = 17;
+constexpr std::uint8_t friends = 18;
+constexpr std::uint8_t mailbox = 19;
+constexpr std::uint8_t extendedState = 21;
+constexpr std::uint8_t mapState = 22;
+constexpr std::uint8_t playerAppearance = 23;
+constexpr std::uint8_t deletedCharacterList = 25;
+constexpr std::uint8_t restoreCharacterResult = 26;
+constexpr std::uint8_t characterLoaded = 27;
+constexpr std::uint8_t worldEntered = 28;
+constexpr std::uint8_t restartPermission = 29;
+constexpr std::uint8_t keepalive = 30;
+constexpr std::uint8_t savedDestinations = 31;
+constexpr std::uint8_t savedDestinationCreated = 32;
+constexpr std::uint8_t correctPosition = 33;
+constexpr std::uint8_t playerMoved = 34;
+constexpr std::uint8_t playerFinishedMove = 35;
+constexpr std::uint8_t monsterMoved = 36;
+constexpr std::uint8_t monsterStopped = 37;
+constexpr std::uint8_t greeting = 42;
+constexpr std::uint8_t loginAnswer = 43;
+constexpr std::uint8_t characterCreationResult = 44;
+constexpr std::uint8_t close = 45;
+constexpr std::uint8_t playerState = 46;
+constexpr std::uint8_t playerCreated = 50;
+constexpr std::uint8_t monsterCreated = 51;
+constexpr std::uint8_t serviceActorCreated = 52;
+constexpr std::uint8_t groundItemCreated = 54;
+constexpr std::uint8_t playerRemoved = 55;
+constexpr std::uint8_t monsterRemoved = 56;
+constexpr std::uint8_t serviceActorRemoved = 57;
+constexpr std::uint8_t groundItemRemoved = 59;
+constexpr std::uint8_t chat = 60;
+constexpr std::uint8_t actorAction = 61;
+constexpr std::uint8_t actorMagicState = 71;
+constexpr std::uint8_t attackResult = 62;
+constexpr std::uint8_t skillResult = 63;
+constexpr std::uint8_t monsterKillInfo = 64;
+constexpr std::uint8_t propertySnapshot = 66;
+constexpr std::uint8_t message = 67;
+constexpr std::uint8_t messageWithValue = 68;
+constexpr std::uint8_t updateProperty = 69;
+constexpr std::uint8_t travelOffer = 70;
+constexpr std::uint8_t updateObjectProperty = 72;
+constexpr std::uint8_t npcPage = 74;
+constexpr std::uint8_t tradeRequest = 75;
+constexpr std::uint8_t npcTaxQuote = 76;
+constexpr std::uint8_t tradeAnswer = 77;
+constexpr std::uint8_t tradeEnd = 78;
+constexpr std::uint8_t tradeOffers = 79;
+constexpr std::uint8_t playerAction = 73;
+constexpr std::uint8_t updateSkill = 81;
+constexpr std::uint8_t partyInvitation = 82;
+constexpr std::uint8_t partyPositions = 83;
+constexpr std::uint8_t partyRoster = 84;
+constexpr std::uint8_t updateParty = 85;
+constexpr std::uint8_t questFlag = 86;
+constexpr std::uint8_t questInfo = 87;
+constexpr std::uint8_t storageInfo = 88;
+constexpr std::uint8_t itemAdded = 89;
+constexpr std::uint8_t storageInventoryQuantity = 90;
+constexpr std::uint8_t itemEndurance = 91;
+constexpr std::uint8_t itemProtectionChanged = 92;
+constexpr std::uint8_t exitPermission = 93;
+constexpr std::uint8_t billingInfo = 98;
+constexpr std::uint8_t shortcut = 103;
+}
+
+namespace auth_to_main {
+constexpr std::uint8_t version = 0;
+constexpr std::uint8_t login = 1;
+constexpr std::uint8_t kick = 4;
+constexpr std::uint8_t event = 7;
+constexpr std::uint8_t notice = 12;
+constexpr std::uint8_t rewardDelivery = 14;
+constexpr std::uint8_t lastAssigned = 15;
+}
+
+namespace main_to_auth {
+constexpr std::uint8_t login = 1;
+constexpr std::uint8_t logout = 2;
+constexpr std::uint8_t relogin = 3;
+constexpr std::uint8_t close = 4;
+constexpr std::uint8_t serverInfo = 8;
+constexpr std::uint8_t event = 11;
+constexpr std::uint8_t rewardQuery = 15;
+constexpr std::uint8_t rewardAcknowledgement = 17;
+}
+
+namespace db_to_main {
+constexpr std::uint8_t playerRename = 26;
+constexpr std::uint8_t guildRename = 27;
+constexpr std::uint8_t roster = 0;
+constexpr std::uint8_t version = 1;
+constexpr std::uint8_t characterCreationResult = 2;
+constexpr std::uint8_t deleteCharacter = 3;
+constexpr std::uint8_t loadCharacter = 4;
+constexpr std::uint8_t firstUnassigned = 5;
+constexpr std::uint8_t lastUnassigned = 7;
+constexpr std::uint8_t event = 8;
+constexpr std::uint8_t guildCreationCooldown = 9;
+constexpr std::uint8_t guildInvitationResult = 10;
+constexpr std::uint8_t guildCreationNameResult = 11;
+constexpr std::uint8_t bulletin = 16;
+constexpr std::uint8_t castleState = 17;
+constexpr std::uint8_t warState = 18;
+constexpr std::uint8_t shortcut = 19;
+constexpr std::uint8_t savedDestinations = 22;
+constexpr std::uint8_t savedDestinationCreateResult = 23;
+constexpr std::uint8_t friends = 24;
+constexpr std::uint8_t mailbox = 25;
+constexpr std::uint8_t deletedRoster = 29;
+constexpr std::uint8_t restoreCharacter = 30;
+constexpr std::uint8_t lastAssigned = 30;
+}
+
+namespace main_to_db {
+constexpr std::uint8_t playerKillerRecord = 55;
+constexpr std::uint8_t createGuildAlliance = 23;
+constexpr std::uint8_t joinGuildAlliance = 24;
+constexpr std::uint8_t deleteGuildAlliance = 26;
+constexpr std::uint8_t lookupEventSponsor = 38;
+constexpr std::uint8_t saveAppearance = 75;
+constexpr std::uint8_t saveRevivalPoint = 36;
+constexpr std::uint8_t requestPlayerRename = 72;
+constexpr std::uint8_t requestGuildRename = 73;
+constexpr std::uint8_t insertQuestFlag = 13;
+constexpr std::uint8_t updateQuestFlag = 14;
+constexpr std::uint8_t deleteCharacter = 0;
+constexpr std::uint8_t loadCharacter = 1;
+constexpr std::uint8_t saveCharacterProperties = 2;
+constexpr std::uint8_t deleteItem = 3;
+constexpr std::uint8_t putOnItem = 4;
+constexpr std::uint8_t putOffItem = 5;
+constexpr std::uint8_t insertItem = 6;
+constexpr std::uint8_t updateItemOwner = 7;
+constexpr std::uint8_t updateItemQuantity = 8;
+constexpr std::uint8_t learnSkill = 9;
+constexpr std::uint8_t upgradeSkill = 10;
+constexpr std::uint8_t resetSkill = 22;
+constexpr std::uint8_t changeSpecialty = 15;
+constexpr std::uint8_t depositStorageItem = 11;
+constexpr std::uint8_t withdrawStorageItem = 12;
+constexpr std::uint8_t updateCharacterProperty = 16;
+constexpr std::uint8_t updateItemCharm = 17;
+constexpr std::uint8_t updateItemEndurance = 18;
+constexpr std::uint8_t updateItemPrefix = 19;
+constexpr std::uint8_t saveCocoonProgress = 20;
+constexpr std::uint8_t updateItemProtection = 21;
+constexpr std::uint8_t saveBuffRemain = 25;
+constexpr std::uint8_t savePlayerEvents = 37;
+constexpr std::uint8_t updateItemUpgrade = 28;
+constexpr std::uint8_t friends = 29;
+constexpr std::uint8_t mailbox = 30;
+constexpr std::uint8_t close = 32;
+constexpr std::uint8_t characterList = 33;
+constexpr std::uint8_t createCharacter = 34;
+constexpr std::uint8_t guildCreationCooldown = 39;
+constexpr std::uint8_t guildInvitation = 40;
+constexpr std::uint8_t guildCreationName = 41;
+constexpr std::uint8_t guildCreation = 42;
+namespace guild_creation {
+constexpr std::uint8_t feeReason = 31;
+}
+constexpr std::uint8_t guildMember = 43;
+constexpr std::uint8_t guildSecession = 45;
+constexpr std::uint8_t guildAppointment = 46;
+constexpr std::uint8_t guildDissolution = 47;
+constexpr std::uint8_t guildTitleChange = 48;
+constexpr std::uint8_t guildTodayMessage = 49;
+constexpr std::uint8_t guildExperience = 50;
+constexpr std::uint8_t guildRankPermissions = 51;
+constexpr std::uint8_t bulletin = 56;
+constexpr std::uint8_t castleState = 57;
+constexpr std::uint8_t warState = 58;
+constexpr std::uint8_t mentoring = 66;
+constexpr std::uint8_t shortcut = 67;
+constexpr std::uint8_t insertStatistics = 74;
+constexpr std::uint8_t savedDestinations = 70;
+constexpr std::uint8_t writeSavedDestination = 71;
+constexpr std::uint8_t restoreCharacter = 79;
+}
+
+} // namespace protocol
+} // namespace mainsvrt

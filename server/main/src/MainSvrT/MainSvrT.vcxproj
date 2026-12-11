@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{716BFF46-BFD4-46D9-8C07-239B064947D2}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>MainSvrT</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>MainSvrT</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NOMINMAX;WIN32_LEAN_AND_MEAN;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <AdditionalDependencies>ws2_32.lib;user32.lib;gdi32.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerRename.cpp" />
+    <ClCompile Include="protocol\PlayerRenamePackets.cpp" />
+    <ClCompile Include="net\ClientPlayerRename.cpp" />
+    <ClCompile Include="peers\DatabasePlayerRename.cpp" />
+    <ClCompile Include="world\ItemTargetOperation.cpp" />
+    <ClCompile Include="world\ItemProtection.cpp" />
+    <ClCompile Include="world\ItemCharming.cpp" />
+    <ClCompile Include="world\OrnamentEquipment.cpp" />
+    <ClCompile Include="world\ItemPrefixChange.cpp" />
+    <ClCompile Include="protocol\ItemTargetOperationPackets.cpp" />
+    <ClCompile Include="protocol\ItemProtectionPackets.cpp" />
+    <ClCompile Include="protocol\ItemCharmingPackets.cpp" />
+    <ClCompile Include="protocol\ItemPrefixChangePackets.cpp" />
+    <ClCompile Include="net\ClientItemTargetOperation.cpp" />
+    <ClCompile Include="app\WinMain.cpp" />
+    <ClCompile Include="config\Config.cpp" />
+    <ClCompile Include="config\MainConfig.cpp" />
+    <ClCompile Include="config\ObjectConfig.cpp" />
+    <ClCompile Include="config\ItemGroupConfig.cpp" />
+    <ClCompile Include="config\QuestConfig.cpp" />
+    <ClCompile Include="gui\StatusScreen.cpp" />
+    <ClCompile Include="net\ClientBroadcast.cpp" />
+    <ClCompile Include="net\ClientBulletin.cpp" />
+    <ClCompile Include="net\ClientChat.cpp" />
+    <ClCompile Include="net\ClientActions.cpp" />
+    <ClCompile Include="net\ClientCombat.cpp" />
+    <ClCompile Include="net\ClientPlayerCombat.cpp" />
+  <ClCompile Include="net\ClientStateMarkers.cpp" />
+  <ClCompile Include="net\ClientPlayerDeath.cpp" />
+    <ClCompile Include="net\ClientCombatRole.cpp" />
+    <ClCompile Include="net\ClientCurrency.cpp" />
+    <ClCompile Include="net\ClientExperience.cpp" />
+    <ClCompile Include="net\ClientPartyExperience.cpp" />
+    <ClCompile Include="net\ClientPartyLoot.cpp" />
+    <ClCompile Include="net\ClientArmor.cpp" />
+    <ClCompile Include="net\ClientOrnament.cpp" />
+    <ClCompile Include="net\ClientEquipment.cpp" />
+    <ClCompile Include="net\ClientCocoonForm.cpp" />
+    <ClCompile Include="net\ClientCharacterExit.cpp" />
+    <ClCompile Include="net\ClientCharacterLoad.cpp" />
+    <ClCompile Include="net\ClientFriends.cpp" />
+    <ClCompile Include="net\ClientGroundItems.cpp" />
+    <ClCompile Include="net\ClientHandshake.cpp" />
+    <ClCompile Include="net\ClientItemUse.cpp" />
+    <ClCompile Include="net\ClientItemDrop.cpp" />
+    <ClCompile Include="net\ClientMerchant.cpp" />
+    <ClCompile Include="net\ClientInventoryMutations.cpp" />
+    <ClCompile Include="net\ClientQuest.cpp" />
+    <ClCompile Include="net\ClientGeneralState.cpp" />
+    <ClCompile Include="net\ClientNpcInteraction.cpp" />
+    <ClCompile Include="net\ClientMentoring.cpp" />
+    <ClCompile Include="net\ClientAuthReward.cpp" />
+    <ClCompile Include="net\ClientKeepalive.cpp" />
+    <ClCompile Include="net\ClientListener.cpp" />
+    <ClCompile Include="net\ClientMailbox.cpp" />
+    <ClCompile Include="net\ClientMailboxClaim.cpp" />
+    <ClCompile Include="net\ClientMailboxProceeds.cpp" />
+    <ClCompile Include="net\ClientMailboxSend.cpp" />
+    <ClCompile Include="net\ClientMovement.cpp" />
+    <ClCompile Include="net\ClientMonsterAi.cpp" />
+    <ClCompile Include="net\ClientMonsterAi3.cpp" />
+    <ClCompile Include="net\ClientMonsterAi4.cpp" />
+    <ClCompile Include="net\ClientMonsterMovement.cpp" />
+    <ClCompile Include="net\ClientMonsterRoaming.cpp" />
+    <ClCompile Include="net\ClientMonsterRecovery.cpp" />
+    <ClCompile Include="net\ClientMonsters.cpp" />
+    <ClCompile Include="net\ClientParty.cpp" />
+    <ClCompile Include="net\ClientRecovery.cpp" />
+    <ClCompile Include="net\PlayerPropertySave.cpp" />
+    <ClCompile Include="net\ClientRevival.cpp" />
+    <ClCompile Include="net\ClientRosterMutations.cpp" />
+    <ClCompile Include="net\ClientSavedDestinations.cpp" />
+    <ClCompile Include="net\ClientShortcuts.cpp" />
+    <ClCompile Include="net\ClientSkillCombat.cpp" />
+    <ClCompile Include="net\ClientArcherPoison.cpp" />
+    <ClCompile Include="net\ClientShieldSmash.cpp" />
+    <ClCompile Include="net\ClientMageSkillCombat.cpp" />
+    <ClCompile Include="net\ClientMageHealing.cpp" />
+    <ClCompile Include="net\ClientMageStoneShield.cpp" />
+    <ClCompile Include="net\ClientMageStrengthen.cpp" />
+    <ClCompile Include="net\ClientMageAuraDefense.cpp" />
+    <ClCompile Include="net\ClientMagePurge.cpp" />
+    <ClCompile Include="net\ClientSkills.cpp" />
+    <ClCompile Include="net\ClientArcherPassive.cpp" />
+    <ClCompile Include="net\ClientStatistics.cpp" />
+    <ClCompile Include="net\ClientStorage.cpp" />
+    <ClCompile Include="net\ClientSession.cpp" />
+    <ClCompile Include="net\ClientWorldScene.cpp" />
+    <ClCompile Include="net\CompletionPort.cpp" />
+    <ClCompile Include="net\CompletionTimer.cpp" />
+    <ClCompile Include="net\StartupPeer.cpp" />
+    <ClCompile Include="net\WaitLoop.cpp" />
+    <ClCompile Include="peers\AuthPeer.cpp" />
+    <ClCompile Include="peers\DatabasePeer.cpp" />
+    <ClCompile Include="peers\DatabaseQuest.cpp" />
+    <ClCompile Include="protocol\Bulletin.cpp" />
+    <ClCompile Include="protocol\ChatPackets.cpp" />
+    <ClCompile Include="protocol\ClientActionPackets.cpp" />
+    <ClCompile Include="protocol\ArmorItem.cpp" />
+    <ClCompile Include="protocol\CharacterInventory.cpp" />
+    <ClCompile Include="protocol\CocoonTransformPackets.cpp" />
+    <ClCompile Include="protocol\GroundItemPackets.cpp" />
+    <ClCompile Include="protocol\PartyLootPackets.cpp" />
+    <ClCompile Include="protocol\ItemDrop.cpp" />
+    <ClCompile Include="protocol\NpcInteraction.cpp" />
+    <ClCompile Include="protocol\MentoringPackets.cpp" />
+    <ClCompile Include="protocol\AuthRewardPackets.cpp" />
+    <ClCompile Include="protocol\ActiveSkillPackets.cpp" />
+    <ClCompile Include="protocol\MonsterAi4Packets.cpp" />
+    <ClCompile Include="protocol\CharacterBuffs.cpp" />
+    <ClCompile Include="protocol\CharacterNames.cpp" />
+    <ClCompile Include="protocol\CharacterPersistence.cpp" />
+    <ClCompile Include="protocol\RevivalPointPackets.cpp" />
+    <ClCompile Include="protocol\CharacterPropertyPackets.cpp" />
+    <ClCompile Include="protocol\CharacterRoster.cpp" />
+    <ClCompile Include="protocol\CharacterSkills.cpp" />
+    <ClCompile Include="protocol\CombatPackets.cpp" />
+    <ClCompile Include="protocol\Friends.cpp" />
+    <ClCompile Include="protocol\Mailbox.cpp" />
+    <ClCompile Include="protocol\MailboxProceeds.cpp" />
+    <ClCompile Include="protocol\MailboxSend.cpp" />
+    <ClCompile Include="protocol\MovementPackets.cpp" />
+    <ClCompile Include="protocol\MonsterScenePackets.cpp" />
+    <ClCompile Include="protocol\PartyPackets.cpp" />
+    <ClCompile Include="protocol\PlayerScenePackets.cpp" />
+    <ClCompile Include="protocol\QuestFlags.cpp" />
+    <ClCompile Include="protocol\QuestInteraction.cpp" />
+    <ClCompile Include="protocol\SavedDestinations.cpp" />
+    <ClCompile Include="protocol\Shortcuts.cpp" />
+    <ClCompile Include="protocol\ServiceActorPackets.cpp" />
+    <ClCompile Include="protocol\StorageTransfers.cpp" />
+    <ClCompile Include="protocol\StorageItems.cpp" />
+    <ClCompile Include="protocol\WorldEntry.cpp" />
+    <ClCompile Include="system\Log.cpp" />
+    <ClCompile Include="system\ServerRandom.cpp" />
+    <ClCompile Include="system\StackDump.cpp" />
+    <ClCompile Include="world\CharacterProfile.cpp" />
+    <ClCompile Include="world\CocoonForm.cpp" />
+    <ClCompile Include="world\PlayerRegistry.cpp" />
+    <ClCompile Include="world\MonsterGenerator.cpp" />
+    <ClCompile Include="world\MonsterMovement.cpp" />
+    <ClCompile Include="world\NormalAttack.cpp" />
+    <ClCompile Include="world\MonsterAi4.cpp" />
+    <ClCompile Include="world\MonsterAi3.cpp" />
+    <ClCompile Include="world\PlayerCombat.cpp" />
+  <ClCompile Include="world\PlayerDeath.cpp" />
+    <ClCompile Include="world\PhysicalSkill.cpp" />
+    <ClCompile Include="world\MageFire.cpp" />
+    <ClCompile Include="world\MageHealing.cpp" />
+    <ClCompile Include="world\ItemExchange.cpp" />
+    <ClCompile Include="world\ItemGroups.cpp" />
+    <ClCompile Include="world\CharacterExperience.cpp" />
+    <ClCompile Include="world\PartyExperience.cpp" />
+    <ClCompile Include="world\PartyLoot.cpp" />
+    <ClCompile Include="world\PlayerBlocking.cpp" />
+    <ClCompile Include="world\KnightPhysicalPassive.cpp" />
+    <ClCompile Include="world\ArcherPhysicalPassive.cpp" />
+    <ClCompile Include="world\ServiceActors.cpp" />
+    <ClCompile Include="world\SkillDefinitions.cpp" />
+    <ClCompile Include="world\WorldMaps.cpp" />
+    <ClCompile Include="world\WorldPopulation.cpp" />
+    <ClCompile Include="net\ClientPrivateShop.cpp" />
+    <ClCompile Include="protocol\PrivateShop.cpp" />
+    <ClCompile Include="net\ClientResting.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerRename.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerRename.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemTargetOperation.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemProtection.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemPrefixChangeRules.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemCharming.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemPrefixChange.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemTargetOperation.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemProtection.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemCharming.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemPrefixChange.h" />
+    <ClInclude Include="..\..\include\mainsvrt\config\Config.h" />
+    <ClInclude Include="..\..\include\mainsvrt\config\MainConfig.h" />
+    <ClInclude Include="..\..\include\mainsvrt\config\ObjectConfig.h" />
+    <ClInclude Include="..\..\include\mainsvrt\gui\StatusScreen.h" />
+    <ClInclude Include="gui\OperatorDialogsResource.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientHandshake.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientVersion.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientClock.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\ClientListener.h" />
+    <ClInclude Include="net\ClientConnection.h" />
+    <ClInclude Include="net\ClientSubstitution.inc" />
+    <ClInclude Include="..\..\include\mainsvrt\net\CompletionPort.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\CompletionTimer.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\StartupPeer.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\WaitLoop.h" />
+    <ClInclude Include="..\..\include\mainsvrt\peers\AuthPeer.h" />
+    <ClInclude Include="..\..\include\mainsvrt\peers\ClientSessionMessages.h" />
+    <ClInclude Include="..\..\include\mainsvrt\peers\DatabasePeer.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Bulletin.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ChatPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ClientActionPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ArmorItem.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterInventory.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CocoonTransformPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ActiveSkillPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MonsterAi4Packets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterBuffs.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\GroundItemPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PartyLoot.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemDrop.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\NpcInteraction.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MentoringPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\AuthRewardPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterNames.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterPersistence.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterPropertyPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CombatPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterRoster.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\CharacterSkills.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ClientMessages.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\LittleEndian.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PacketOpcodes.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerScenePackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\QuestFlags.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\QuestInteraction.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SavedDestinations.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Shortcuts.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ServiceActorPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\StorageTransfers.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Mailbox.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MailboxProceeds.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MailboxSend.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MovementPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\MonsterScenePackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PartyPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Friends.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\WorldEntry.h" />
+    <ClInclude Include="..\..\include\mainsvrt\system\Log.h" />
+    <ClInclude Include="..\..\include\mainsvrt\system\ServerRandom.h" />
+    <ClInclude Include="..\..\include\mainsvrt\system\StackDump.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterProfile.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\CocoonForm.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerRegistry.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerSaveCounter.h" />
+    <ClInclude Include="..\..\include\mainsvrt\net\PlayerPropertySave.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ArmorEquipment.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\OrnamentEquipment.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemDefinitions.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\Monster.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterAi4.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterAi3.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterDefinitions.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\GroundItem.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemGroups.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterGenerator.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MonsterMovement.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\NormalAttack.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PhysicalSkill.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MageFire.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MageHealing.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemExchange.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterExperience.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PartyExperience.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PartyLoot.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerBlocking.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\KnightPhysicalPassive.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ArcherPhysicalPassive.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerCombat.h" />
+  <ClInclude Include="..\..\include\mainsvrt\world\PlayerDeath.h" />
+  <ClInclude Include="..\..\include\mainsvrt\world\RevivalPoints.h" />
+  <ClInclude Include="..\..\include\mainsvrt\protocol\RevivalPointPackets.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ServiceActors.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\SkillDefinitions.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterPoints.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\QuestDefinitions.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\CharacterGeneralState.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\WorldMaps.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\WorldPopulation.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PrivateShop.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PrivateShop.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="gui\OperatorDialogs.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <ClCompile Include="system\Calendar.cpp" />
+    <ClCompile Include="system\PopulationCensus.cpp" />
+    <ClCompile Include="protocol\PopulationStatistics.cpp" />
+    <ClCompile Include="net\ClientCalendar.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\system\Calendar.h" />
+    <ClInclude Include="..\..\include\mainsvrt\system\PopulationCensus.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PopulationStatistics.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientTrade.cpp" />
+    <ClCompile Include="protocol\PlayerTrade.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerTrade.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerTrade.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientItemDestruction.cpp" />
+    <ClCompile Include="protocol\ItemDestruction.cpp" />
+    <ClCompile Include="world\ItemDestructionRules.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemDestruction.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemDestruction.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="net\ClientMagePlayerCombat.cpp" />
+    <ClCompile Include="world\MagePlayerCombat.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\MagePlayerCombat.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerModifiers.cpp"></ClCompile>
+    <ClCompile Include="protocol\PlayerModifierPackets.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemModifiers.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerModifiers.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerModifierPackets.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\ItemDefinitions.cpp"></ClCompile>
+    <ClCompile Include="net\ClientItemModifiers.cpp"></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\GuildRegistry.cpp"></ClCompile>
+    <ClCompile Include="protocol\GuildPackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientGuild.cpp"></ClCompile>
+    <ClCompile Include="net\ClientGuildCreation.cpp"></ClCompile>
+    <ClCompile Include="net\ClientGuildInvitation.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\GuildRegistry.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\GuildPackets.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\GeneratedItems.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\GeneratedItems.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PairedPvp.cpp"></ClCompile>
+    <ClCompile Include="protocol\PairedPvpPackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientPairedPvp.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\PairedPvp.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PairedPvp.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\Cooking.cpp"></ClCompile>
+    <ClCompile Include="protocol\CookingPackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientCooking.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\Cooking.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Cooking.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\StatRespec.cpp" />
+    <ClCompile Include="protocol\StatRespecPackets.cpp" />
+    <ClCompile Include="net\ClientStatRespec.cpp" />
+    <ClCompile Include="world\OwnedItemConsumption.cpp" />
+    <ClCompile Include="net\ClientOwnedItemConsumption.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\StatRespec.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\StatRespec.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\OwnedItemConsumption.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\SealEvent.cpp" />
+    <ClCompile Include="world\SealBossAi.cpp" />
+    <ClCompile Include="world\SkillReset.cpp" />
+    <ClCompile Include="world\SkillResetCatalog.cpp" />
+    <ClCompile Include="world\SkillResetPassive.cpp" />
+    <ClCompile Include="protocol\SkillResetPackets.cpp" />
+    <ClCompile Include="net\ClientSkillReset.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\SealEvent.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\SealBossAi.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\SkillReset.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SkillReset.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\SpecialtyChange.cpp"></ClCompile>
+    <ClCompile Include="protocol\SpecialtyChangePackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientSpecialtyChange.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\SpecialtyChange.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\SpecialtyChange.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\ItemEnforceMix.cpp" />
+    <ClCompile Include="protocol\ItemEnforceMixPackets.cpp" />
+    <ClCompile Include="peers\DatabaseItemEnforceMix.cpp" />
+    <ClCompile Include="net\ClientItemEnforceMix.cpp" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemEnforceMixRules.h" />
+    <ClInclude Include="..\..\include\mainsvrt\world\ItemEnforceMix.h" />
+    <ClInclude Include="..\..\include\mainsvrt\protocol\ItemEnforceMix.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\RewardBoxes.cpp"></ClCompile>
+    <ClCompile Include="protocol\RewardBoxPackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientRewardBoxes.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\RewardBoxes.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\RewardBoxes.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\EnforcedWeaponOptions.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\EnforcedWeaponOptions.h"></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="world\PlayerEvents.cpp"></ClCompile>
+    <ClCompile Include="world\Mora.cpp"></ClCompile>
+    <ClCompile Include="protocol\PlayerEventPackets.cpp"></ClCompile>
+    <ClCompile Include="protocol\MoraPackets.cpp"></ClCompile>
+    <ClCompile Include="net\ClientMora.cpp"></ClCompile>
+    <ClCompile Include="net\ClientEventExchange.cpp"></ClCompile>
+    <ClInclude Include="..\..\include\mainsvrt\world\PlayerEvents.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\world\Mora.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\PlayerEvents.h"></ClInclude>
+    <ClInclude Include="..\..\include\mainsvrt\protocol\Mora.h"></ClInclude>
+  </ItemGroup>
+</Project>

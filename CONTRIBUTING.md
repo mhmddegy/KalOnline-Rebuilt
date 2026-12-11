@@ -6,7 +6,7 @@ Thank you for helping build an open, readable, and fully compilable KalOnline se
 
 1. Check **[STATUS.md](STATUS.md)** and **[docs/ROADMAP.md](docs/ROADMAP.md)** to find open subsystems, bugs, or parity gaps.
 2. Read **[docs/SETUP.md](docs/SETUP.md)** to confirm you can build locally with `.\build.ps1`.
-3. Open an issue (or comment on an existing one) before starting a large subsystem change so contributors don't duplicate effort.
+3. Join our **[Discord Community](https://discord.gg/2YG9PEpvUR)** or open/comment on a GitHub issue before starting a large subsystem change so contributors don't duplicate effort.
 
 ## Build & Verification Rules
 

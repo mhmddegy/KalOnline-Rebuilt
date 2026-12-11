@@ -1,5 +1,6 @@
 # KalOnline Rebuilt (`mhmddegy/KalOnline-Rebuilt`)
 
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/2YG9PEpvUR)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/mhmddegy)
 
 A standalone, compilable native Win32 C++ source reconstruction of the **2006-era KalOnline server suite** (`AuthSvrT`, `DBSvrT`, `MainSvrT`) and **Game Engine client** (`engine.exe` + `China.dll`).
@@ -84,7 +85,11 @@ This repository contains **source code and documentation only**. It does **not**
 
 ## Contributing & Community
 
-Community contributions, bug reports, and learning PRs are welcome! Please read our **[Code of Conduct](CODE_OF_CONDUCT.md)** and **[Contributing Guide](CONTRIBUTING.md)** before opening an issue or pull request.
+Community contributions, bug reports, and learning PRs are welcome! Join the Discord to ask development questions, share files/tips, and coordinate with other contributors:
+
+- **Discord Community:** https://discord.gg/2YG9PEpvUR
+
+Please read our **[Code of Conduct](CODE_OF_CONDUCT.md)** and **[Contributing Guide](CONTRIBUTING.md)** before opening an issue or pull request.
 
 ## Support This Project
 

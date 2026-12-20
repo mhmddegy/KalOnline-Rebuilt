@@ -105,6 +105,16 @@ bool RunMageFireTests()
     input.intelligence=60;input.resistance=20;lightningDraws=0;
     if(!mainsvrt::ResolveMageSpiritBlast(input,lightningDraw,result) || result.hpLoss!=216 || lightningDraws!=1)
         return false;
+    // Thunder Lightning draws an inclusive range after the lightning passive contribution.
+    input={10000,0,1600,9,9,60,100,100,0,1,2000};lightningDraws=0;
+    if(!mainsvrt::ResolveMageThunderLightning(input,0,lightningDraw,result) || result.hpLoss!=568 || lightningDraws!=2)
+        return false;
+    lightningDraws=0;
+    if(!mainsvrt::ResolveMageThunderLightning(input,1,lightningDraw,result) || result.hpLoss!=588 || lightningDraws!=2)
+        return false;
+    input.intelligence=10000;lightningDraws=0;
+    if(!mainsvrt::ResolveMageThunderLightning(input,0,lightningDraw,result) || result.hpLoss!=730 || lightningDraws!=2)
+        return false;
     mainsvrt::Monster monster{};
     monster.id=0x12345678;monster.iceSlowActive=true;monster.iceSlowMagnitude=-20;
     const auto state=mainsvrt::protocol::EncodeMonsterMagicState(monster.id,2);

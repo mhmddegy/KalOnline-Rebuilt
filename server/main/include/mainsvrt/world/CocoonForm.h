@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mainsvrt/world/ItemModifiers.h"
+#include "mainsvrt/world/NormalAttack.h"
 
 #include <array>
 #include <cstddef>
@@ -14,6 +15,12 @@ constexpr std::uint8_t CocoonAppearance(std::uint8_t species, std::uint8_t tier)
 {
     return static_cast<std::uint8_t>((species << 4) | tier);
 }
+bool ResolveCocoonLightningBlast(const NormalAttackInput& input, std::int32_t baseIntelligence,
+                                 std::int32_t lightningResistance, const NormalAttackDraw& draw,
+                                 NormalAttackResult& result);
+bool ResolveCocoonTempest(const NormalAttackInput& input, std::int32_t baseIntelligence,
+                          std::int32_t iceResistance, const NormalAttackDraw& draw, NormalAttackResult& result);
+
 bool CocoonGradeAllowsTier(std::uint8_t grade, std::uint8_t tier) noexcept;
 bool HasCocoonRage(std::uint32_t rage, std::uint8_t tier) noexcept;
 bool TryDebitCocoonSkillRage(std::uint32_t rage, std::int32_t cost, std::uint32_t& remaining) noexcept;

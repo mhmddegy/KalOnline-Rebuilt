@@ -2,6 +2,7 @@
 #include "mainsvrt/protocol/GroundItemPackets.h"
 #include "mainsvrt/protocol/MonsterScenePackets.h"
 #include "mainsvrt/protocol/MovementPackets.h"
+#include "mainsvrt/protocol/PacketOpcodes.h"
 #include "mainsvrt/protocol/NpcInteraction.h"
 #include "mainsvrt/protocol/PlayerScenePackets.h"
 #include "mainsvrt/protocol/ServiceActorPackets.h"
@@ -141,14 +142,16 @@ void CClientListener::BroadcastWorldSightPacket(std::uint32_t x, std::uint32_t y
 }
 
 bool CClientListener::QueueMovementScene(Connection& client, std::uint32_t oldX, std::uint32_t oldY,
-                                         const protocol::MovementDelta& delta, bool endpoint)
+                                         const protocol::MovementDelta& delta, bool endpoint, bool skillRelocation)
 {
     const auto id = client.worldCharacterId;
     const auto& profile = *client.loadedCharacter;
-    const auto movement = protocol::EncodePlayerMovement(id, delta, endpoint);
+    auto movement = protocol::EncodePlayerMovement(id, delta, endpoint);
+    if (skillRelocation) movement[2] = protocol::main_to_client::skillRelocationFinished;
     protocol::PlayerCreateFrame entered{};
     const auto left = protocol::EncodePlayerRemoved(id);
-    bool queued = true;
+    bool queued = !skillRelocation ||
+        QueueOutput(client, movement.data(), static_cast<DWORD>(movement.size()), true);
     world_.VisitMovement(oldX, oldY, profile.properties.x, profile.properties.y,
         [&](SceneResident resident, SceneChange change) {
             if (resident.kind != SceneResidentKind::Player) {

@@ -1,4 +1,4 @@
-# SOURCE PREPARATION ONLY. Dot-source declares functions; never starts SQL.
+# Mora SQL fixture. Dot-sourcing declares functions; initialization uses the caller-owned disposable catalog.
 # Main ddc4f1e, F5 Data37611a56b: rawtick copies, command worker, no audit/reply.
 function Get-SessionMoraRawTick([ValidateSet('query-created','lowlevel-query','play-invalid','win-loss','five-wins')][string]$Profile){
     if($Profile-eq'lowlevel-query'){return [uint32]0}
@@ -62,6 +62,8 @@ function Initialize-SessionMora([string]$Database,[ValidateSet('query-created','
     $level=if($Profile-eq'lowlevel-query'){2}else{5};$hp=if($level-eq2){149}else{201};$mp=if($level-eq2){157}else{181}
     Invoke-SessionFixtureSql $Database @('-Q',@"
 SET NOCOUNT ON;SET XACT_ABORT ON;BEGIN TRANSACTION;
+IF OBJECT_ID('dbo.Event','U') IS NULL
+ CREATE TABLE dbo.Event(PID int NOT NULL,[Type] int NOT NULL,nF1 int NULL);
 IF EXISTS(SELECT 1 FROM dbo.Player WHERE UID IN(9560,9561) OR PID IN(8641,8642) OR [Name] IN('MoraFixture','MoraForeign'))
  OR EXISTS(SELECT 1 FROM dbo.Item WHERE IID IN(981000,981039) OR PID IN(8641,8642))
  OR EXISTS(SELECT 1 FROM dbo.Skill WHERE PID IN(8641,8642)) OR EXISTS(SELECT 1 FROM dbo.Event WHERE PID IN(8641,8642))

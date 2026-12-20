@@ -36,13 +36,13 @@ This document gives an honest, up-to-date overview of what currently compiles, w
 
 ### Monsters, World & Events — Partial
 - [x] Monsters spawn, roam, acquire targets, chase, attack, die, and grant EXP/loot in-game and in unit/SQL fixtures.
-- [x] Selected AI3 multi-skill monsters (skills 17–20), AI4 (29/30), AI5 (skill 37), and staged seal-event boss summon/skill ordering are implemented.
+- [x] Selected AI3 multi-skill monsters (skills 17–20), AI4 (29/30), AI5 (skill 37), Monster 314 egg/larva family initial hatch lifecycle (`ClientMonsterEgg.cpp` / `MONSTER_314_EGG.md`), and staged seal-event boss summon/skill ordering (including bounded direct PK overrun for Seal Boss 213 in `SEAL_BOSS_PK_OVERRUN.md`) are implemented.
 - [ ] Complete remaining monster AI/race/skill combinations, aggro/ownership edge cases, and full authored-map encounters.
-- [ ] Complete the full eight-seal event lifecycle, monster egg/larva mechanics, boss combat, rewards, and failure handling.
+- [ ] Complete the full eight-seal event lifecycle, remaining monster 314 egg/larva/owner edge cases, boss combat, rewards, and failure handling.
 
 ### Player Skills & Combat — Partial
 - [x] Knight, Mage, and Archer have substantial implemented casts, passives/modifiers, damage, healing, and buff paths tested in-game and in fixtures.
-- [x] Verified examples include Knight Upper Smash, Infernal, Dash, Shield Attack, Sacrifice, chants; Mage Healing, Aura Defense, Purge, Spirit Blast, Fire; Archer Shot, Flame Arrow, stun, and poison.
+- [x] Verified examples include Knight Upper Smash, Infernal, Dash, Shield Attack, Sacrifice, chants; Mage Healing, Aura Defense, Purge, Spirit Blast, Fire, and Thunder Lightning (`class 1, index 42`); Archer Shot, Flame Arrow, stun, and poison.
 - [ ] Audit every supplied class/skill/rank (including Thief and missing skills/effects), equipment gates, modifiers, stacking/expiry, cooldowns, and PvP/PK edge cases.
 
 ### Items, Equipment & Economy — Partial
@@ -50,8 +50,8 @@ This document gives an honest, up-to-date overview of what currently compiles, w
 - [ ] Finish remaining item types/modifiers, rare outcomes, failure/concurrency guards, and full cold-reload verification across all edge cases.
 
 ### Social Systems — Partial
-- [x] Party membership/EXP/loot, friends list, basic guild/alliance operations, chat, mentoring, cocoon growth, paid chat, and cooking have implemented/tested paths.
-- [ ] Finish remaining guild/alliance management, dynamic castle/war/siege state, natural buff/guild expiry, and concurrency cases.
+- [x] Party membership/EXP/loot, friends list, basic guild/alliance operations, chat, mentoring, cocoon growth & skills (including GroundSplinter `70`, DiamondClow `72`, Lightning Blast, Tempest, and ShadowFang), paid chat, and cooking have implemented/tested paths.
+- [ ] Finish remaining guild/alliance management, dynamic castle/war/siege state, natural buff/guild expiry, remaining Cocoon species/abilities (such as Phoenix), and concurrency cases.
 
 ---
 

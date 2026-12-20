@@ -15,6 +15,13 @@ bool CClientListener::HandleMovement(Connection& client, std::uint8_t row, const
     if (!protocol::DecodeMovementDelta(row, data, size, delta)) {
         return true;
     }
+    return ApplyMovement(client, delta, endpoint, nullptr);
+}
+
+bool CClientListener::ApplyMovement(Connection& client, const protocol::MovementDelta& delta, bool endpoint,
+                                    bool* skillRelocated)
+{
+    if (skillRelocated) *skillRelocated = false;
     auto& profile = *client.loadedCharacter;
     auto& position = profile.properties;
     if (GeneralState(client) & character_state::movementCorrection) {
@@ -33,7 +40,7 @@ bool CClientListener::HandleMovement(Connection& client, std::uint8_t row, const
         return true;
     }
 
-    constexpr int maxHorizontalDelta = 64;
+    const int maxHorizontalDelta = skillRelocated ? 100 : 64;
     if (std::abs(delta.x) > maxHorizontalDelta || std::abs(delta.y) > maxHorizontalDelta) {
         log_.Add(CLog::Normal, "move hack PID(%d) Delta(%d,%d)", static_cast<int>(client.characterId), delta.x, delta.y);
         const auto packet = protocol::EncodePositionCorrection(client.worldCharacterId, position);
@@ -49,7 +56,8 @@ bool CClientListener::HandleMovement(Connection& client, std::uint8_t row, const
     if (delta.x || delta.y) {
         position.direction = PackDirectionBytes(delta.x, delta.y);
     }
-    const bool queued = QueueMovementScene(client, oldX, oldY, delta, endpoint);
+    if (skillRelocated) *skillRelocated = true;
+    const bool queued = QueueMovementScene(client, oldX, oldY, delta, endpoint, skillRelocated != nullptr);
     const auto* portal = maps_.FindPortal(position.map, position.x, position.y);
     if (!portal) return queued;
     // 40EC70 sets General 0x1000 directly, before attempting the offer.

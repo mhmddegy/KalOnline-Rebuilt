@@ -39,7 +39,8 @@ bool CClientListener::HandleMagePlayerFire(Connection& caster, const protocol::A
     const bool callLightning = request.index == mage_skill::callLightning;
     const bool explosion = request.index == mage_skill::fireExplosion;
     const bool spiritBlast = request.index == mage_skill::spiritBlast;
-    const auto cost = spiritBlast ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost)+8u*rank) : shock ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 6u * rank) :
+    const bool thunderLightning = request.index == mage_skill::thunderLightning;
+    const auto cost = (spiritBlast || thunderLightning) ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost)+8u*rank) : shock ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 6u * rank) :
         explosion || iceLance || callLightning ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 4u * rank) :
         spark ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + rank) :
         lightning ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) +
@@ -56,14 +57,14 @@ bool CClientListener::HandleMagePlayerFire(Connection& caster, const protocol::A
         !maps_.ReadTileAttributes(health.map, health.x, health.y, targetTerrain) ||
         !PermitsPlayerKilling(source, victim, sourceTerrain, targetTerrain)) return abort();
 
-    const auto timingRank=ice || lightning || shock || spark || callLightning || spiritBlast ? 0 : source.MagePassiveChannel(2);
+    const auto timingRank=ice || lightning || shock || spark || callLightning || spiritBlast || thunderLightning ? 0 : source.MagePassiveChannel(2);
     const auto interval = MageFireInterval(skill->delay[0], skill->delay[1], timingRank);
     if (!interval) return true; // Original malformed zero interval faults at division; outside this configured lane.
     const auto now = tickSource_();
     const auto magic = source.MagicAttack();
     const MageFireInput input{now, source.skillDeadlines[request.index], interval, properties.level, health.level,
         source.EffectiveAttribute(PlayerAttribute::Intelligence), magic.minimumMagic, magic.maximumMagic,
-        PlayerElementalResistance(victim, spiritBlast ? 4 : lightning || shock || spark || callLightning ? 2 : ice ? 1 : 0), rank, health.currentHp, source.extendedMagicState};
+        PlayerElementalResistance(victim, spiritBlast ? 4 : lightning || shock || spark || callLightning || thunderLightning ? 2 : ice ? 1 : 0), rank, health.currentHp, source.extendedMagicState};
     source.skillDeadlines[request.index] = now + interval;
     const auto speed = static_cast<std::uint32_t>(source.AttackSpeed());
     caster.nextAttackAt = now + speed;
@@ -73,7 +74,8 @@ bool CClientListener::HandleMagePlayerFire(Connection& caster, const protocol::A
     const auto draw=[this] { return random_.Next(); };
     const auto lightningSlot = protocol::FindPersistedSkillSlot(source.skills, mage_skill::lightning);
     const auto lightningRank = lightningSlot == source.skills.size() ? -1 : static_cast<std::int32_t>(source.skills[lightningSlot].level);
-    if (!(spiritBlast ? ResolveMageSpiritBlast(input,draw,result) :
+    if (!(thunderLightning ? ResolveMageThunderLightning(input, source.MagePassiveChannel(0),draw,result) :
+          spiritBlast ? ResolveMageSpiritBlast(input,draw,result) :
         shock ? ResolveMageShock(input, source.MagePassiveChannel(0), draw, result) :
         spark ? ResolveMageSpark(input, source.MagePassiveChannel(0), lightningRank, draw, result) :
         iceLance ? ResolveMageIceLance(input, draw, result) : ice ? ResolveMageIce(input, draw, result) :

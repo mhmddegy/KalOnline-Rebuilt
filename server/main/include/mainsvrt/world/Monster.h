@@ -25,6 +25,8 @@ constexpr bool IsRealMonsterRace(int race) noexcept
     return race == monster_race::undead || race == monster_race::ordinary;
 }
 
+enum class MonsterEggRole : std::uint8_t { None, Parent, Egg, Larva };
+
 enum class MonsterAiState : std::uint8_t { Roam = 1, Chase = 2, Attack = 4 };
 enum class MonsterEffectChange : std::uint8_t { Rejected, Added, Refreshed, Reactivated };
 using MonsterIceSlowChange = MonsterEffectChange;
@@ -54,6 +56,17 @@ struct Monster {
     std::uint32_t iceSlowDeadline = 0;
     std::uint32_t iceSlowRefreshes = 0;
     std::int32_t iceSlowMagnitude = 0;
+    bool tempestMarkerTracked = false;
+    bool tempestMarkerActive = false;
+    std::uint32_t tempestMarkerDeadline = 0;
+    std::uint32_t tempestMarkerRefreshes = 0;
+    struct ShadowFangControl {
+        bool tracked = false;
+        bool active = false;
+        std::uint32_t deadline = 0;
+        std::uint32_t refreshes = 0;
+    };
+    std::array<ShadowFangControl, 2> shadowFangControl{};
     bool freezeTracked = false;
     bool freezeActive = false;
     std::uint32_t freezeDeadline = 0;
@@ -74,6 +87,12 @@ struct Monster {
     CMonsterAi3Runtime ai3Skill;
     std::vector<MonsterPoint> chasePath;
     std::size_t nextChasePoint = 0;
+    MonsterEggRole eggRole = MonsterEggRole::None;
+    std::uint32_t eggDeadline = 0;
+    std::uint32_t eggPreparationDeadline = 0;
+    bool eggPreparing = false;
+    std::shared_ptr<CSealBossSummons> eggSummons;
+    std::shared_ptr<CSealBossSummons> eggParentSummons;
     bool sealBoss = false;
     std::uint32_t sealBossState = 0;
     std::uint32_t sealBossInitialStateDeadline = 0;
@@ -149,8 +168,9 @@ struct Monster {
     }
     std::uint64_t MagicState() const noexcept
     {
-        return (iceSlowActive ? 2u : 0u) | (stunActive ? 0x100u : 0u) | (freezeActive ? 0x200u : 0u) |
-            (poisonActive ? 0x1000u : 0u) | (sealReactiveActive[0] ? 0x400000000000ULL : 0u) |
+        return (iceSlowActive ? 2u : 0u) | (tempestMarkerActive ? 0x00400000u : 0u) | (stunActive ? 0x100u : 0u) | (freezeActive ? 0x200u : 0u) |
+            (shadowFangControl[0].active ? 0x00800000u : 0u) |
+            (shadowFangControl[1].active ? 0x01000000u : 0u) | (poisonActive ? 0x1000u : 0u) | (sealReactiveActive[0] ? 0x400000000000ULL : 0u) |
             (sealReactiveActive[1] ? 0x800000000000ULL : 0u);
     }
 
@@ -162,10 +182,38 @@ struct Monster {
     MonsterEffectChange AttachIceSlow(std::uint32_t now, std::uint32_t rank) noexcept
     {
         if (!rank || rank > 5) return MonsterEffectChange::Rejected;
-        const auto change = RefreshEffect(now, 1000u * (rank + 2u), iceSlowTracked, iceSlowActive,
-                                          iceSlowDeadline, iceSlowRefreshes);
-        if (change != MonsterEffectChange::Rejected) iceSlowMagnitude = -20 * static_cast<std::int32_t>(rank);
+        return AttachMovementSlow(now, 1000u * (rank + 2u), -20 * static_cast<std::int32_t>(rank));
+    }
+
+    MonsterEffectChange AttachMovementSlow(std::uint32_t now, std::uint32_t duration, std::int32_t magnitude) noexcept
+    {
+        const auto change = RefreshEffect(now, duration, iceSlowTracked, iceSlowActive, iceSlowDeadline, iceSlowRefreshes);
+        if (change != MonsterEffectChange::Rejected) iceSlowMagnitude = magnitude;
         return change;
+    }
+
+    MonsterEffectChange AttachTempestMarker(std::uint32_t now) noexcept
+    {
+        return RefreshEffect(now, 8000u, tempestMarkerTracked, tempestMarkerActive, tempestMarkerDeadline, tempestMarkerRefreshes);
+    }
+
+    bool TempestMarkerExpired(std::uint32_t now) const noexcept
+    {
+        return tempestMarkerActive && static_cast<std::int32_t>(tempestMarkerDeadline - now) <= 0;
+    }
+
+    MonsterEffectChange AttachShadowFangMarker(std::uint32_t now, bool effect22) noexcept
+    {
+        auto& marker = shadowFangControl[effect22 ? 1 : 0];
+        return RefreshEffect(now, 10000u, marker.tracked, marker.active, marker.deadline, marker.refreshes);
+    }
+
+    bool ExpireShadowFangMarker(std::uint32_t now, bool effect22) noexcept
+    {
+        auto& marker = shadowFangControl[effect22 ? 1 : 0];
+        if (!marker.active || static_cast<std::int32_t>(marker.deadline - now) > 0) return false;
+        marker.active = false;
+        return true;
     }
 
     bool IceSlowExpired(std::uint32_t now) const noexcept

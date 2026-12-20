@@ -80,6 +80,7 @@ struct FriendRecord;
 struct InventoryItem;
 struct EquipmentOperation;
 struct MovementDelta;
+struct ShadowFangRequest;
 }
 
 class CClientListener final : private CIOCompletionTarget {
@@ -213,6 +214,7 @@ private:
     bool HandleCharacterCreation(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size);
     bool HandleRosterMutation(Connection& client, protocol::RosterMutation operation, std::uint32_t characterId);
     bool HandleWorldEntry(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size);
+    bool ApplyMovement(Connection& client, const protocol::MovementDelta& delta, bool endpoint, bool* skillRelocated);
     bool HandleMovement(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size,
                         bool endpoint);
     bool HandleNormalAttack(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size);
@@ -325,6 +327,8 @@ private:
     bool ApplyCocoonModifiers(Connection& client, const ItemModifier* modifiers, std::size_t count, bool apply, bool loading);
     bool HandleCocoonTransformation(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size);
     bool HandleCocoonSkill(Connection& client, std::uint8_t row, const std::uint8_t* data, std::size_t size);
+    bool HandleCocoonShadowFang(Connection& client, const protocol::ShadowFangRequest& request, std::int32_t rageCost);
+    bool HandleCocoonTempest(Connection& client, std::int32_t rageCost, std::uint32_t interval, bool announceFailure);
     bool HandleCocoonMonsterSkill(Connection& client, const protocol::ActiveSkillRequest& request,
                                  std::int32_t cost, std::uint32_t interval, bool announceFailure);
     bool EndCocoonTransformation(Connection& client);
@@ -431,7 +435,7 @@ private:
                                     std::uint32_t x, std::uint32_t y);
     void BroadcastPlayerRemoval(std::uint32_t id, std::uint32_t x, std::uint32_t y);
     bool QueueMovementScene(Connection& client, std::uint32_t oldX, std::uint32_t oldY,
-                            const protocol::MovementDelta& delta, bool endpoint);
+                            const protocol::MovementDelta& delta, bool endpoint, bool skillRelocation = false);
     bool QueueVisibleServiceActor(Connection& recipient, std::uint32_t actorId);
     bool QueueVisibleMonster(Connection& recipient, std::uint32_t monsterId);
     bool QueueVisibleGroundItem(Connection& recipient, std::uint32_t sceneId);
@@ -463,6 +467,9 @@ private:
     bool SpawnSealBoss(bool* placed = nullptr);
     CSealBossSummons::SpawnResult SpawnSealSummonedMonster(Monster& boss, int index, std::int32_t x, std::int32_t y);
     void VisitSealBossSummons(Monster& boss);
+    void VisitEggLifecycle(Monster& monster, std::uint32_t now);
+    void VisitEggSummons(Monster& parent);
+    CSealBossSummons::SpawnResult SpawnEggChild(Monster& parent, int index, std::int32_t x, std::int32_t y);
     bool ExecuteSealBossAreaSkill(Monster& boss, Connection* target, int skill, std::uint8_t rank, bool pulse = false);
     void BroadcastWorldSightPacket(std::uint32_t x, std::uint32_t y, const std::uint8_t* packet, DWORD size);
     void DropMonsterItems(const Monster& monster, const CMonsterDefinitions::Definition& definition,

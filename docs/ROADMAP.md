@@ -16,7 +16,7 @@ Check **[STATUS.md](../STATUS.md)** for the detailed checklist. Below are the to
    - Documented reproducible integration run connecting rebuilt `AuthSvrT` + `DBSvrT` + `MainSvrT` + `Engine` against a clean disposable SQL database.
 
 3. **MainSvrT World & Event Completion**
-   - **Monster 314 Egg / Larva Lifecycle**: Finish hatching, larva spawning, and owner tracking.
+   - **Monster 314 Egg / Larva Lifecycle**: Initial hatching and larva spawning are implemented; finish broader egg, owner-tracking, and edge-case coverage.
    - **Eight-Seal Event & Boss Lifecycle**: Complete the 8th activation, boss combat phases, rewards, and failure/reset paths.
    - **Castle / Siege & Dynamic Guild War**: Complete siege NPCs, gates, flags, and dynamic war state.
 

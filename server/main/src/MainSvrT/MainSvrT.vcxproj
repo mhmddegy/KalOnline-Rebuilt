@@ -131,6 +131,7 @@
     <ClCompile Include="net\ClientMonsterAi.cpp" />
     <ClCompile Include="net\ClientMonsterAi3.cpp" />
     <ClCompile Include="net\ClientMonsterAi4.cpp" />
+    <ClCompile Include="net\ClientMonsterEgg.cpp" />
     <ClCompile Include="net\ClientMonsterMovement.cpp" />
     <ClCompile Include="net\ClientMonsterRoaming.cpp" />
     <ClCompile Include="net\ClientMonsterRecovery.cpp" />

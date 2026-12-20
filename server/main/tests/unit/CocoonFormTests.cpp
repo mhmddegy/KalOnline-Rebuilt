@@ -7,6 +7,7 @@
 #include "mainsvrt/world/CocoonForm.h"
 #include "mainsvrt/world/ItemDefinitions.h"
 #include "mainsvrt/world/NormalAttack.h"
+#include "mainsvrt/world/Monster.h"
 
 namespace {
 
@@ -87,6 +88,110 @@ bool TestFatalBlow()
     draws = 0;
     return ResolveCocoonPhysicalSkill(input, CocoonPhysicalSkill::FatalBlow, 60, draw, result) &&
         draws == 2 && result.hpLoss == 25 && result.fatal;
+}
+
+bool TestCocoonShadowFang()
+{
+    using namespace mainsvrt;
+    using namespace mainsvrt::protocol;
+    std::uint8_t bytes[]{71, 1, 0x78, 0x56, 0x34, 0x12, 0xe0, 10, 0xfb};
+    for (auto& byte : bytes) byte = CClientHandshake::EncodeByte(7, byte);
+    ShadowFangRequest request{};
+    if (DecodeShadowFangRequest(7, bytes, sizeof bytes - 1, request) ||
+        !DecodeShadowFangRequest(7, bytes, sizeof bytes, request) ||
+        request.targetKind != 1 || request.targetId != 0x12345678 || request.delta.x != -32 ||
+        request.delta.y != 10 || request.delta.z != -5) return false;
+
+    Monster monster{};
+    if (monster.AttachShadowFangMarker(1000, false) != MonsterEffectChange::Added || monster.MagicState() != 0x800000 ||
+        monster.AttachShadowFangMarker(1000, true) != MonsterEffectChange::Added || monster.MagicState() != 0x1800000 ||
+        monster.ExpireShadowFangMarker(10999, true) || !monster.ExpireShadowFangMarker(11000, true) ||
+        monster.MagicState() != 0x800000 || !monster.ExpireShadowFangMarker(11000, false) ||
+        monster.MagicState() != 0) return false;
+
+    return monster.AttachShadowFangMarker(11000, false) == MonsterEffectChange::Reactivated &&
+        !monster.ExpireShadowFangMarker(18499, false) && monster.ExpireShadowFangMarker(18500, false);
+}
+
+bool TestCocoonTempest()
+{
+    using namespace mainsvrt;
+    NormalAttackInput input{2000, 0, 1500, 40, 40, 0, 0, 6, 6, 0, 0, 400};
+    unsigned draws = 0;
+    const auto draw = [&] { ++draws; return 99u; };
+    NormalAttackResult result{};
+    if (!ResolveCocoonTempest(input, 1, 0, draw, result) || result.hpLoss != 4 || draws != 1) return false;
+    input.nextAction = 2750;
+    if (!ResolveCocoonTempest(input, 9, 25, draw, result) || result.hpLoss != 4 || draws != 2) return false;
+    if (!ResolveCocoonTempest(input, 9, 100, draw, result) || result.hpLoss || draws != 2) return false;
+
+    Monster monster{};
+    if (monster.AttachMovementSlow(1000, 8000, -50) != MonsterEffectChange::Added ||
+        monster.MagicState() != 2 || monster.MovementInterval(1000) != 1500 ||
+        monster.AttachTempestMarker(1000) != MonsterEffectChange::Added || monster.MagicState() != 0x400002 ||
+        monster.TempestMarkerExpired(8999) || !monster.TempestMarkerExpired(9000) ||
+        monster.IceSlowExpired(8999) || !monster.IceSlowExpired(9000)) return false;
+    if (monster.AttachTempestMarker(2000) != MonsterEffectChange::Refreshed ||
+        !monster.TempestMarkerExpired(8000) || monster.IceSlowExpired(8000)) return false;
+    monster.tempestMarkerActive = false;
+    return monster.MagicState() == 2 && monster.MovementInterval(1000) == 1500;
+}
+
+bool TestCocoonLightning()
+{
+    using namespace mainsvrt;
+    NormalAttackInput input{2000, 0, 1500, 40, 40, 0, 0, 6, 6, 0, 0, 400};
+    unsigned draws = 0;
+    const auto draw = [&] { ++draws; return 99u; };
+    NormalAttackResult result{};
+    if (!ResolveCocoonLightningBlast(input, 1, 0, draw, result) || result.hpLoss != 9 ||
+        result.nextAction != 3500 || result.fatal || draws != 1) return false;
+    input.nextAction = 2750;
+    input.maximumAttack = 7;
+    // Draw99 selects 7. Power 7+1+12 = 20, 20% resist then half interval.
+    if (!ResolveCocoonLightningBlast(input, 6, 20, draw, result) || result.hpLoss != 8 || draws != 3) return false;
+    input.forcedFatal = true;
+    input.targetHp = 10;
+    if (!ResolveCocoonLightningBlast(input, 6, 20, draw, result) || result.hpLoss != 10 ||
+        !result.fatal || draws != 5) return false;
+    input.interval = 0;
+    return !ResolveCocoonLightningBlast(input, 6, 20, draw, result) && draws == 5;
+}
+
+bool TestDexterityAndCritical()
+{
+    using namespace mainsvrt;
+    using namespace mainsvrt::protocol;
+    using namespace client_to_main::cocoon_transform;
+    StateMarkers markers;
+    const auto critical = StateMarkerType::CocoonSureCritical;
+    if (!markers.AttachGroupTwoBuff(StateMarkerType::CocoonFury, 9000, 0) ||
+        !markers.AttachGroupTwoBuff(critical, 15000, 0) || markers.At(0).type != critical ||
+        markers.AttachGroupTwoBuff(critical, 20000, 0) || markers.Find(critical)->remainingSeconds != 15000) return false;
+    markers.Remove(critical);
+    if (!markers.Find(StateMarkerType::CocoonFury) || markers.Find(critical)) return false;
+    const auto support = EncodeSupportSkillResult(sureCriticalSkill, 17, 17, 0);
+    if (support[2] != 63 || support[3] != 72 || support[13] != 0) return false;
+
+    CharacterProfile caster;
+    caster.properties.strength = 60;
+    caster.properties.dexterity = 30;
+    caster.magicState = cocoonFuryMagicMask | cocoonSureCriticalMagicMask;
+    caster.cocoonPhysicalDeadlines[0] = 2800;
+    caster.cocoonPhysicalDeadlines[1] = 2900;
+    NormalAttackInput input{2000, caster.cocoonPhysicalDeadlines[2], 1400, 40, 40, 0, 1000, 50, 51, 0, 0, 500};
+    input.forcedHit = (caster.magicState & cocoonFuryMagicMask) != 0;
+    input.forcedFatal = (caster.magicState & cocoonSureCriticalMagicMask) != 0;
+    unsigned draws = 0;
+    const auto draw = [&] { return ++draws == 1 ? 0u : 99u; };
+    NormalAttackResult result{};
+    if (!ResolveCocoonPhysicalSkill(input, CocoonPhysicalSkill::FatalBlow, caster.properties.dexterity,
+                                    draw, result) || !result.fatal || result.hpLoss != 180 || draws != 2) return false;
+    caster.cocoonPhysicalDeadlines[2] = result.nextAction;
+    const auto packet = EncodeSkillAttackResult(dexterityStrikeSkill, 1, 2, 0,
+        static_cast<std::uint16_t>(result.hpLoss), 0, main_to_client::AttackResultFlag::Fatal);
+    return packet[3] == 70 && packet[14] == 180 && caster.cocoonPhysicalDeadlines[0] == 2800 &&
+        caster.cocoonPhysicalDeadlines[1] == 2900 && caster.cocoonPhysicalDeadlines[2] == 3400;
 }
 
 bool TestDemolition()
@@ -248,6 +353,6 @@ bool RunCocoonFormTests()
     profile.cocoonTier = 3;
     profile.generalState = character_state::transformed;
     const auto scene = EncodePlayerCreate(5, profile, PlayerCreateAudience::Nearby, 0);
-    return scene.size && scene.bytes[scene.size - 5] == 3 && TestFury() && TestFatalBlow() && TestDemolition() &&
+    return scene.size && scene.bytes[scene.size - 5] == 3 && TestFury() && TestFatalBlow() && TestCocoonLightning() && TestCocoonTempest() && TestCocoonShadowFang() && TestDexterityAndCritical() && TestDemolition() &&
         TestGrowth() && TestSpecies();
 }

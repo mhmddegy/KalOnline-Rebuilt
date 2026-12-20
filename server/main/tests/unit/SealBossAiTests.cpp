@@ -195,6 +195,11 @@ bool RunSealBossAiTests()
     recovering.ClearRecoveryContributions();
     if (!check(!recovering.RecoveryDue(3000) && recovering.hostility.empty() && recovering.totalDamage == 0 &&
                recovering.targetWorldId == 88, "recovery clears contributions while retaining target")) return false;
+    mainsvrt::Monster egg{26, 0, 132, 130, 6328, 6328, 70, 312, 0, 1, 7};
+    egg.eggRole = mainsvrt::MonsterEggRole::Egg;
+    const auto eggScene = mainsvrt::protocol::EncodeMonsterCreated(egg);
+    if (!check(eggScene[27] == 0 && eggScene[28] == 0x20 && eggScene[29] == 0 &&
+               eggScene[30] == 0 && eggScene[40] == 7, "egg spawn serializes its original general state")) return false;
     const std::array<std::uint8_t, 46> originalScene{{
         0x2e,0x00,0x33,0xd5,0x00,0x37,0x00,0x00,0x00,0x17,0xe0,0x00,0x00,0xe3,0x22,0x00,
         0x00,0xff,0x00,0x21,0x1c,0xd2,0x00,0x21,0x1c,0xd2,0x00,0x00,0x20,0x00,0x00,0x00,

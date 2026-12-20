@@ -35,6 +35,11 @@ void CClientListener::OnMonsterRecovery(std::uint64_t generation)
 
     world_.VisitMonsters([this](Monster& monster) {
         const auto now = tickSource_();
+        if (monster.eggRole != MonsterEggRole::None) {
+            const auto id = monster.id;
+            VisitEggLifecycle(monster, now);
+            if (!world_.FindMonster(id)) return;
+        }
         while (monster.sealBoss && monster.currentHp && monster.ExpireSealReactiveEffect(now)) {
             const auto state = protocol::EncodeMonsterMagicState(monster.id, monster.MagicState());
             BroadcastWorldSightPacket(monster.x, monster.y, state.data(), static_cast<DWORD>(state.size()));
@@ -84,6 +89,18 @@ void CClientListener::OnMonsterRecovery(std::uint64_t generation)
         }
         if (monster.StunExpired(now)) {
             monster.stunActive = false;
+            const auto state = protocol::EncodeMonsterMagicState(monster.id, monster.MagicState());
+            BroadcastWorldSightPacket(monster.x, monster.y, state.data(), static_cast<DWORD>(state.size()));
+        }
+        for (const bool effect22 : {true, false}) {
+            if (monster.ExpireShadowFangMarker(now, effect22)) {
+                const auto state = protocol::EncodeMonsterMagicState(monster.id, monster.MagicState());
+                BroadcastWorldSightPacket(monster.x, monster.y, state.data(), static_cast<DWORD>(state.size()));
+            }
+        }
+        // Type20 was inserted after type0, so it recovers first on the same visit.
+        if (monster.TempestMarkerExpired(now)) {
+            monster.tempestMarkerActive = false;
             const auto state = protocol::EncodeMonsterMagicState(monster.id, monster.MagicState());
             BroadcastWorldSightPacket(monster.x, monster.y, state.data(), static_cast<DWORD>(state.size()));
         }

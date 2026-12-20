@@ -111,7 +111,7 @@ bool CClientListener::HandleActiveSkill(Connection& client, std::uint8_t row, co
         const auto result=protocol::EncodeSupportSkillResult(request.index,client.worldCharacterId,target->worldCharacterId,static_cast<std::uint8_t>(rank));
         return BroadcastPlayerSightPacket(client,result.data(),static_cast<DWORD>(result.size()),profile.properties.x,profile.properties.y) && queued;
     }
-    if (profile.characterClass == 1 && (request.index == mage_skill::fire || request.index == mage_skill::ice || request.index == mage_skill::lightning || request.index == mage_skill::shock || request.index == mage_skill::spark || request.index == mage_skill::callLightning || request.index == mage_skill::iceLance || request.index == mage_skill::fireExplosion || request.index == mage_skill::spiritBlast))
+    if (profile.characterClass == 1 && (request.index == mage_skill::fire || request.index == mage_skill::ice || request.index == mage_skill::lightning || request.index == mage_skill::shock || request.index == mage_skill::spark || request.index == mage_skill::callLightning || request.index == mage_skill::iceLance || request.index == mage_skill::fireExplosion || request.index == mage_skill::spiritBlast || request.index == mage_skill::thunderLightning))
         return HandleMageFire(client, request);
     const bool archerShot = profile.characterClass == 2 && request.index == archer_skill::shot;
     if (!archerShot && !FindPhysicalSkill(profile.characterClass, request.index, physicalSkill)) {

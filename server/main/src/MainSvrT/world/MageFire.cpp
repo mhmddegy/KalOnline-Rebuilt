@@ -30,7 +30,7 @@ std::int32_t MageFireMpCost(int base, std::int32_t rank)
     return Signed(static_cast<std::uint32_t>(base) + static_cast<std::uint32_t>(rank / 4));
 }
 
-enum class MageElementFormula { Fire, Ice, Lightning, Shock, Spark, WideIce, WideFire, FireExplosion, IceLance, CallLightning, SpiritBlast };
+enum class MageElementFormula { Fire, Ice, Lightning, Shock, Spark, WideIce, WideFire, FireExplosion, IceLance, CallLightning, SpiritBlast, ThunderLightning };
 
 static bool ResolveMageElement(const MageFireInput& input, std::int32_t passiveRank, MageElementFormula formula,
                                const NormalAttackDraw& draw, NormalAttackResult& result, std::int32_t lightningRank = -1)
@@ -62,6 +62,21 @@ static bool ResolveMageElement(const MageFireInput& input, std::int32_t passiveR
             const auto span = static_cast<std::uint32_t>(upper) - static_cast<std::uint32_t>(lower) + 1u;
             const auto value = draw();
             bonus = Signed(static_cast<std::uint32_t>(lower) + (span ? value % span : value));
+        }
+    } else if (formula == MageElementFormula::ThunderLightning) {
+        const auto common=Signed(static_cast<std::uint32_t>(levelPart)+20u*static_cast<std::uint32_t>(passiveRank));
+        const auto intelligence=Product(3,input.intelligence)/2;
+        const auto lowerPart=Product(Product(intelligence,input.rank),5)/3/2;
+        const auto upperPart=Product(Product(intelligence,input.rank),10)/2/2;
+        const auto lower=(std::min)(Signed(static_cast<std::uint32_t>(common)+static_cast<std::uint32_t>(lowerPart)+360u),
+                                    Signed(456u+154u*static_cast<std::uint32_t>(input.rank)));
+        const auto upper=(std::min)(Signed(static_cast<std::uint32_t>(common)+static_cast<std::uint32_t>(upperPart)+700u),
+                                    Signed(900u+300u*static_cast<std::uint32_t>(input.rank)));
+        bonus=lower;
+        if (lower<upper) {
+            const auto span=static_cast<std::uint32_t>(upper)-static_cast<std::uint32_t>(lower)+1u;
+            const auto value=draw();
+            bonus=Signed(static_cast<std::uint32_t>(lower)+(span ? value%span : value));
         }
     } else if (formula == MageElementFormula::CallLightning) {
         const auto common=Signed(static_cast<std::uint32_t>(levelPart)+20u*static_cast<std::uint32_t>(passiveRank));
@@ -158,6 +173,12 @@ static bool ResolveMageElement(const MageFireInput& input, std::int32_t passiveR
         result.hpLoss = (std::min)(static_cast<std::uint32_t>(damage), input.targetHp);
     }
     return true;
+}
+
+bool ResolveMageThunderLightning(const MageFireInput& input, std::int32_t passiveRank,
+                                 const NormalAttackDraw& draw, NormalAttackResult& result)
+{
+    return ResolveMageElement(input, passiveRank, MageElementFormula::ThunderLightning, draw, result);
 }
 
 bool ResolveMageSpiritBlast(const MageFireInput& input, const NormalAttackDraw& draw, NormalAttackResult& result)

@@ -34,7 +34,7 @@ namespace skill_result {
 enum class Form : std::uint8_t { Support = 0, Damage = 1 };
 }
 namespace skill_effect {
-enum class Form : std::uint8_t { IceAreaDamage = 1, AreaDamage = 2, PoisonDamage = 3, PartyHealing = 4, PartyPlusHealing = 10, PartyInstanceHealing = 11,
+enum class Form : std::uint8_t { TempestAreaDamage = 0, IceAreaDamage = 1, AreaDamage = 2, PoisonDamage = 3, PartyHealing = 4, PartyPlusHealing = 10, PartyInstanceHealing = 11,
                                  SealBossArea0 = 14, SealBossArea1 = 15, SealBossGround = 15,
                                  SealBossAscension = 17, SealBossAscensionFinal = 18, SealBossOverrun = 22,
                                  MonsterAi3Skill18 = 23, MonsterAi3Skill19 = 24, MonsterAi3Skill20 = 25 };

@@ -139,7 +139,7 @@ bool CClientListener::AttachGroupTwoBuff(Connection& client, protocol::StateMark
 {
     auto& character = *client.loadedCharacter;
     try {
-        if ((type != protocol::StateMarkerType::CocoonFury && !character.EnsureModifierState()) ||
+        if ((!protocol::IsCocoonSelfBuff(type) && !character.EnsureModifierState()) ||
             !character.stateMarkers.AttachGroupTwoBuff(type, tickSource_() + durationMs, magnitude)) return true;
     } catch (const std::bad_alloc&) {
         // The original still pays and announces a valid cast when attachment fails.
@@ -264,6 +264,9 @@ bool CClientListener::ApplyGroupTwoBuff(Connection& client, protocol::StateMarke
     case Marker::ProtectRange:
         mask = protocol::protectRangeMagicMask;
         break;
+    case Marker::CocoonSureCritical:
+        mask = protocol::cocoonSureCriticalMagicMask;
+        break;
     case Marker::CocoonFury:
         mask = protocol::cocoonFuryMagicMask;
         break;
@@ -280,7 +283,7 @@ bool CClientListener::ApplyGroupTwoBuff(Connection& client, protocol::StateMarke
     const auto magic = protocol::EncodePlayerMagicState(client.worldCharacterId, character.magicState);
     const auto& p = character.properties;
     const bool sent = BroadcastPlayerSightPacket(client, magic.data(), static_cast<DWORD>(magic.size()), p.x, p.y);
-    return (type == Marker::ProtectRange || type == Marker::CocoonFury ||
+    return (type == Marker::ProtectRange || protocol::IsCocoonSelfBuff(type) ||
         ApplyItemModifier(client, character, modifier, apply)) && sent;
 }
 

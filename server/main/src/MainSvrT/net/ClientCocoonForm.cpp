@@ -7,6 +7,7 @@
 #include "mainsvrt/protocol/MonsterScenePackets.h"
 #include "mainsvrt/world/CocoonForm.h"
 #include "mainsvrt/world/NormalAttack.h"
+#include "mainsvrt/world/PhysicalSkill.h"
 #include "mainsvrt/world/SkillDefinitions.h"
 #include "mainsvrt/world/WorldMaps.h"
 
@@ -17,7 +18,7 @@ namespace {
 
 constexpr std::uint32_t forbiddenCocoonTerrain = 0x20000;
 constexpr std::uint32_t disallowedCocoonState = character_state::privateShop | character_state::fishTrap;
-constexpr std::uint32_t furyDurationMs = 15000;
+constexpr std::uint32_t cocoonSelfDurationMs = 15000;
 constexpr std::uint32_t demolitionStunDurationMs = 5000;
 constexpr int cocoonSkillClass = -1;
 constexpr auto cocoonAttackProtection = (std::uint64_t{0x2000} << 32) | 0x10080100u;
@@ -141,18 +142,32 @@ bool CClientListener::HandleCocoonSkill(Connection& client, std::uint8_t row, co
     std::uint8_t slot = 0;
     using namespace client_to_main::cocoon_transform;
     if (!DecodeCocoonSkill(row, bytes, size, slot) ||
-        (slot != furySkill && slot != fatalBlowSkill && slot != demolitionSkill)) return true;
+        (slot != lightningBlastSkill && slot != tempestSkill && slot != furySkill && slot != sureCriticalSkill && slot != fatalBlowSkill &&
+         slot != demolitionSkill && slot != dexterityStrikeSkill && slot != shadowFangSkill)) return true;
     const auto character = client.loadedCharacter;
     const auto* definition = skillDefinitions_.Find(cocoonSkillClass, slot);
     if (!definition || definition->transformationSpecies != character->cocoonSpecies ||
         !(character->GeneralState() & character_state::transformed) ||
         character->cocoonTier < definition->minimumLevel ||
         FindWornCocoon(*character) == character->inventory.cend()) return true;
-    if (slot != furySkill) {
+    if (slot == shadowFangSkill) {
+        ShadowFangRequest request{};
+        return !DecodeShadowFangRequest(row, bytes, size, request) ||
+            HandleCocoonShadowFang(client, request, definition->rageCost);
+    }
+    if (slot == tempestSkill) {
+        // 484710 is caster-centered; there is no target in this request.
+        if (size != 1) return true;
+        const auto interval = static_cast<std::uint32_t>(definition->delay[0]) +
+            static_cast<std::uint32_t>(definition->delay[1]);
+        return interval == 0 || HandleCocoonTempest(client, definition->rageCost, interval, definition->delay[0] != 0);
+    }
+    if (slot != furySkill && slot != sureCriticalSkill) {
         ActiveSkillRequest request{};
         if (!DecodeActiveSkillRequest(row, bytes, size, request)) return true;
         const auto interval = static_cast<std::uint32_t>(definition->delay[0]) +
             static_cast<std::uint32_t>(definition->delay[1]);
+        if (slot == lightningBlastSkill && !interval) return true;
         return HandleCocoonMonsterSkill(client, request, definition->rageCost, interval ? interval : 1u,
                                         definition->delay[0] != 0);
     }
@@ -161,13 +176,134 @@ bool CClientListener::HandleCocoonSkill(Connection& client, std::uint8_t row, co
     auto& position = character->properties;
     std::uint32_t remaining = 0;
     if (!TryDebitCocoonSkillRage(position.rage, definition->rageCost, remaining)) return true;
-    bool queued = AttachGroupTwoBuff(client, StateMarkerType::CocoonFury, furyDurationMs, 0);
+    const auto effect = slot == sureCriticalSkill ? StateMarkerType::CocoonSureCritical : StateMarkerType::CocoonFury;
+    bool queued = AttachGroupTwoBuff(client, effect, cocoonSelfDurationMs, 0);
     if (client.loadedCharacter != character || character->deleting) return false;
 
     position.rage = remaining;
     const auto rage = EncodeRageNotice(remaining);
     queued = QueueOutput(client, rage.data(), static_cast<DWORD>(rage.size()), true) && queued;
     if (client.loadedCharacter != character || character->deleting) return false;
+    const auto result = EncodeSupportSkillResult(slot, client.worldCharacterId, client.worldCharacterId, 0);
+    return BroadcastPlayerSightPacket(client, result.data(), static_cast<DWORD>(result.size()), position.x, position.y) && queued;
+}
+
+bool CClientListener::HandleCocoonShadowFang(Connection& client, const protocol::ShadowFangRequest& request,
+                                             std::int32_t rageCost)
+{
+    using namespace protocol;
+    const auto owner = client.loadedCharacter;
+    auto& source = *owner;
+    auto& position = source.properties;
+    const auto abort = [&] {
+        const auto packet = EncodeActorAction(client.worldCharacterId, main_to_client::ActorAction::SkillAborted);
+        return BroadcastPlayerSightPacket(client, packet.data(), static_cast<DWORD>(packet.size()), position.x, position.y);
+    };
+
+    // 48B230 calls the 491460 skill movement owner before resolving the target.
+    bool moved = false;
+    if (!ApplyMovement(client, request.delta, true, &moved) || client.loadedCharacter != owner || source.deleting) return false;
+    if (!moved) {
+        const auto denial = EncodeCocoonTransformRefusal(main_to_client::cocoon_transform::Refusal::RelocationDenied);
+        const bool queued = QueueOutput(client, denial.data(), static_cast<DWORD>(denial.size()), true);
+        if (client.loadedCharacter != owner || source.deleting) return false;
+        return abort() && queued;
+    }
+
+    using client_to_main::AttackTargetKind;
+    auto* target = request.targetKind == static_cast<std::uint8_t>(AttackTargetKind::Monster) ?
+        world_.FindMonster(request.targetId) : nullptr;
+    std::uint32_t remaining = 0;
+    if (!target || target->race != monster_race::ordinary || !target->currentHp || target->map != position.map ||
+        !source.CanAttack() || !source.weapon.itemId || (source.magicState & cocoonAttackProtection) ||
+        !maps_.IsTileAvailable(target->map, target->x, target->y, guildWarTerrain) ||
+        !TryDebitCocoonSkillRage(position.rage, rageCost, remaining)) return abort();
+
+    const auto now = tickSource_();
+    if (RollSkillControlEffect(position.level, target->level, [this] { return random_.Next(); })) {
+        for (const bool effect22 : {false, true}) {
+            const auto change = target->AttachShadowFangMarker(now, effect22);
+            if (change == MonsterEffectChange::Added || change == MonsterEffectChange::Reactivated) {
+                const auto state = EncodeMonsterMagicState(target->id, target->MagicState());
+                BroadcastWorldSightPacket(target->x, target->y, state.data(), static_cast<DWORD>(state.size()));
+            }
+        }
+    }
+    if (!RecordMonsterHostility(*target, client.worldCharacterId, 0)) return false;
+    if (client.loadedCharacter != owner || source.deleting) return false;
+    position.rage = remaining;
+    const auto rage = EncodeRageNotice(remaining);
+    const bool queued = QueueOutput(client, rage.data(), static_cast<DWORD>(rage.size()), true);
+    if (client.loadedCharacter != owner || source.deleting) return false;
+    const auto result = EncodeSupportSkillResult(client_to_main::cocoon_transform::shadowFangSkill,
+        client.worldCharacterId, request.targetId, 0);
+    return BroadcastPlayerSightPacket(client, result.data(), static_cast<DWORD>(result.size()), position.x, position.y) && queued;
+}
+
+bool CClientListener::HandleCocoonTempest(Connection& client, std::int32_t rageCost, std::uint32_t interval, bool announceFailure)
+{
+    using namespace protocol;
+    constexpr auto slot = client_to_main::cocoon_transform::tempestSkill;
+    const auto owner = client.loadedCharacter;
+    auto& source = *owner;
+    auto& position = source.properties;
+    std::uint32_t remaining = 0;
+    if (!source.CanAttack() || !source.weapon.itemId || !TryDebitCocoonSkillRage(position.rage, rageCost, remaining)) {
+        if (!announceFailure) return true;
+        const auto abort = EncodeActorAction(client.worldCharacterId, main_to_client::ActorAction::SkillAborted);
+        return BroadcastPlayerSightPacket(client, abort.data(), static_cast<DWORD>(abort.size()), position.x, position.y);
+    }
+
+    const auto now = tickSource_();
+    const auto oldDeadline = source.cocoonTempestDeadline;
+    source.cocoonTempestDeadline = now + interval;
+    client.nextAttackAt = now + static_cast<std::uint32_t>(source.AttackSpeed());
+    const auto magic = source.MagicAttack();
+    const auto draw = [this] { return random_.Next(); };
+    bool queued = true;
+    world_.VisitCharactersInTileSquare(position.x, position.y, 2, [&](SceneResident resident) {
+        if (resident.kind != SceneResidentKind::Monster || client.loadedCharacter != owner || source.deleting) return;
+        auto* target = world_.FindMonster(resident.id);
+        const CMonsterDefinitions::Definition* definition = nullptr;
+        if (!target || !target->currentHp || target->map != position.map || target->race != monster_race::ordinary ||
+            !maps_.IsTileAvailable(target->map, target->x, target->y, guildWarTerrain) ||
+            !SupportsMonsterCombat(*target, position.level, definition)) return;
+
+        const auto level = target->level;
+        const auto resistance = (definition->resistance[1] + definition->intelligence / 9) / 10;
+        NormalAttackInput input{now, oldDeadline, interval, position.level, level, 0, 0,
+            magic.minimumMagic, magic.maximumMagic, 0, 0, target->currentHp, source.extendedMagicState, 0, false, true};
+        input.fatalChance = source.SkillInternal31(true);
+        input.fatalPower = source.SkillInternal31(false);
+        input.forcedFatal = (source.magicState & cocoonSureCriticalMagicMask) != 0;
+        NormalAttackResult result{};
+        if (!ResolveCocoonTempest(input, position.intelligence, resistance, draw, result)) return;
+        queued = ApplyMonsterAttack(client, *target, definition, result.hpLoss, 0, result.fatal) && queued;
+        if (!result.hpLoss || client.loadedCharacter != owner || source.deleting) return;
+        const auto damage = EncodeAreaSkillDamage(slot, client.worldCharacterId, resident.id,
+            static_cast<std::uint16_t>(result.hpLoss), 0, main_to_client::skill_effect::Form::TempestAreaDamage);
+        queued = BroadcastPlayerSightPacket(client, damage.data(), static_cast<DWORD>(damage.size()), position.x, position.y) && queued;
+        if (!RollSkillControlEffect(position.level, level, draw)) return;
+        auto* survivor = world_.FindMonster(resident.id);
+        if (!survivor || !survivor->currentHp) return;
+        const auto publishState = [&] {
+            const auto packet = EncodeMonsterMagicState(survivor->id, survivor->MagicState());
+            BroadcastWorldSightPacket(survivor->x, survivor->y, packet.data(), static_cast<DWORD>(packet.size()));
+        };
+        const auto slow = survivor->AttachMovementSlow(now, 8000, -50);
+        if (slow != MonsterEffectChange::Rejected) {
+            if (slow != MonsterEffectChange::Refreshed) publishState();
+            const auto packet = EncodeMonsterMovementModifier(survivor->id, survivor->iceSlowMagnitude);
+            BroadcastWorldSightPacket(survivor->x, survivor->y, packet.data(), static_cast<DWORD>(packet.size()));
+        }
+        const auto marker = survivor->AttachTempestMarker(now);
+        if (marker == MonsterEffectChange::Added || marker == MonsterEffectChange::Reactivated) publishState();
+    });
+    if (client.loadedCharacter != owner || source.deleting) return false;
+    position.rage = remaining;
+    const auto rage = EncodeRageNotice(remaining);
+    queued = QueueOutput(client, rage.data(), static_cast<DWORD>(rage.size()), true) && queued;
+    if (client.loadedCharacter != owner || source.deleting) return false;
     const auto result = EncodeSupportSkillResult(slot, client.worldCharacterId, client.worldCharacterId, 0);
     return BroadcastPlayerSightPacket(client, result.data(), static_cast<DWORD>(result.size()), position.x, position.y) && queued;
 }
@@ -201,17 +337,28 @@ bool CClientListener::HandleCocoonMonsterSkill(Connection& client, const protoco
     const auto defense = source.characterClass == 2 ? definition->rangedDefense : definition->meleeDefense;
     const auto skill = request.index == client_to_main::cocoon_transform::demolitionSkill ?
         CocoonPhysicalSkill::Demolition : CocoonPhysicalSkill::FatalBlow;
-    auto& deadline = source.cocoonPhysicalDeadlines[static_cast<std::size_t>(skill)];
+    // 48B170 shares the physical executor with 48AF60 but reads base DEX at +50.
+    const bool dexterityStrike = request.index == client_to_main::cocoon_transform::dexterityStrikeSkill;
+    const bool lightning = request.index == client_to_main::cocoon_transform::lightningBlastSkill;
+    auto& deadline = lightning ? source.cocoonLightningDeadline :
+        source.cocoonPhysicalDeadlines[dexterityStrike ? 2u : static_cast<std::size_t>(skill)];
+    const auto attribute = dexterityStrike ? position.dexterity : position.strength;
     NormalAttackInput input{tickSource_(), deadline, interval, position.level,
         target->level, stats.hit, dodge, stats.minimumAttack, stats.maximumAttack, defense,
         definition->absorption, target->currentHp, source.extendedMagicState, 0, false, true};
     input.forcedHit = (source.magicState & cocoonFuryMagicMask) != 0;
     input.fatalChance = source.SkillInternal31(true);
     input.fatalPower = source.SkillInternal31(false);
-    input.forcedFatal = (source.magicState & 0x08000000u) != 0;
+    input.forcedFatal = (source.magicState & cocoonSureCriticalMagicMask) != 0;
     NormalAttackResult result{};
-    if (!ResolveCocoonPhysicalSkill(input, skill, position.strength,
-                                    [this] { return random_.Next(); }, result)) return true;
+    const auto draw = [this] { return random_.Next(); };
+    if (lightning) {
+        const auto magic = source.MagicAttack();
+        input.minimumAttack = magic.minimumMagic;
+        input.maximumAttack = magic.maximumMagic;
+        const auto resistance = (definition->resistance[2] + definition->intelligence / 9) / 10;
+        if (!ResolveCocoonLightningBlast(input, position.intelligence, resistance, draw, result)) return true;
+    } else if (!ResolveCocoonPhysicalSkill(input, skill, attribute, draw, result)) return true;
     deadline = result.nextAction;
     client.nextAttackAt = tickSource_() + static_cast<std::uint32_t>(source.AttackSpeed());
     FaceMonster(client, *target);

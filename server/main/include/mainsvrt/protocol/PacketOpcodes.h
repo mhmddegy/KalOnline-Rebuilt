@@ -178,6 +178,7 @@ constexpr std::uint8_t itemEndurance = 91;
 constexpr std::uint8_t itemProtectionChanged = 92;
 constexpr std::uint8_t exitPermission = 93;
 constexpr std::uint8_t billingInfo = 98;
+constexpr std::uint8_t skillRelocationFinished = 102;
 constexpr std::uint8_t shortcut = 103;
 }
 

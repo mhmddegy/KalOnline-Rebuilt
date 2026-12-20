@@ -580,6 +580,9 @@ bool CClientListener::HandleMonsterDefeat(Connection* attacker, Monster& monster
         monster.iceSlowActive = false;
         monster.iceSlowTracked = false;
         monster.iceSlowMagnitude = 0;
+        monster.tempestMarkerActive = false;
+        monster.tempestMarkerTracked = false;
+        monster.shadowFangControl = {};
     } else if (definition) {
         RemoveGeneratedMonster(monster);
     } else {
@@ -593,8 +596,12 @@ void CClientListener::RemoveGeneratedMonster(const Monster& monster)
     const int areaId = monster.generatorAreaId;
     const int definitionIndex = monster.definitionIndex;
     const bool sealBoss = monster.sealBoss;
+    const auto eggSummons = monster.eggSummons;
+    const auto eggParent = monster.eggParentSummons;
     const auto summons = monster.sealSummons; // Child ownership retains the original boss lifetime.
     if (world_.RemoveMonster(monster.id)) {
+        if (eggSummons) eggSummons->RetireBoss();
+        if (eggParent) eggParent->RetireChild(definitionIndex);
         if (sealBoss) {
             if (summons) summons->RetireBoss();
             if (summons && summons->RetainedChildren()) retiredSealBoss_ = summons;
@@ -605,7 +612,7 @@ void CClientListener::RemoveGeneratedMonster(const Monster& monster)
                 npcSealMask_ = 0;
                 if (retiredSealBoss_ == summons) retiredSealBoss_.reset();
             }
-        } else monsterGenerator_.Release(areaId);
+        } else if (!eggParent) monsterGenerator_.Release(areaId);
     }
 }
 

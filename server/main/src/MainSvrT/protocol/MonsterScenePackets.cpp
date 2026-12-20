@@ -17,7 +17,7 @@ std::array<std::uint8_t, 46> EncodeMonsterCreated(const Monster& monster)
     output = WriteU16(output, monster.direction);
     output = WriteU32(output, monster.currentHp);
     output = WriteU32(output, monster.maximumHp);
-    output = WriteU32(output, monster.sealBoss ? monster.sealBossState : (monster.IsCorpse() ? 1u : 0u)); // General state.
+    output = WriteU32(output, monster.sealBoss ? monster.sealBossState : (monster.eggRole == MonsterEggRole::Egg ? 0x2000u : (monster.IsCorpse() ? 1u : 0u))); // General state.
     output = WriteU64(output, monster.MagicState());
     *output++ = 0; // Guild name.
     *output++ = static_cast<std::uint8_t>(monster.race | (monster.sealBoss ? 0x80u : 0u));

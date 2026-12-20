@@ -39,6 +39,66 @@ constexpr std::array<std::uint32_t, 100> gradeExperience{{
 
 } // namespace
 
+static bool ResolveCocoonElement(const NormalAttackInput& input, std::int32_t baseIntelligence,
+                                 std::int32_t elementalResistance, const NormalAttackDraw& draw,
+                                 NormalAttackResult& result, bool tempest)
+{
+    if (!input.interval || !input.targetHp || input.minimumAttack > input.maximumAttack) return false;
+    const auto signed32 = [](std::uint32_t bits) {
+        return bits <= 0x7fffffffu ? static_cast<std::int32_t>(bits) :
+            static_cast<std::int32_t>(static_cast<std::int64_t>(bits) - 0x100000000ll);
+    };
+    const auto elapsed = input.now >= input.nextAction ? input.interval :
+        input.now + input.interval - input.nextAction;
+    result = {input.now + input.interval, 0};
+    auto base = input.minimumAttack;
+    if (base < input.maximumAttack) {
+        const auto span = static_cast<std::uint32_t>(input.maximumAttack) - static_cast<std::uint32_t>(base) + 1u;
+        const auto roll = draw();
+        base = signed32(static_cast<std::uint32_t>(base) + (span ? roll % span : roll));
+    }
+    // Both virtuals read base +48, not the equipped actor's effective attribute.
+    const auto power = tempest
+        ? signed32(static_cast<std::uint32_t>(baseIntelligence) + static_cast<std::uint32_t>(base / 2))
+        : signed32(static_cast<std::uint32_t>(base) + static_cast<std::uint32_t>(base / 5) +
+                   2u * static_cast<std::uint32_t>(baseIntelligence));
+    const auto delta = signed32(static_cast<std::uint32_t>(input.attackerLevel) - static_cast<std::uint32_t>(input.targetLevel));
+    const auto distance = delta < 0 ? 0u - static_cast<std::uint32_t>(delta) : static_cast<std::uint32_t>(delta);
+    const auto square = signed32(static_cast<std::uint32_t>(delta) * distance);
+    const auto resistance = signed32(static_cast<std::uint32_t>(elementalResistance) -
+                                      static_cast<std::uint32_t>(square / 6));
+    const auto percent = resistance <= 0 ? 100 : resistance >= 100 ? 0 : 100 - resistance;
+    const auto adjusted = signed32(static_cast<std::uint32_t>(power) * static_cast<std::uint32_t>(percent)) / 100;
+    // Unsigned pacing precedes the target's level revision. Zero secondary attack only.
+    const auto paced = elapsed * static_cast<std::uint32_t>(adjusted) / input.interval;
+    auto damage = signed32(paced + static_cast<std::uint32_t>(square / 4));
+    if (input.attackerExtendedMagicState & 0x200u)
+        damage = signed32(static_cast<std::uint32_t>(damage) + static_cast<std::uint32_t>(damage / 10));
+    if (damage <= 0) return true;
+    const auto fatalRoll = static_cast<std::int32_t>(1u + draw() % 100u);
+    if (input.forcedFatal || input.fatalChance >= fatalRoll) {
+        result.fatal = true;
+        const auto multiplier = 50u + 2u * static_cast<std::uint32_t>(input.fatalPower);
+        const auto bonus = signed32(multiplier * static_cast<std::uint32_t>(damage)) / 100;
+        damage = signed32(static_cast<std::uint32_t>(damage) + static_cast<std::uint32_t>(bonus));
+    }
+    const auto loss = damage > 0 ? static_cast<std::uint32_t>(damage) : 0u;
+    result.hpLoss = loss > input.targetHp ? input.targetHp : loss;
+    return true;
+}
+
+bool ResolveCocoonLightningBlast(const NormalAttackInput& input, std::int32_t baseIntelligence,
+                                 std::int32_t lightningResistance, const NormalAttackDraw& draw, NormalAttackResult& result)
+{
+    return ResolveCocoonElement(input, baseIntelligence, lightningResistance, draw, result, false);
+}
+
+bool ResolveCocoonTempest(const NormalAttackInput& input, std::int32_t baseIntelligence,
+                          std::int32_t iceResistance, const NormalAttackDraw& draw, NormalAttackResult& result)
+{
+    return ResolveCocoonElement(input, baseIntelligence, iceResistance, draw, result, true);
+}
+
 bool CocoonGradeAllowsTier(std::uint8_t grade, std::uint8_t tier) noexcept
 {
     return IsCocoonTier(tier) && (static_cast<int>(grade) - 1) / 10 >= tier;

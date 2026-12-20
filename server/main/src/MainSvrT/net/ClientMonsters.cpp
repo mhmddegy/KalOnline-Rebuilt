@@ -80,7 +80,20 @@ bool CClientListener::SpawnMonster(const CMonsterDefinitions::Area& area, int x,
             ai3Mask |= bit;
         }
     }
-    const bool real = IsRealMonsterRace(definition->race) && (definition->ai == 1 || definition->ai == 2 || supportedAi4 || supportedAi3 || supportedAi5);
+    // Admit only the supplied family and its index-remapped parity control.
+    // Unknown AI4 combinations and independent race 7/8 generators stay guarded.
+    bool supportedEggParent = false;
+    if ((definition->index == 314 || definition->index == 60001) && definition->race == monster_race::ordinary &&
+        definition->ai == 4 && definition->skills.size() == 1 && definition->skills[0].index == 16 &&
+        definition->skills[0].rank == 1) {
+        const auto* summon = skillDefinitions_.Find(-2, 16);
+        const auto* egg = monsterDefinitions_.Find(312);
+        const auto* larva = monsterDefinitions_.Find(313);
+        supportedEggParent = summon && summon->transformationSpecies == 312 && summon->packedValue2 == 0x010301u &&
+            egg && egg->race == 7 && egg->skills.size() == 1 && egg->skills[0].index == 15 &&
+            egg->skills[0].rank == 1 && larva && larva->race == 8 && larva->ai == 2;
+    }
+    const bool real = IsRealMonsterRace(definition->race) && (definition->ai == 1 || definition->ai == 2 || supportedAi4 || supportedAi3 || supportedAi5 || supportedEggParent);
     if (!real && definition->race != monster_race::inactive) {
         return false;
     }
@@ -94,6 +107,11 @@ bool CClientListener::SpawnMonster(const CMonsterDefinitions::Area& area, int x,
     Monster monster{AllocateWorldId(), area.map, worldX, worldY, hp, hp, definition->level,
                     definition->index, area.id, 1, static_cast<std::uint8_t>(definition->race)};
     monster.nextAction = monster.recoveryDeadline = tickSource_();
+    if (supportedEggParent) {
+        monster.eggRole = MonsterEggRole::Parent;
+        try { monster.eggSummons = std::make_shared<CSealBossSummons>(); }
+        catch (const std::bad_alloc&) { return false; }
+    }
     if (supportedAi4 || supportedAi5) monster.ai4Skill.Enable(definition->skills[0].index, definition->skills[0].rank);
     if (supportedAi3) for (const auto& skill : definition->skills)
         monster.ai3Skill.Enable(skill.index, static_cast<std::uint8_t>(skill.rank));

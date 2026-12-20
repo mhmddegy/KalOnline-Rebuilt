@@ -27,7 +27,7 @@ bool CClientListener::HandleSkillPreparation(Connection& client, std::uint8_t ro
     if (!protocol::DecodePrepareSkillRequest(row, data, size, request) ||
         !((profile.characterClass < 3 && (request.index == protocol::active_skill::running || request.index == protocol::active_skill::behead)) ||
           (profile.characterClass == 1 && (request.index == mage_skill::wideIce || request.index == mage_skill::wideFire || request.index == mage_skill::frostBlast || request.index == mage_skill::fire || request.index == mage_skill::ice ||
-            request.index == mage_skill::lightning || request.index == mage_skill::shock || request.index == mage_skill::spark || request.index == mage_skill::callLightning || request.index == mage_skill::iceLance || request.index == mage_skill::fireExplosion || request.index == mage_skill::spiritBlast || request.index == mage_skill::haste || request.index == mage_skill::enchantWeapon || request.index == mage_skill::protectRange || IsMageHealingSkill(request.index))) ||
+            request.index == mage_skill::lightning || request.index == mage_skill::shock || request.index == mage_skill::spark || request.index == mage_skill::callLightning || request.index == mage_skill::iceLance || request.index == mage_skill::fireExplosion || request.index == mage_skill::spiritBlast || request.index == mage_skill::thunderLightning || request.index == mage_skill::haste || request.index == mage_skill::enchantWeapon || request.index == mage_skill::protectRange || IsMageHealingSkill(request.index))) ||
           ((profile.characterClass == 0 || profile.characterClass == 2) && request.index == protocol::active_skill::wild) ||
           (profile.characterClass == 2 && (request.index == archer_skill::shot || request.index == archer_skill::negative || request.index == archer_skill::flameArrow || request.index == archer_skill::fatalChance ||
             request.index == archer_skill::stunArrow)) ||
@@ -346,10 +346,11 @@ bool CClientListener::HandleMageFire(Connection& client, const protocol::ActiveS
     const bool ice = request.index == mage_skill::ice || iceLance;
     const bool explosion = request.index == mage_skill::fireExplosion;
     const bool spiritBlast = request.index == mage_skill::spiritBlast;
+    const bool thunderLightning = request.index == mage_skill::thunderLightning;
     const auto iceRank = ice ? profile.MagePassiveChannel(1) : 0;
     // Authored passive13 has ranks1..5; malformed saved values are not yet supported.
     if (iceRank < 0 || iceRank > 5) return true;
-    const auto cost = spiritBlast ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost)+8u*rank) : shock ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 6u * rank) :
+    const auto cost = (spiritBlast || thunderLightning) ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost)+8u*rank) : shock ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 6u * rank) :
                       explosion || iceLance || callLightning ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + 4u * rank) :
                       spark ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) + rank) :
                       lightning ? static_cast<std::int32_t>(static_cast<std::uint32_t>(skill->mpCost) +
@@ -371,13 +372,13 @@ bool CClientListener::HandleMageFire(Connection& client, const protocol::ActiveS
     }
     const CMonsterDefinitions::Definition* definition = nullptr;
     if (!SupportsMonsterCombat(*target, properties.level, definition)) return true;
-    const auto timingRank=lightning || shock || spark || callLightning || ice || spiritBlast ? 0 : profile.MagePassiveChannel(2);
+    const auto timingRank=lightning || shock || spark || callLightning || ice || spiritBlast || thunderLightning ? 0 : profile.MagePassiveChannel(2);
     const auto interval = MageFireInterval(skill->delay[0], skill->delay[1], timingRank);
     // Forced malformed loaded prototypes with zero interval fault in the original division;
     // they are outside the supported configured execution contract.
     if (!interval) return true;
     const auto magic = profile.MagicAttack();
-    const auto resistance = definition ? (definition->resistance[spiritBlast ? 4 : lightning || shock || spark || callLightning ? 2 : ice ? 1 : 0] + definition->intelligence / 9) / 10 : 0;
+    const auto resistance = definition ? (definition->resistance[spiritBlast ? 4 : lightning || shock || spark || callLightning || thunderLightning ? 2 : ice ? 1 : 0] + definition->intelligence / 9) / 10 : 0;
     const MageFireInput input{tickSource_(), profile.skillDeadlines[request.index], interval,
         properties.level, target->level, profile.EffectiveAttribute(PlayerAttribute::Intelligence), magic.minimumMagic, magic.maximumMagic,
         resistance, rank, target->currentHp, profile.extendedMagicState};
@@ -391,7 +392,8 @@ bool CClientListener::HandleMageFire(Connection& client, const protocol::ActiveS
     const auto draw = [this] { return random_.Next(); };
     const auto lightningSlot = protocol::FindPersistedSkillSlot(profile.skills, mage_skill::lightning);
     const auto lightningRank = lightningSlot == profile.skills.size() ? -1 : static_cast<std::int32_t>(profile.skills[lightningSlot].level);
-    if (!(spiritBlast ? ResolveMageSpiritBlast(input,draw,result) :
+    if (!(thunderLightning ? ResolveMageThunderLightning(input, profile.MagePassiveChannel(0),draw,result) :
+          spiritBlast ? ResolveMageSpiritBlast(input,draw,result) :
           shock ? ResolveMageShock(input, profile.MagePassiveChannel(0), draw, result) :
           spark ? ResolveMageSpark(input, profile.MagePassiveChannel(0), lightningRank, draw, result) :
           callLightning ? ResolveMageCallLightning(input, profile.MagePassiveChannel(0), draw, result) :

@@ -23,6 +23,17 @@ bool DecodeCocoonSkill(std::uint8_t row, const std::uint8_t* bytes, std::size_t 
     return true;
 }
 
+bool DecodeShadowFangRequest(std::uint8_t row, const std::uint8_t* bytes, std::size_t size, ShadowFangRequest& request)
+{
+    if (!bytes || size != 9 || CClientHandshake::DecodeByte(row, bytes[0]) !=
+        client_to_main::cocoon_transform::shadowFangSkill) return false;
+    request.targetKind = CClientHandshake::DecodeByte(row, bytes[1]);
+    request.targetId = 0;
+    for (unsigned i = 0; i != 4; ++i)
+        request.targetId |= std::uint32_t{CClientHandshake::DecodeByte(row, bytes[2 + i])} << (8u * i);
+    return DecodeMovementDelta(row, bytes + 6, 3, request.delta);
+}
+
 std::array<std::uint8_t, 9> EncodeCocoonTransformAction(std::uint32_t actor,
     main_to_client::cocoon_transform::Action action, std::uint8_t value)
 {

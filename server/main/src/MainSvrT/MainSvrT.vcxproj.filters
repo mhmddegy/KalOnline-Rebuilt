@@ -83,6 +83,7 @@
     <ClCompile Include="net\ClientMonsterAi.cpp"><Filter>Source Files\net</Filter></ClCompile>
     <ClCompile Include="net\ClientMonsterAi3.cpp"><Filter>Source Files\net</Filter></ClCompile>
     <ClCompile Include="net\ClientMonsterAi4.cpp"><Filter>Source Files\net</Filter></ClCompile>
+    <ClCompile Include="net\ClientMonsterEgg.cpp"><Filter>Source Files\net</Filter></ClCompile>
     <ClCompile Include="net\ClientMonsterMovement.cpp"><Filter>Source Files\net</Filter></ClCompile>
     <ClCompile Include="net\ClientMonsterRoaming.cpp"><Filter>Source Files\net</Filter></ClCompile>
     <ClCompile Include="net\ClientMonsterRecovery.cpp"><Filter>Source Files\net</Filter></ClCompile>

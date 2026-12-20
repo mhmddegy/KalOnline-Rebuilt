@@ -127,6 +127,7 @@
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterAi.cpp" />
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterAi3.cpp" />
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterAi4.cpp" />
+    <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterEgg.cpp" />
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterMovement.cpp" />
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterRoaming.cpp" />
     <ClCompile Include="..\..\src\MainSvrT\net\ClientMonsterRecovery.cpp" />

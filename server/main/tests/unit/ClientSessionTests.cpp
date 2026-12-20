@@ -657,6 +657,9 @@ struct Event {
     const HANDLE value;
 };
 
+constexpr char paidCountryTwoQuestProfile[] = "questcommon-paid-country2";
+constexpr std::uint8_t paidCountryTwoQuestVersion = 197;
+
 class TestWorldFiles {
 public:
     ~TestWorldFiles()
@@ -713,6 +716,7 @@ public:
         const bool includeMonsterMoney = UsesMonsterMoney(world) || live.monsterMoney;
         const bool includeMonsterAcquisition = UsesMonsterAcquisition(world) || live.monsterAcquisition;
         const bool includeQuest = world == FixtureWorld::QuestInteraction || live.questInteraction || live.generatedQuest;
+        const bool paidCountryTwoQuest = live.generatedQuest && live.generatedQuestProfile == paidCountryTwoQuestProfile;
         const bool includeQuestState = world == FixtureWorld::PrivateShopControls || world == FixtureWorld::PlayerTradeControls || live.questGeneralState || world == FixtureWorld::QuestGeneralState || world == FixtureWorld::QuestGeneralStateCombat || world == FixtureWorld::QuestGeneralStateNoItems || world == FixtureWorld::QuestGeneralStateCensus;
         const bool includeQuestPoints = world == FixtureWorld::QuestPointRewards || live.questPointRewards;
         const bool includeQuestTeleport = world == FixtureWorld::QuestTeleport || live.questTeleport;
@@ -749,7 +753,7 @@ public:
                 if(position==std::string::npos)return false;
                 items.replace(position,old.size(),"(item (name 11) (index 31) (class money coin) (plural 1) (country 1))");
                 stream<<items;
-            } else if((live.appearanceEvent||GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_CHAT",nullptr,0)||GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_EPOCH",nullptr,0))&&std::strcmp(file.path,"Config\\InitItem.txt")==0) {
+            } else if((paidCountryTwoQuest||live.appearanceEvent||GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_CHAT",nullptr,0)||GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_EPOCH",nullptr,0))&&std::strcmp(file.path,"Config\\InitItem.txt")==0) {
                 // Preserve the shared fixture items in the Country2-only lane.
                 std::string items=file.contents;const std::string old="(country 1)",both="(country 1 2)";
                 for(std::size_t pos=0;(pos=items.find(old,pos))!=std::string::npos;pos+=both.size())items.replace(pos,old.size(),both);
@@ -1190,16 +1194,19 @@ public:
                 stream << "(prefix (index 7) (level 1) (sell 35) (str 7))\n";
             }
             if (includeQuest && std::strcmp(file.path, "Config\\InitItem.txt") == 0) {
-                stream << "(item (name 1) (index 60020) (class general etc) (plural 1) (country 1))\n";
+                stream << "(item (name 1) (index 60020) (class general etc) (plural 1) (country "
+                       << (paidCountryTwoQuest ? "1 2" : "1") << "))\n";
                 if(live.generatedQuest&&live.generatedQuestProfile=="weapon")stream << "(item (name 3) (index 60021) (class weapon sword) (level 1) (limit knight 1) (range 1) (endurance 13) (country 1) (specialty (hit 3) (attack 7 11) (magic 2 4) (aspeed 500)))\n";
                 else if(live.generatedQuest&&live.generatedQuestProfile=="armor")stream << "(item (name 3) (index 60021) (class defense upperarmor) (level 1) (limit knight 1) (endurance 13) (country 1) (specialty (dodge 2) (defense 3) (absorb 1)))\n";
+                else if(paidCountryTwoQuest)stream << "(item (name 1) (index 60021) (class quest common) (plural 1) (pay 1) (country 2))\n";
                 else if(live.generatedQuest&&live.generatedQuestProfile=="questcommon")stream << "(item (name 1) (index 60021) (class quest common) (plural 1) (country 1))\n";
                 else if(!(live.generatedQuest&&(live.generatedQuestProfile=="money-new"||live.generatedQuestProfile=="money-merge")))stream << "(item (name 1) (index 60021) (class general etc) (plural 1) (country 1))\n";
                 if(live.generatedQuest&&live.generatedQuestProfile=="nonplural-chain")stream<<"(item (name 1) (index 132) (class quest common) (country 1))\n(item (name 1) (index 142) (class quest common) (country 1))\n";
             }
             if(live.generatedQuest&&std::strcmp(file.path,"Config\\Prefix.txt")==0)stream << "(prefix (index 0) (level 1) (sell 0) (str 5))\n";
             if (includeQuest && std::strcmp(file.path, "Config\\InitNPC.txt") == 0) {
-                stream << "(gennpc (index 206) (kind 3) (map 0) (xy 7232 7232 0) (quest 15020 1) (country 1))\n";
+                stream << "(gennpc (index 206) (kind 3) (map 0) (xy 7232 7232 0) (quest 15020 1) (country "
+                       << (paidCountryTwoQuest ? "1 2" : "1") << "))\n";
             }
             if (includeQuest && std::strcmp(file.path, "Config\\Quest.txt") == 0) {
                 std::string records=questFixtureRecords;
@@ -12559,7 +12566,8 @@ bool TestClientSession(std::uint16_t externalDataPort, bool bulletinEnabled = tr
     config.dbServer = "127.0.0.1";
     config.authPort = authPort;
     config.dbPort = dbPort;
-    config.country = live.world == FixtureWorld::PlayerItemDropCountryTwo || live.appearanceEvent ||
+    const bool paidCountryTwoQuest = live.generatedQuest && live.generatedQuestProfile == paidCountryTwoQuestProfile;
+    config.country = paidCountryTwoQuest || live.world == FixtureWorld::PlayerItemDropCountryTwo || live.appearanceEvent ||
         (live.guildSecession&&GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_CHAT",nullptr,0)) || GetEnvironmentVariableA("MAINSVRT_TEST_SQL_PAID_EPOCH",nullptr,0) ? 2 : 1;
     config.serverId = 1;
     config.ageLimit = 18;
@@ -12585,6 +12593,7 @@ bool TestClientSession(std::uint16_t externalDataPort, bool bulletinEnabled = tr
     if(live.mora){config.systemFlags=3u;config.eventFlags|=4u;}
     if(live.eventExchange)config.eventFlags|=0x80u;
     if(authReward){config.eventFlags|=0x100u;config.itemVersion=197;}
+    if(paidCountryTwoQuest)config.itemVersion=paidCountryTwoQuestVersion;
     if(GetEnvironmentVariableA("MAINSVRT_TEST_SQL_SPONSOR_EVENT",nullptr,0))config.eventFlags|=0x08u;
     if(live.diceEvent)config.eventFlags|=0x02u;
     if(live.appearanceEvent)config.eventFlags|=0x10u;
@@ -12637,6 +12646,12 @@ bool TestClientSession(std::uint16_t externalDataPort, bool bulletinEnabled = tr
                    "load the synthetic map, item definition and service actors through startup config") ||
         (live.world == FixtureWorld::GroundItems && !VerifyLoadedGroundSelectors(itemGroups)) ||
         !CheckInventoryMetadata(itemDefinitions) ||
+        (paidCountryTwoQuest && !CheckStep(
+            itemDefinitions.Find(60020,2).kind==mainsvrt::InventoryItemKind::General &&
+            itemDefinitions.Find(60021,2).kind==mainsvrt::InventoryItemKind::QuestCommon &&
+            itemDefinitions.Find(60021,2).stackable && itemDefinitions.Find(60021,2).pay==1 &&
+            itemDefinitions.Find(60021,1).kind==mainsvrt::InventoryItemKind::Missing,
+            "load the paid country-2-only generated quest definition")) ||
         ((live.world==FixtureWorld::ItemProtection99||live.itemProtection99)&&!CheckStep(
             itemDefinitions.Find(60300,config.country).targetOperation==mainsvrt::ItemTargetOperation::Protect&&
             itemDefinitions.Find(60303,config.country).kind==mainsvrt::InventoryItemKind::General&&
@@ -13644,7 +13659,8 @@ bool TestClientSession(std::uint16_t externalDataPort, bool bulletinEnabled = tr
                                 result.sessionId == mailClaimFenceSessionId || result.sessionId == payableClaimFenceSessionId ||
                                 result.sessionId == proceedsFenceSessionId || result.sessionId == partialStorageFenceSessionId ||
                                 result.sessionId == weaponFenceSessionId || result.sessionId == groundItemFenceSession ||
-                                result.sessionId == archerPassiveFence || result.sessionId == item_operation57_session::fence || result.sessionId == item_protection99_session::fence || result.sessionId == item_charming_live::fence || result.sessionId == item_prefix_change_live::fence || result.sessionId == ornament_live::fence || result.sessionId == guild_entry_live::fence || result.sessionId == gear_prefix_live::fence || result.sessionId == generated_quest_live::fence || result.sessionId == guild_secession_live::fence || result.sessionId == generated_gear_loot_live::fence || result.sessionId == paired_pvp_live::fence || result.sessionId == guild_invitation_live::fence || result.sessionId == cooking_live::fence || result.sessionId == stat_respec_live::fence || result.sessionId == skill_reset_live::fence || result.sessionId == specialty_change_live::fence || result.sessionId == item_enforce_mix_live::fence)) {
+                                result.sessionId == archerPassiveFence || result.sessionId == item_operation57_session::fence || result.sessionId == item_protection99_session::fence || result.sessionId == item_charming_live::fence || result.sessionId == item_prefix_change_live::fence || result.sessionId == ornament_live::fence || result.sessionId == guild_entry_live::fence || result.sessionId == guild_rename_live::fence || result.sessionId == guild_appointment_live::fence || result.sessionId == gear_prefix_live::fence || result.sessionId == generated_quest_live::fence || result.sessionId == guild_secession_live::fence || result.sessionId == guild_removal_live::fence || result.sessionId == generated_gear_loot_live::fence || result.sessionId == paired_pvp_live::fence || result.sessionId == guild_invitation_live::fence || result.sessionId == cooking_live::fence || result.sessionId == stat_respec_live::fence || result.sessionId == player_rename_live::fence || result.sessionId == paid_death_buff_live::fence || result.sessionId == event_exchange_live::fence || result.sessionId == dice_event_live::fence || result.sessionId == appearance_event_live::fence || result.sessionId == skill_reset_live::fence || result.sessionId == specialty_change_live::fence || result.sessionId == item_enforce_mix_live::fence ||
+                                result.sessionId == reward_boxes_live::fence || result.sessionId == mora_live::fence)) {
             storageWriteFenced.store(result.outcome == 0 && result.size == 0);
             SetEvent(storageWriteFence.value);
             return;
@@ -15324,10 +15340,10 @@ bool RunClientSessionTests()
         if(!CheckStep(length<sizeof profile,"bounded statRespec profile"))return false;
         if(length)live.statRespecProfile.assign(profile,length);
         if(!CheckStep(live.statRespecProfile=="361"||live.statRespecProfile=="501"||live.statRespecProfile=="none","authored statRespec profile"))return false;}
-    if(live.generatedQuest){char profile[16]{};const auto length=GetEnvironmentVariableA("MAINSVRT_TEST_SQL_GENERATED_QUEST_PROFILE",profile,sizeof profile);
+    if(live.generatedQuest){char profile[32]{};const auto length=GetEnvironmentVariableA("MAINSVRT_TEST_SQL_GENERATED_QUEST_PROFILE",profile,sizeof profile);
         if(!CheckStep(length<sizeof profile,"bounded generated quest family option"))return false;
         if(length)live.generatedQuestProfile.assign(profile,length);
-        if(!CheckStep(live.generatedQuestProfile=="weapon"||live.generatedQuestProfile=="armor"||live.generatedQuestProfile=="general"||live.generatedQuestProfile=="questcommon"||live.generatedQuestProfile=="money-new"||live.generatedQuestProfile=="money-merge"||live.generatedQuestProfile=="nonplural-chain","authored generated quest family option"))return false;}
+        if(!CheckStep(live.generatedQuestProfile=="weapon"||live.generatedQuestProfile=="armor"||live.generatedQuestProfile=="general"||live.generatedQuestProfile=="questcommon"||live.generatedQuestProfile==paidCountryTwoQuestProfile||live.generatedQuestProfile=="money-new"||live.generatedQuestProfile=="money-merge"||live.generatedQuestProfile=="nonplural-chain","authored generated quest family option"))return false;}
     live.guildRankPermissions = FixtureOptionEnabled("MAINSVRT_TEST_SQL_GUILD_RANK_PERMISSIONS");
     live.guildExperience = FixtureOptionEnabled("MAINSVRT_TEST_SQL_GUILD_EXPERIENCE");
     live.guildEntry = live.guildRankPermissions || live.guildExperience || FixtureOptionEnabled("MAINSVRT_TEST_SQL_GUILD_ENTRY");

@@ -20,7 +20,7 @@ enum class StateMarkerType : std::uint8_t {
     MovementBuff12 = 12, KnightProtect = 13, ProtectRange = 14,
     DeathExperienceProtection = 16, DeathCountProtection = 17,
     RestHpBuff = 18, RestMpBuff = 19,
-    CocoonFury = 23, ReinforceDefense = 27, ChantProtect = 28,
+    CocoonFury = 23, CocoonSureCritical = 25, ReinforceDefense = 27, ChantProtect = 28,
     Epoch30 = 30, Epoch31 = 31, Epoch32 = 32, EnchantWeapon = 36, AuraDefense = 37, ChantHealing = 38,
     StrengthenStrength = 46, StrengthenHealth = 47, StrengthenDexterity = 48, StrengthenIntelligence = 49, StrengthenFatal = 50, DamageBuff51 = 51, MonsterDefenseBuff52 = 52, MonsterHitBuff56 = 56, ProtectionCharges58 = 58, Knockout = 65, PlayerKillerDefeat = 66, PlayerKillerDeath = 67, Berserk = 69, ChantLightning = 70, ChantIce = 71, ChantFire = 72, ChantAccuracy = 73, ChantBattle = 74, ShieldResilience = 75,
     PlayerRenameCooldown = 97, GuildRenameCooldown = 98, AppearanceCooldown = 102, HealthBuff107 = 107
@@ -37,6 +37,11 @@ constexpr std::uint64_t deathCountProtectionMask = 0x100;
 constexpr std::uint64_t knightProtectMagicMask = 0x4000;
 constexpr std::uint64_t protectRangeMagicMask = 0x8000;
 constexpr std::uint64_t cocoonFuryMagicMask = 0x02000000;
+constexpr std::uint64_t cocoonSureCriticalMagicMask = 0x08000000;
+constexpr bool IsCocoonSelfBuff(StateMarkerType type) noexcept
+{
+    return type == StateMarkerType::CocoonFury || type == StateMarkerType::CocoonSureCritical;
+}
 constexpr std::uint64_t protectionCharges58Mask = 0x10000;
 constexpr bool IsChant(StateMarkerType type) noexcept
 {
@@ -50,7 +55,7 @@ constexpr bool IsGroupTwoBuff(StateMarkerType type) noexcept
         type == StateMarkerType::StrengthenDexterity || type == StateMarkerType::StrengthenIntelligence ||
         type == StateMarkerType::StoneShield || type == StateMarkerType::EnchantWeapon || type == StateMarkerType::ArcherFatalChance || type == StateMarkerType::WildAccuracy || type == StateMarkerType::WildStrength ||
         type == StateMarkerType::KnightProtect || type == StateMarkerType::ProtectRange ||
-        type == StateMarkerType::CocoonFury;
+        IsCocoonSelfBuff(type);
 }
 std::uint64_t PaidDeathBuffMask(StateMarkerType type) noexcept;
 std::uint64_t TimedCombatBuffMask(StateMarkerType type) noexcept;

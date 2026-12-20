@@ -96,7 +96,7 @@ param(
     [switch]$VerifyAppearanceEvent,
     [switch]$VerifyGearPrefixes,
     [switch]$VerifyGeneratedQuest,
-    [ValidateSet('weapon','armor','general','questcommon','money-new','money-merge','nonplural-chain')][string]$GeneratedQuestProfile = 'general',
+    [ValidateSet('weapon','armor','general','questcommon','questcommon-paid-country2','money-new','money-merge','nonplural-chain')][string]$GeneratedQuestProfile = 'general',
     [switch]$VerifyGuildSecession,
     [switch]$VerifyGuildMemberRemoval,
     [switch]$VerifyGuildDissolution,
@@ -156,6 +156,8 @@ $RewardBoxesProfile=$RewardBoxesProfile.ToLowerInvariant()
 if($VerifyRewardBoxes -and !$VerifyDataSqlAudit){throw 'Reward boxes SQL requires -VerifyDataSqlAudit.'}
 if($PSBoundParameters.ContainsKey('GeneratedQuestProfile') -and !$VerifyGeneratedQuest){throw '-GeneratedQuestProfile requires -VerifyGeneratedQuest.'}
 $GeneratedQuestProfile=$GeneratedQuestProfile.ToLowerInvariant()
+$paidCountryTwoGeneratedQuest = $VerifyGeneratedQuest -and $GeneratedQuestProfile -ceq 'questcommon-paid-country2'
+if ($paidCountryTwoGeneratedQuest -and !$VerifyDataSqlAudit) { throw 'Paid country-2 generated quest requires -VerifyDataSqlAudit.' }
 if($PSBoundParameters.ContainsKey('GeneratedGearLootProfile') -and !$VerifyGeneratedGearLoot){throw '-GeneratedGearLootProfile requires -VerifyGeneratedGearLoot.'}
 $GeneratedGearLootProfile=$GeneratedGearLootProfile.ToLowerInvariant()
 if($PSBoundParameters.ContainsKey('PairedPvpProfile') -and !$VerifyPairedPvp){throw '-PairedPvpProfile requires -VerifyPairedPvp.'}
@@ -276,8 +278,10 @@ if ($VerifyQuestGeneralState -and ($VerifyMonsterExperience -or $VerifyThunder -
 
 $dataPath = (Get-Item -LiteralPath $DataExecutable).FullName
 $authPath = if ($AuthFixtureExecutable) { (Get-Item -LiteralPath $AuthFixtureExecutable).FullName }
-if ($VerifyDataSqlAudit -and (!$authPath -or !($VerifyItemDrop -or $VerifyNpcMerchant -or $VerifyQuestInteraction -or $VerifyArmor -or $VerifyShieldTwoHand -or $VerifyQuestPointRewards -or $VerifyQuestExperience -or $VerifyLearnedBlocking -or $VerifyQuestTeleport -or $VerifyUpperSlash -or $VerifyMageFire -or $VerifyQuestGeneralState -or $VerifyPlayerAutosave -or $VerifyPlayerTrade -or $VerifyPlayerCombat -or $VerifyPlayerLethal -or $VerifyPrivateShop -or $VerifyKnightPhysicalPassive -or $VerifyPartyExperience -or $VerifyEquipmentTransfers -or $VerifyArcherBow -or $VerifyItemDestruction -or $VerifyMagePlayerFire -or $VerifyPartyLoot -or $VerifyArcherPassive -or $VerifyBatchStorage -or $VerifyItemOperation57 -or $VerifyItemProtection99 -or $VerifyItemCharming -or $VerifyItemPrefixChange -or $VerifyOrnament -or $VerifyGuildEntry -or $VerifyGearPrefixes -or $VerifyGeneratedQuest -or $VerifyGuildSecession -or $VerifyGeneratedGearLoot -or $VerifyPairedPvp -or $VerifyGuildInvitation -or $VerifyCooking -or $VerifyStatRespec -or $VerifySkillReset -or $VerifySpecialtyChange -or $VerifyItemEnforceMix -or $VerifySponsorEvent -or $VerifyAuthReward))) {
-    throw 'SQL audit verification requires -AuthFixtureExecutable and at least one of -VerifyItemDrop, -VerifyNpcMerchant or -VerifyQuestInteraction or -VerifyArmor.'
+if ($VerifyDataSqlAudit -and (!$authPath -or !($VerifyItemDrop -or $VerifyNpcMerchant -or $VerifyQuestInteraction -or $VerifyArmor -or $VerifyShieldTwoHand -or $VerifyQuestPointRewards -or $VerifyQuestExperience -or $VerifyLearnedBlocking -or $VerifyQuestTeleport -or $VerifyUpperSlash -or $VerifyMageFire -or $VerifyQuestGeneralState -or $VerifyPlayerAutosave -or $VerifyPlayerTrade -or $VerifyPlayerCombat -or $VerifyPlayerLethal -or $VerifyPrivateShop -or $VerifyKnightPhysicalPassive -or $VerifyPartyExperience -or $VerifyEquipmentTransfers -or $VerifyArcherBow -or $VerifyItemDestruction -or $VerifyMagePlayerFire -or $VerifyPartyLoot -or $VerifyArcherPassive -or $VerifyBatchStorage -or $VerifyItemOperation57 -or $VerifyItemProtection99 -or $VerifyItemCharming -or $VerifyItemPrefixChange -or $VerifyOrnament -or $VerifyGuildEntry -or $VerifyGearPrefixes -or $VerifyGeneratedQuest -or $VerifyGuildSecession -or $VerifyGeneratedGearLoot -or $VerifyPairedPvp -or $VerifyGuildInvitation -or $VerifyCooking -or $VerifyStatRespec -or $VerifySkillReset -or $VerifySpecialtyChange -or $VerifyItemEnforceMix -or
+    $VerifyAuthReward -or $VerifyRewardBoxes -or $VerifyMora -or $VerifyPlayerRename -or
+    $VerifyPaidDeathBuff -or $VerifyEventExchange -or $VerifySponsorEvent -or $VerifyDiceEvent -or $VerifyAppearanceEvent))) {
+    throw 'SQL audit verification requires -AuthFixtureExecutable and an audit-supported gameplay mode, including -VerifyRewardBoxes or -VerifyMora.'
 }
 if (($VerifyAuthHandoff -or $VerifyAuthKick -or $VerifyPlayerAutosave -or $VerifyPlayerTrade -or $VerifyPlayerCombat -or $VerifyPlayerLethal -or $VerifyPrivateShop -or $VerifyKnightPhysicalPassive -or $VerifyPartyExperience -or $VerifyEquipmentTransfers -or $VerifyArcherBow -or $VerifyItemDestruction -or $VerifyMagePlayerFire -or $VerifyPartyLoot -or $VerifyArcherPassive -or $VerifyBatchStorage) -and !$authPath) {
     throw 'Auth handoff, kick and autosave verification require -AuthFixtureExecutable.'
@@ -846,7 +850,7 @@ function Run-SessionHarness([string]$Executable, [string]$Label, [string]$Direct
         if($ExerciseSpecialtyChange -and $output -cnotcontains 'PASS live specialty change and selection reload'){throw 'Missing specialty SQL acceptance marker.'}
         if($ExerciseItemEnforceMix -and $output -cnotcontains 'PASS live item enforce mix and selection reload'){throw 'Missing item recipe SQL acceptance marker.'}
         if($ExerciseRewardBoxes -and $output -cnotcontains 'PASS live reward boxes and selection reload'){throw 'Missing item reward box SQL acceptance marker.'}
-        if($ExerciseMora -and $output -cnotcontains 'PASS live Moraes and selection reload'){throw 'Missing item Mora SQL acceptance marker.'}
+        if($ExerciseMora -and $output -cnotcontains 'PASS live mora and selection reload'){throw 'Missing item Mora SQL acceptance marker.'}
         if($ExerciseGuildSecession){$marker=if($VerifyMentoringSql){'PASS live mentoring SQL and cold reload'}elseif($VerifyAllianceFormationSql){'PASS live alliance formation SQL and cold reload'}elseif($VerifyGuildAllianceSql){'PASS live guild alliance SQL and cached reload'}elseif($VerifyPaidChat){'PASS live paid chat and cold reload'}elseif($VerifyGuildCreation){'PASS live six-player guild creation and cold reload'}elseif($VerifyGuildDissolution){'PASS live guild dissolution and cold selection reload'}elseif($VerifyGuildMemberRemoval){'PASS live guild removal and cold selection reload'}else{'PASS live guild secession and selection reload'};if($output -cnotcontains $marker){throw "Missing guild acceptance marker '$marker'."}}
         if ($ExerciseGuildEntry) {
             $guildMarker = if ($VerifyGuildAppointment) { 'PASS live guild appointment and cold selection reload' }
@@ -2672,7 +2676,7 @@ COMMIT TRANSACTION;
     if ($exerciseFriendRoster) { $systemBits += 6 }
     if ($exerciseMailboxList) { $systemBits += 10 }
     $system = "System = '$($systemBits -join ', ')'"
-    $fixtureCountry = if ($VerifyAppearanceEvent -or $VerifyPaidChat -or $VerifyPaidEpochPotion) { 2 } else { 1 }
+    $fixtureCountry = if ($VerifyAppearanceEvent -or $VerifyPaidChat -or $VerifyPaidEpochPotion -or $paidCountryTwoGeneratedQuest) { 2 } else { 1 }
     $config = @("ODBC = ""$dsn""", "Port = $port", 'NumberOfThreads = 2', "Country = $fixtureCountry", $system,
         'SubNet = (("127.0.0.1" "255.255.255.255"))')
     if($VerifyAuthReward){$config+="Event = '8'"}

@@ -7,6 +7,8 @@ std::atomic<std::uint32_t> chainFirstIid{0},chainFinalIid{0};
 using item_operation57_session::Id;
 bool Gear(const std::string& family){return family=="weapon"||family=="armor";}
 bool Money(const std::string& family){return family=="money-new"||family=="money-merge";}
+bool QuestCommon(const std::string& family){return family=="questcommon"||family==paidCountryTwoQuestProfile;}
+std::uint8_t RewardVersion(const std::string& family){return family==paidCountryTwoQuestProfile?paidCountryTwoQuestVersion:0;}
 Bytes ChainRow(std::uint32_t iid,std::uint16_t index,bool database=false){
     Bytes row;if(database){AppendNumber(row,index,2);AppendNumber(row,iid);}else{AppendNumber(row,iid);AppendNumber(row,index,2);}
     row.push_back(0);AppendNumber(row,0);AppendNumber(row,1);if(database)row.insert(row.end(),11,0);return row;
@@ -18,7 +20,7 @@ Bytes Row(std::uint32_t iid,const std::string& family,bool source=false,bool for
     row.push_back(0);AppendNumber(row,foreign?136:0);AppendNumber(row,quantity?quantity:source?2:foreign?7:gear?1:family=="money-merge"?8:3);
     if(database||gear){
         if(foreign)row.insert(row.end(),{41,37,222,5,6,7,8,9,10,11,12});
-        else{row.insert(row.end(),{static_cast<std::uint8_t>(gear?13:0),static_cast<std::uint8_t>(gear?13:0),0});row.insert(row.end(),8,0);}
+        else{row.insert(row.end(),{static_cast<std::uint8_t>(gear?13:0),static_cast<std::uint8_t>(gear?13:0),source?std::uint8_t{0}:RewardVersion(family)});row.insert(row.end(),8,0);}
     }
     return row;
 }
@@ -70,7 +72,7 @@ void DiagnoseReadback(const mainsvrt::CharacterProfile& profile,bool foreign,con
     for(const auto& item:profile.inventory){
         field("item.id",item.id,foreign?foreignIid:fresh);field("item.index",item.index,foreign?60020:60021);
         field("item.prefix",item.prefix,0);field("item.prefixResolved",item.prefixResolved,1);field("item.info",item.info,foreign?136:0);
-        field("item.quantity",item.quantity,foreign?7:gear?1:3);field("item.version",item.version,foreign?222:0);field("item.stackable",item.stackable,!gear);
+        field("item.quantity",item.quantity,foreign?7:gear?1:3);field("item.version",item.version,foreign?222:RewardVersion(family));field("item.stackable",item.stackable,!gear);
         field("item.currency",item.currency,0);field("item.ornament",item.ornament,0);field("item.awaitingClaimReadback",item.awaitingClaimReadback,0);
         field("item.weapon.present",item.weapon.present,gear&&family=="weapon");field("item.armor.present",item.armor.present,gear&&family=="armor");
     }
@@ -100,11 +102,11 @@ bool MatchesReadback(const mainsvrt::CharacterProfile& profile,bool foreign,cons
        profile.inventory.size()!=1||profile.questFlags.size()!=(foreign?0u:1u)||profile.questProgress.size()!=(foreign?0u:1u))return mismatch();
     if(!foreign&&(profile.questFlags.front().questId!=15020||profile.questFlags.front().flag!=3||profile.questFlags.front().cleared!=1))return mismatch();
     const auto& item=profile.inventory.front();
-    const bool questCommon=!foreign&&family=="questcommon";
+    const bool questCommon=!foreign&&QuestCommon(family);
     if (item.questCommon!=questCommon || profile.questItemCount!=(questCommon?1:0)) return mismatch();
     const bool gear=!foreign&&Gear(family);
     if(item.id!=(foreign?foreignIid:fresh)||item.index!=(foreign?60020:Money(family)?31:60021)||item.prefix||item.info!=(foreign?136u:0u)||
-       item.quantity!=(foreign?7u:gear?1u:family=="money-merge"?8u:3u)||item.version!=(foreign?222:0)||item.currency!=(!foreign&&Money(family))||item.ornament||item.awaitingClaimReadback||
+       item.quantity!=(foreign?7u:gear?1u:family=="money-merge"?8u:3u)||item.version!=(foreign?222:RewardVersion(family))||item.currency!=(!foreign&&Money(family))||item.ornament||item.awaitingClaimReadback||
        // Main426810 loaded-General +50 resolves registered0 too. Factory+4C
        // null-General identity is checked before persistence in separate tests.
        item.stackable!=!gear||!item.prefixResolved||item.weapon.present!=(gear&&family=="weapon")||item.armor.present!=(gear&&family=="armor"))return mismatch();
@@ -174,7 +176,7 @@ bool Operate(MonsterViewer& owner,const std::string& family,std::uint32_t actor,
 bool DriveLiveGeneratedQuest(std::uint16_t port,SOCKET auth,mainsvrt::CClientListener& listener,
     const std::function<bool(std::uint32_t)>& finishBeforeReload,const std::string& family){
     namespace generated=generated_quest_live;fixtureWaitClock.Pause();
-    if(!CheckStep(family=="weapon"||family=="armor"||family=="general"||family=="questcommon"||family=="money-new"||family=="money-merge"||family=="nonplural-chain","select authored generated quest family"))return false;
+    if(!CheckStep(family=="weapon"||family=="armor"||family=="general"||generated::QuestCommon(family)||family=="money-new"||family=="money-merge"||family=="nonplural-chain","select authored generated quest family"))return false;
     MonsterViewer owner{"GenQuestFixture","genquestacct",generated::pid,generated::uid,false,2};owner.x=owner.y=generated::origin;owner.z=0;
     if(!generated::LoadViewer(port,auth,owner,family,false,0)||!owner.Send(11,Bytes{1,0,0,0,0})||
        !CheckSelfScene(owner.client.value,owner.row,false,owner.worldId,owner.name,owner.x,&liveAppearance,0,0,owner.y))return false;

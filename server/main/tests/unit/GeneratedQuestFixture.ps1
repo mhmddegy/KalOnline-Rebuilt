@@ -3,7 +3,7 @@ function Get-SessionGeneratedQuestBaseline {
     '8391|900300|60020|0|0|2|0|0|0|0|0|0|0|0|0|0|0'
     '8392|900339|60020|0|136|7|41|37|222|5|6|7|8|9|10|11|12'
 }
-function Initialize-SessionGeneratedQuest([string]$Database,[ValidateSet('weapon','armor','general','questcommon','money-new','money-merge','nonplural-chain')][string]$Profile) {
+function Initialize-SessionGeneratedQuest([string]$Database,[ValidateSet('weapon','armor','general','questcommon','questcommon-paid-country2','money-new','money-merge','nonplural-chain')][string]$Profile) {
     $script:GeneratedQuestChainIds=@{}
     $baseline=@(Get-SessionGeneratedQuestBaseline)
     if($Profile-eq'money-merge'){$baseline+= '8391|900301|31|0|0|5|0|0|0|0|0|0|0|0|0|0|0'}
@@ -71,7 +71,10 @@ function Get-SessionGeneratedQuestRow([int]$RewardId,[string]$Profile) {
     if($Profile-eq'money-merge'){if($RewardId-ne900301){throw 'Merged currency must retain its existing IID.'};return '8391|900301|31|0|0|8|0|0|0|0|0|0|0|0|0|0|0'}
     if($RewardId -le 900339){throw 'Generated reward IID must bind a newly allocated positive item.'}
     if($Profile-eq'money-new'){return "8391|$RewardId|31|0|0|3|0|0|0|0|0|0|0|0|0|0|0"}
-    if($Profile -in @('general','questcommon','nonplural-chain')){return "8391|$RewardId|60021|0|0|3|0|0|0|0|0|0|0|0|0|0|0"}
+    if($Profile -in @('general','questcommon','questcommon-paid-country2','nonplural-chain')){
+        $setGem = if ($Profile -ceq 'questcommon-paid-country2') { 197 } else { 0 }
+        return "8391|$RewardId|60021|0|0|3|0|0|$setGem|0|0|0|0|0|0|0|0"
+    }
     if($Profile -notin @('weapon','armor')){throw 'Unknown generated reward family.'}
     "8391|$RewardId|60021|0|0|1|13|13|0|0|0|0|0|0|0|0|0"
 }
@@ -143,7 +146,7 @@ DELETE dbo.GenQuestItemAudit;DELETE dbo.GenQuestSaveAudit;DELETE dbo.GenQuestFla
 }
 function Get-SessionGeneratedQuestLogs([int[]]$RewardIds,[string]$Profile,[switch]$Sql) {
     foreach($rewardId in $RewardIds){
-        $quantity=if($Profile -in @('general','questcommon','money-new','money-merge','nonplural-chain')){3}else{1}
+        $quantity=if($Profile -in @('general','questcommon','questcommon-paid-country2','money-new','money-merge','nonplural-chain')){3}else{1}
         $rewardIndex=if($Profile -in @('money-new','money-merge')){31}else{60021}
         $rewardType=if($Profile-eq'money-merge'){4}else{2}
         $rows=@('7|16|8391|0|0|15020|1|0|0','1|16|8391|0|900300|60020|2|0|0','7|16|8391|0|0|15020|2|0|0',"$rewardType|16|8391|0|$rewardId|$rewardIndex|$quantity|0|0",'7|16|8391|0|0|15020|3|1|0')

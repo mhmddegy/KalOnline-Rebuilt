@@ -338,16 +338,16 @@ bool CClientListener::ExecuteSealBossAreaSkill(Monster& boss, Connection* target
         if (victim && victim->loadedCharacter && victim->loadedCharacter->properties.map == boss.map)
             recipients.push_back(id);
     });
-    // The original effect26 and protection58 callbacks, and monster-caused PK
-    // death ownership, are not reconstructed. Do not silently consume them.
+    // Only skill 13 has an observed PK victim. Paired PvP and other PK paths still need their own death handling.
     for (const auto id : recipients) {
         const auto victim = FindWorldCharacter(id);
         if (!victim || !IsNormalMonsterTarget(*victim)) continue;
         const auto& profile = *victim->loadedCharacter;
         if ((profile.magicState & 0x10000000u) ||
             (ground && (profile.extendedMagicState & 0x20000u)) ||
-            (profile.GeneralState() & character_state::playerKilling)) {
-            log_.Add(CLog::Error, "Seal boss area skill target has an unresolved protection or PK state. (pid:%d)",
+            (profile.GeneralState() & character_state::pairedPvp) ||
+            ((profile.GeneralState() & character_state::playerKilling) && (!overrun || victim.get() != target))) {
+            log_.Add(CLog::Error, "Seal boss area skill target has an unresolved protection or PvP state. (pid:%d)",
                      static_cast<int>(victim->characterId));
             return false;
         }

@@ -132,7 +132,9 @@ struct CharacterProfile {
     std::uint32_t generalState = 0;
     std::uint8_t cocoonSpecies = 0;
     std::uint8_t cocoonTier = 0;
-    std::array<std::uint32_t, 2> cocoonPhysicalDeadlines{}; // Slots67 and68 retain separate clone deadlines across form exit.
+    std::uint32_t cocoonLightningDeadline = 0;
+    std::uint32_t cocoonTempestDeadline = 0;
+    std::array<std::uint32_t, 3> cocoonPhysicalDeadlines{}; // Slots67,68 and70 retain separate clone deadlines across form exit.
     std::uint64_t magicState = 0; // Original QWORD+0x120; producers remain separately owned.
     std::uint64_t extendedMagicState = 0; // Original QWORD+0x130.
     // Original group4 effects are linked at the head and retain their position across refreshes.
